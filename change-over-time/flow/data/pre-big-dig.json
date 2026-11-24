@@ -1,0 +1,469 @@
+{
+  "meta": {
+    "version": 1,
+    "about": "Hand-made years before MassDOT's map data begins (2004). Same format as history.json, plus roads that no longer exist. Edit freely; every number needs a source.",
+    "generated": "2026-11-24",
+    "sources": {
+      "https://archive.org/details/thirdharbortunne01mass": "Third Harbor Tunnel / Central Artery Final Environmental Impact Statement (1985), Table 1: 1982 average weekday daily traffic",
+      "https://archive.org/details/centralarteryi93mass": "Central Artery/I-93 Corridor: South Area Planning Study (1978): Artery about 135,000, I-90 about 60,000 vehicles a day",
+      "https://en.wikipedia.org/wiki/Big_Dig": "1959: about 75,000 vehicles a day",
+      "https://www.mass.gov/service-details/the-big-dig-project-background": "Early 1990s: more than 200,000 vehicles a day"
+    }
+  },
+  "roads": {
+    "Central Artery (elevated)": {
+      "name": "Central Artery (elevated I-93)",
+      "route": "93",
+      "direction": "NB",
+      "class": 1,
+      "era": [
+        1959,
+        2003
+      ],
+      "note": "Path copied from today's I-93 tunnel (miles 16.42-18.46), which follows the old elevated road closely. Replace with a tracing from the 1988 plan for more accuracy.",
+      "segments": [
+        {
+          "from": 16.419,
+          "to": 18.459,
+          "path": [
+            [
+              -71.05783,
+              42.34802
+            ],
+            [
+              -71.057,
+              42.34951
+            ],
+            [
+              -71.05574,
+              42.35203
+            ],
+            [
+              -71.05538,
+              42.35255
+            ],
+            [
+              -71.05448,
+              42.35324
+            ],
+            [
+              -71.05196,
+              42.35457
+            ],
+            [
+              -71.05143,
+              42.35495
+            ],
+            [
+              -71.05107,
+              42.35542
+            ],
+            [
+              -71.05093,
+              42.35573
+            ],
+            [
+              -71.05083,
+              42.35616
+            ],
+            [
+              -71.05086,
+              42.35673
+            ],
+            [
+              -71.05206,
+              42.35967
+            ],
+            [
+              -71.05265,
+              42.36047
+            ],
+            [
+              -71.05348,
+              42.36105
+            ],
+            [
+              -71.0563,
+              42.36255
+            ],
+            [
+              -71.05716,
+              42.36318
+            ],
+            [
+              -71.06041,
+              42.36638
+            ],
+            [
+              -71.06495,
+              42.37039
+            ],
+            [
+              -71.06631,
+              42.3714
+            ]
+          ],
+          "lanes": 6
+        }
+      ]
+    }
+  },
+  "years": {
+    "1959": {
+      "source": "https://en.wikipedia.org/wiki/Big_Dig",
+      "note": "Central Artery opens: about 75,000 vehicles a day. Only the Artery has numbers before 2004.",
+      "approximate": true,
+      "volumes": {
+        "Central Artery (elevated)": [
+          {
+            "from": 16.419,
+            "to": 18.459,
+            "aadt": 75000,
+            "countedIn": 1959,
+            "method": "published"
+          }
+        ]
+      },
+      "stations": {}
+    },
+    "1972": {
+      "source": "https://archive.org/details/centralarteryi93mass",
+      "note": "Early 1970s: about 135,000 vehicles a day on an Artery designed for 75,000 (1972 state counts, from a 1978 planning study). Only the Artery and Mass Pike have numbers here.",
+      "approximate": true,
+      "volumes": {
+        "Central Artery (elevated)": [
+          {
+            "from": 16.419,
+            "to": 18.459,
+            "aadt": 135000,
+            "countedIn": 1972,
+            "method": "published"
+          }
+        ],
+        "I90 EB": [
+          {
+            "from": 131.85,
+            "to": 134.04,
+            "aadt": 60000,
+            "countedIn": 1972,
+            "method": "published"
+          }
+        ]
+      },
+      "stations": {}
+    },
+    "1982": {
+      "source": "https://archive.org/details/thirdharbortunne01mass",
+      "note": "1982: about 165,000 vehicles every weekday on the downtown Artery, plus 24 other highways and city streets (Big Dig environmental impact statement, Table 1). Weekday counts run a little higher than all-day averages.",
+      "approximate": false,
+      "volumes": {
+        "Central Artery (elevated)": [
+          {
+            "from": 16.419,
+            "to": 16.69,
+            "aadt": 166200,
+            "countedIn": 1982,
+            "method": "published",
+            "measure": "AWDT"
+          },
+          {
+            "from": 16.69,
+            "to": 17.25,
+            "aadt": 164500,
+            "countedIn": 1982,
+            "method": "published",
+            "measure": "AWDT"
+          },
+          {
+            "from": 17.25,
+            "to": 18,
+            "aadt": 161700,
+            "countedIn": 1982,
+            "method": "published",
+            "measure": "AWDT"
+          },
+          {
+            "from": 18,
+            "to": 18.459,
+            "aadt": 142100,
+            "countedIn": 1982,
+            "method": "published",
+            "measure": "AWDT"
+          }
+        ],
+        "I93 NB": [
+          {
+            "from": 12.84,
+            "to": 14.51,
+            "aadt": 151620,
+            "countedIn": 1982,
+            "method": "published",
+            "measure": "AWDT"
+          },
+          {
+            "from": 14.51,
+            "to": 15.2,
+            "aadt": 162300,
+            "countedIn": 1982,
+            "method": "published",
+            "measure": "AWDT"
+          },
+          {
+            "from": 15.2,
+            "to": 16.419,
+            "aadt": 153700,
+            "countedIn": 1982,
+            "method": "published",
+            "measure": "AWDT"
+          },
+          {
+            "from": 19.29,
+            "to": 20.12,
+            "aadt": 89450,
+            "countedIn": 1982,
+            "method": "published",
+            "measure": "AWDT"
+          }
+        ],
+        "US1 NB": [
+          {
+            "from": 47.55,
+            "to": 48.49,
+            "aadt": 72500,
+            "countedIn": 1982,
+            "method": "published",
+            "measure": "AWDT"
+          }
+        ],
+        "N476 NB": [
+          {
+            "from": 0.2,
+            "to": 1.34,
+            "aadt": 41400,
+            "countedIn": 1982,
+            "method": "published",
+            "measure": "AWDT"
+          }
+        ],
+        "N478 SB": [
+          {
+            "from": 0.82,
+            "to": 1.99,
+            "aadt": 41400,
+            "countedIn": 1982,
+            "method": "published",
+            "measure": "AWDT"
+          }
+        ],
+        "I90 EB": [
+          {
+            "from": 131.85,
+            "to": 134.04,
+            "aadt": 71200,
+            "countedIn": 1982,
+            "method": "published",
+            "measure": "AWDT"
+          }
+        ],
+        "N082 EB": [
+          {
+            "from": 4.04,
+            "to": 5.78,
+            "aadt": 84000,
+            "countedIn": 1982,
+            "method": "published",
+            "measure": "AWDT"
+          }
+        ],
+        "N348 NB": [
+          {
+            "from": 0.3103,
+            "to": 0.7169,
+            "aadt": 15100,
+            "countedIn": 1982,
+            "method": "published",
+            "measure": "AWDT",
+            "label": "Meridian St northwest of Condor St"
+          }
+        ],
+        "N120 EB": [
+          {
+            "from": 2.5262,
+            "to": 2.903,
+            "aadt": 21750,
+            "countedIn": 1982,
+            "method": "published",
+            "measure": "AWDT",
+            "label": "Columbia Rd north of Columbia Circle"
+          }
+        ],
+        "N121 NB": [
+          {
+            "from": 1.2363,
+            "to": 1.5465,
+            "aadt": 12325,
+            "countedIn": 1982,
+            "method": "published",
+            "measure": "AWDT",
+            "label": "L St north of Day Blvd"
+          }
+        ],
+        "N484 NB": [
+          {
+            "from": 0.5062,
+            "to": 0.8112,
+            "aadt": 18050,
+            "countedIn": 1982,
+            "method": "published",
+            "measure": "AWDT",
+            "label": "Northern Ave east of Fort Point Channel"
+          }
+        ],
+        "N113 NB": [
+          {
+            "from": 6.4408,
+            "to": 6.6841,
+            "aadt": 23450,
+            "countedIn": 1982,
+            "method": "published",
+            "measure": "AWDT",
+            "label": "Dorchester Ave south of A St"
+          },
+          {
+            "from": 6.7273,
+            "to": 6.9102,
+            "aadt": 20600,
+            "countedIn": 1982,
+            "method": "published",
+            "measure": "AWDT",
+            "label": "Broadway Bridge"
+          }
+        ],
+        "N124 NB": [
+          {
+            "from": 0.6039,
+            "to": 1.5028,
+            "aadt": 26950,
+            "countedIn": 1982,
+            "method": "published-estimate",
+            "measure": "AWDT",
+            "label": "Frontage Rd at W Fourth St Bridge"
+          }
+        ],
+        "N130 NB": [
+          {
+            "from": 0,
+            "to": 0.2042,
+            "aadt": 11000,
+            "countedIn": 1982,
+            "method": "published",
+            "measure": "AWDT",
+            "label": "West Fourth St Bridge"
+          }
+        ],
+        "N381 NB": [
+          {
+            "from": 0.6956,
+            "to": 1.0095,
+            "aadt": 16900,
+            "countedIn": 1982,
+            "method": "published-estimate",
+            "measure": "AWDT",
+            "label": "Atlantic Ave (Summer–Congress)"
+          },
+          {
+            "from": 1.5423,
+            "to": 1.85,
+            "aadt": 25200,
+            "countedIn": 1982,
+            "method": "published-estimate",
+            "measure": "AWDT",
+            "label": "Cross St (Hanover–N Washington)"
+          },
+          {
+            "from": 2.0445,
+            "to": 2.3588,
+            "aadt": 44000,
+            "countedIn": 1982,
+            "method": "published",
+            "measure": "AWDT",
+            "label": "Charlestown Bridge (N Washington St)"
+          }
+        ],
+        "N474 WB": [
+          {
+            "from": 0,
+            "to": 0.2756,
+            "aadt": 5100,
+            "countedIn": 1982,
+            "method": "published-estimate",
+            "measure": "AWDT",
+            "label": "State St (Atlantic–Surface Artery)"
+          }
+        ],
+        "N418 EB": [
+          {
+            "from": 0.0091,
+            "to": 0.3213,
+            "aadt": 17300,
+            "countedIn": 1982,
+            "method": "published-estimate",
+            "measure": "AWDT",
+            "label": "New Chardon St (N Washington–Merrimac)"
+          }
+        ],
+        "N419 NB": [
+          {
+            "from": 0.2884,
+            "to": 0.5349,
+            "aadt": 22150,
+            "countedIn": 1982,
+            "method": "published",
+            "measure": "AWDT",
+            "label": "Causeway St southwest of Keany Sq"
+          }
+        ],
+        "N384 WB": [
+          {
+            "from": 0.0909,
+            "to": 0.3566,
+            "aadt": 18500,
+            "countedIn": 1982,
+            "method": "published",
+            "measure": "AWDT",
+            "label": "Congress St (Sudbury–North)"
+          }
+        ],
+        "SR1A NB": [
+          {
+            "from": 50.14,
+            "to": 50.7,
+            "aadt": 30825,
+            "countedIn": 1982,
+            "method": "published",
+            "measure": "AWDT",
+            "label": "Route 1A north of Neptune Rd"
+          }
+        ]
+      },
+      "stations": {}
+    },
+    "1990": {
+      "source": "https://www.mass.gov/service-details/the-big-dig-project-background",
+      "note": "Early 1990s: more than 200,000 vehicles a day on a road built for 75,000. Only the Artery has numbers before 2004.",
+      "approximate": true,
+      "volumes": {
+        "Central Artery (elevated)": [
+          {
+            "from": 16.419,
+            "to": 18.459,
+            "aadt": 200000,
+            "countedIn": 1990,
+            "method": "published"
+          }
+        ]
+      },
+      "stations": {}
+    }
+  }
+}
