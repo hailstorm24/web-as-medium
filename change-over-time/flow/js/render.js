@@ -18,7 +18,7 @@ import { buildRuns, runVolumes, volumeAt, yearsOf } from './model.js';
 const TRANSITION_MS = 900;
 const WIDTH_BUCKETS = 12;
 
-export function createRenderer({ roadsCanvas, dotsCanvas, tip, data, config }) {
+export function createRenderer({ waterCanvas, roadsCanvas, dotsCanvas, tip, data, basemap, config }) {
   const years = yearsOf(data);
   const runs = buildRuns(data);
   for (const run of runs) {
@@ -41,15 +41,19 @@ export function createRenderer({ roadsCanvas, dotsCanvas, tip, data, config }) {
     const width = roadsCanvas.clientWidth;
     const height = roadsCanvas.clientHeight;
     const dpr = window.devicePixelRatio || 1;
-    for (const c of [roadsCanvas, dotsCanvas]) {
+    for (const c of [waterCanvas, roadsCanvas, dotsCanvas]) {
       c.width = Math.round(width * dpr);
       c.height = Math.round(height * dpr);
       c.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
     }
     const view = fitMercator(config.bbox, width, height, 24);
-    if (config.basemap) {
+    if (config.basemap?.type === 'tiles') {
       drawTiles(document.getElementById('basemap'), view, width, height, config.basemap.base, config.basemap.maxZoom);
-      drawTiles(document.getElementById('labels'), view, width, height, config.basemap.labels, config.basemap.maxZoom);
+      if (config.basemap.labels) {
+        drawTiles(document.getElementById('labels'), view, width, height, config.basemap.labels, config.basemap.maxZoom);
+      }
+    } else if (basemap) {
+      drawWater(waterCanvas, view.project, basemap, width, height);
     }
     for (const run of runs) prepareRun(run, view.project, config.dots);
     scene = {
@@ -277,6 +281,26 @@ function fitMercator([w, s, e, n], width, height, pad) {
     return [ox + (x - x0) * scale, oy + (y - y0) * scale];
   };
   return { project, x0, y0, scale, ox, oy };
+}
+
+// Fills water shapes (from data/basemap.json) in --water; the page background is the land.
+// Islands are extra rings inside a water shape, so even-odd filling leaves them as land.
+function drawWater(canvas, project, basemap, width, height) {
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, width, height);
+  ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--water').trim();
+  // One fill per water body, so two overlapping bodies don't cancel each other out.
+  for (const rings of basemap.water) {
+    const path = new Path2D();
+    for (const ring of rings) {
+      ring.forEach((pt, i) => {
+        const [x, y] = project(pt);
+        if (i === 0) path.moveTo(x, y); else path.lineTo(x, y);
+      });
+      path.closePath();
+    }
+    ctx.fill(path, 'evenodd');
+  }
 }
 
 // Fills a container with map tiles lined up with the same projection.

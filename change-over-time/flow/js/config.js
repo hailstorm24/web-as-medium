@@ -15,22 +15,27 @@ export const CONFIG = {
 
   // Saved copy used when the live fetch fails. Refresh with: node scripts/snapshot.mjs
   fallbackUrl: 'data/latest.json',
-  // Past years, lined up onto today's roads. Rebuild with: node scripts/build-history.mjs
-  historyUrl: 'data/history.json',
-  // Hand-made years before 2004 (and roads that no longer exist). Edit by hand.
-  preBigDigUrl: 'data/pre-big-dig.json',
   liveTimeoutMs: 15000,
 
   // A station is attached to a road if it sits within this distance of it.
   stationSnapMeters: 75,
 
-  // Map underneath (Esri Dark Gray Canvas, no API key needed). Set to null to hide it.
-  // Labels are a separate layer drawn above the dots so place names stay readable.
+  // Background: water drawn from MassGIS hydrography (data/basemap.json, rebuilt with
+  // node scripts/build-basemap.mjs) on a plain land color. No text. Colors are --land and
+  // --water in style.css. Set to null for a plain background.
+  //
+  // To use map tiles instead (they come with labels and need a credit line), e.g. Esri:
+  //   basemap: {
+  //     type: 'tiles',
+  //     base: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
+  //     labels: null, // or .../Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}
+  //     maxZoom: 16,
+  //     attribution: 'Map: Esri, HERE, Garmin, © OpenStreetMap contributors · Traffic: MassDOT',
+  //   },
   basemap: {
-    base: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
-    labels: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}',
-    maxZoom: 16,
-    attribution: 'Map: Esri, HERE, Garmin, © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · Traffic: MassDOT',
+    type: 'water',
+    url: 'data/basemap.json',
+    attribution: null, // MassGIS and MassDOT data are public; sources are listed in the README
   },
 
   // Draw a line under each road, widened by traffic. ?lines=1 in the URL turns them on.

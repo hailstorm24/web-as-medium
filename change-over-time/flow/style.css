@@ -1,5 +1,6 @@
 :root {
-    --bg: #0e0e0e;
+    --bg: #26262a;     /* land */
+    --water: #111114;
     --ink: #efe9dc;
     --muted: #9a9384;
     --road: #34312a;
@@ -66,99 +67,13 @@ body {
     color: inherit;
 }
 
-#label {
+#status {
     position: fixed;
-    top: 16px;
-    left: 16px;
-    max-width: calc(100% - 32px);
-    pointer-events: none;
-}
-
-#label h1 {
-    margin: 0 0 4px;
-    font-size: clamp(22px, 3vw, 34px);
-    font-weight: 400;
-}
-
-#label p {
+    top: 12px;
+    left: 12px;
     margin: 0;
-    font-size: 13px;
+    font: 12px/1.4 system-ui, sans-serif;
     color: var(--muted);
-}
-
-#year {
-    margin: 2px 0 6px !important;
-    font-size: clamp(44px, 7vw, 84px) !important;
-    line-height: 1;
-    color: var(--ink) !important;
-    font-variant-numeric: tabular-nums;
-}
-
-#note {
-    max-width: 34ch;
-    margin: 0 0 8px !important;
-    font-size: 15px !important;
-    line-height: 1.35;
-    color: var(--ink) !important;
-}
-
-#note a {
-    color: var(--muted);
-    pointer-events: auto;
-}
-
-/* ---- scroll-driven year picker ---- */
-
-#steps {
-    position: relative;
-    /* half a screen of room at each end so the first and last year can reach the middle */
-    padding: 50vh 0;
-    pointer-events: none; /* let the map underneath get hover */
-}
-
-.step {
-    height: 45vh;
-}
-
-#rail {
-    position: fixed;
-    top: 50%;
-    right: 16px;
-    transform: translateY(-50%);
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    max-height: calc(100vh - 64px);
-    overflow-y: auto;
-    scrollbar-width: none;
-}
-
-#rail button {
-    all: unset;
-    cursor: pointer;
-    padding: 1px 8px;
-    font-size: 13px;
-    line-height: 1.35;
-    text-align: right;
-    color: var(--muted);
-    opacity: 0.55;
-    font-variant-numeric: tabular-nums;
-    transition: opacity 0.25s, color 0.25s, transform 0.25s;
-}
-
-#rail button:hover,
-#rail button:focus-visible {
-    opacity: 1;
-}
-
-#rail button:focus-visible {
-    outline: 1px solid var(--muted);
-}
-
-#rail button[aria-current="true"] {
-    opacity: 1;
-    color: var(--dot);
-    transform: translateX(-6px);
 }
 
 #tip {

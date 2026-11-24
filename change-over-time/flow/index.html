@@ -12,25 +12,15 @@
 <body>
     <main id="stage">
         <div id="basemap" class="tiles"></div>
+        <canvas id="water"></canvas>
         <canvas id="roads"></canvas>
         <canvas id="dots"></canvas>
         <div id="labels" class="tiles"></div>
         <div id="tip" hidden></div>
     </main>
 
-    <header id="label">
-        <h1>Greater Boston traffic</h1>
-        <p id="year" aria-live="polite"></p>
-        <p id="note" hidden></p>
-        <p id="status">loading live data…</p>
-        <p class="key" id="key"></p>
-    </header>
-
-    <!-- Fixed list of years; click one to jump there. -->
-    <nav id="rail" aria-label="Year"></nav>
-
-    <!-- One invisible section per year. Scrolling the page moves through them. -->
-    <div id="steps"></div>
+    <!-- Only shown if loading fails, or with ?debug in the URL. -->
+    <p id="status" role="status" hidden></p>
 
     <footer id="credit"></footer>
 
