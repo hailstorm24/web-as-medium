@@ -69,6 +69,30 @@ export function runVolumes(data, run, year) {
   return out;
 }
 
+// [lng, lat] at a mile marker along a road, or null if the road doesn't reach it.
+export function pointAtMile(data, roadId, mile) {
+  const road = data.roads[roadId];
+  if (!road) return null;
+  const seg = road.segments.find((s) => mile >= s.from && mile <= s.to && s.path.length > 1);
+  if (!seg) return null;
+  const lens = [];
+  let total = 0;
+  for (let i = 1; i < seg.path.length; i++) {
+    lens.push(metersBetween(seg.path[i - 1], seg.path[i]));
+    total += lens[i - 1];
+  }
+  let want = seg.to > seg.from ? ((mile - seg.from) / (seg.to - seg.from)) * total : 0;
+  for (let i = 1; i < seg.path.length; i++) {
+    if (want <= lens[i - 1] || i === seg.path.length - 1) {
+      const t = lens[i - 1] ? Math.min(1, want / lens[i - 1]) : 0;
+      const [a, b] = [seg.path[i - 1], seg.path[i]];
+      return [a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])];
+    }
+    want -= lens[i - 1];
+  }
+  return seg.path[seg.path.length - 1];
+}
+
 function metersBetween([lng1, lat1], [lng2, lat2]) {
   const kx = 111320 * Math.cos((lat1 * Math.PI) / 180);
   return Math.hypot((lng2 - lng1) * kx, (lat2 - lat1) * 110540);

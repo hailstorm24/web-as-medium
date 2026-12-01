@@ -1,12 +1,17 @@
 :root {
-    --bg: #26262a;     /* land */
-    --water: #111114;
-    --ink: #efe9dc;
-    --muted: #9a9384;
-    --road: #34312a;
-    --dot: #f2b441;
-    --station: #7fc6d9;
-    --station-dim: rgba(127, 198, 217, 0.35);
+    /* Grayscale for now (sky colors are off: sky.enabled in js/config.js).
+       The night colors were: --bg #26262a, --water #111114, --ink #efe9dc, --muted #9a9384,
+       --road #34312a, --dot #f2b441, --station #7fc6d9, --station-dim rgba(127, 198, 217, 0.35).
+       js/sky.js keeps its own copy of them, so turning the sky back on brings the colors back. */
+    --bg: #262626;     /* land */
+    --water: #111111;
+    --ink: #ececec;
+    --muted: #999999;
+    --road: #333333;
+    --dot: #e6e6e6;
+    --station: #bdbdbd;
+    --toll: #80276c;    /* toll marks, rings and the debt meter they pay into */
+    --station-dim: rgba(189, 189, 189, 0.35);
 }
 
 * {
@@ -88,5 +93,157 @@ body {
 }
 
 #tip span {
+    color: rgba(239, 233, 220, 0.6); /* fixed: the tip is always dark, --muted flips by day */
+}
+
+/* Big Dig debt meter (js/debt.js): a thermometer bottom-right. Each toll's $ floats into it. */
+#debt {
+    --glow: 0;
+    position: fixed;
+    right: 28px;
+    bottom: 28px;
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: flex-end;
+    text-align: right;
+    gap: 14px;
+    pointer-events: none;
+}
+
+#debt[hidden] {
+    display: none;
+}
+
+#debt .tube {
+    position: relative;
+    width: 8px;
+    height: min(36vh, 320px);
+    border: 1px solid color-mix(in srgb, var(--muted) 60%, transparent);
+    border-radius: 4px;
+}
+
+#debt .fill {
+    position: absolute;
+    left: 1px;
+    right: 1px;
+    bottom: 1px;
+    border-radius: 3px;
+    background: var(--toll);
+    opacity: calc(0.55 + 0.45 * var(--glow));
+    box-shadow: 0 0 calc(12px * var(--glow)) var(--toll);
+    transition: height 300ms ease-out;
+}
+
+#debt .amount {
+    font-size: 22px;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+
+#debt .cents {
     color: var(--muted);
+    font-size: 15px;
+}
+
+#debt .unpaid {
+    margin-top: 3px;
+    font: 11px/1.3 system-ui, sans-serif;
+    color: var(--muted);
+}
+
+/* The < (and the column) toggle the estimate bars (js/debt.js). */
+#debt .open {
+    font: inherit;
+    color: var(--ink);
+    background: none;
+    border: none;
+    padding: 0 0 0 4px;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+#debt .open:hover {
+    color: var(--toll);
+}
+
+#debt .open:focus-visible {
+    outline: 1px solid var(--toll);
+    outline-offset: 2px;
+}
+
+#debt .tube {
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+/* What it was supposed to cost: hollow bars, one per estimate, oldest farthest left,
+   the newest right against the column. */
+#debt .estimates {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: min(36vh, 320px);
+    margin-right: -11px; /* #debt's 14px gap, down to the bars' own 3px */
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+#debt .estimates[hidden] {
+    display: none;
+}
+
+#debt .bar {
+    position: relative;
+    box-sizing: border-box;
+    width: 8px;
+    border: 1px solid color-mix(in srgb, var(--muted) 60%, transparent);
+    border-radius: 4px;
+    transform-origin: bottom;
+    animation: bar-grow 600ms cubic-bezier(0.3, 0.7, 0.2, 1) both;
+    transition: border-color 300ms, opacity 300ms;
+}
+
+/* Bars rise one after another when opened. */
+#debt .bar:nth-child(2) { animation-delay: 30ms; }
+#debt .bar:nth-child(3) { animation-delay: 60ms; }
+#debt .bar:nth-child(4) { animation-delay: 90ms; }
+#debt .bar:nth-child(5) { animation-delay: 120ms; }
+#debt .bar:nth-child(6) { animation-delay: 150ms; }
+#debt .bar:nth-child(7) { animation-delay: 180ms; }
+#debt .bar:nth-child(8) { animation-delay: 210ms; }
+#debt .bar:nth-child(9) { animation-delay: 240ms; }
+#debt .bar:nth-child(10) { animation-delay: 270ms; }
+#debt .bar:nth-child(11) { animation-delay: 300ms; }
+#debt .bar:nth-child(12) { animation-delay: 330ms; }
+#debt .bar:nth-child(13) { animation-delay: 360ms; }
+
+@keyframes bar-grow {
+    from { transform: scaleY(0); }
+    to { transform: scaleY(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #debt .bar { animation: none; transition: none; }
+}
+
+#debt .bar.on {
+    border-color: var(--toll);
+}
+
+#debt .bar.later {
+    opacity: 0.15;
+}
+
+#debt .bar:hover::after {
+    content: attr(data-tip);
+    position: absolute;
+    bottom: calc(100% + 6px);
+    right: 0; /* grows leftward: the meter sits against the right edge of the screen */
+    padding: 4px 7px;
+    border-radius: 3px;
+    background: rgba(17, 17, 17, 0.92);
+    color: #ececec;
+    font: 11px/1.2 system-ui, sans-serif;
+    white-space: nowrap;
+    z-index: 2;
 }
