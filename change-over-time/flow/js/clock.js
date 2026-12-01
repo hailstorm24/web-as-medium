@@ -1,0 +1,52 @@
+// The page's clock, in Boston time. Colors (js/sky.js) and traffic (js/hourly.js) both read it.
+//
+// URL switches (Boston time):
+//   ?time=18:40        pin the clock to 6:40 pm today
+//   ?date=2026-06-21   use another day (with ?time, or alone for the current time of day)
+//   ?timelapse=60      play a whole day in 60 seconds (starts from ?time/?date if given)
+
+const TZ = 'America/New_York';
+
+// Returns { now(), moving, lapseSec }. now() gives the page's current instant as a Date.
+export function createClock(params) {
+  const real = new Date();
+  const today = bostonParts(real);
+  const [y, mo, d] = params.get('date')?.split('-').map(Number) ?? [today.y, today.mo, today.d];
+  const [h, mi] = params.get('time')?.split(':').map(Number) ?? [today.h, today.mi];
+  const pinned = params.has('time') || params.has('date');
+  const start = pinned ? bostonInstant(y, mo, d, h, mi, params.has('time') ? 0 : today.s) : real;
+
+  const lapseSec = params.has('timelapse') ? Number(params.get('timelapse')) || 60 : 0;
+  const t0 = performance.now();
+  const now = () => {
+    if (lapseSec) return new Date(start.getTime() + (performance.now() - t0) * (86400 / lapseSec));
+    return pinned ? start : new Date();
+  };
+  return { now, moving: Boolean(lapseSec) || !pinned, lapseSec };
+}
+
+// Made once: the traffic reads the clock every frame.
+const FORMAT = new Intl.DateTimeFormat('en-US', {
+  timeZone: TZ, hourCycle: 'h23',
+  year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit',
+});
+
+export function bostonParts(date) {
+  const parts = FORMAT.formatToParts(date);
+  const get = (type) => Number(parts.find((p) => p.type === type).value);
+  return { y: get('year'), mo: get('month'), d: get('day'), h: get('hour'), mi: get('minute'), s: get('second') };
+}
+
+// The instant when Boston's wall clock reads the given date and time.
+export function bostonInstant(y, mo, d, h, mi, s = 0) {
+  const guess = Date.UTC(y, mo - 1, d, h, mi, s);
+  const p = bostonParts(new Date(guess));
+  const offset = Date.UTC(p.y, p.mo - 1, p.d, p.h, p.mi, p.s) - guess; // Boston minus UTC
+  return new Date(guess - offset);
+}
+
+const pad = (n) => String(n).padStart(2, '0');
+export const bostonClock = (date) => {
+  const p = bostonParts(date);
+  return `${p.y}-${pad(p.mo)}-${pad(p.d)} ${pad(p.h)}:${pad(p.mi)}`;
+};

@@ -1,0 +1,117 @@
+import { CONFIG } from './config.js';
+import { loadLive } from './load.js';
+import { createRenderer } from './render.js';
+import { startSky } from './sky.js';
+import { createClock } from './clock.js';
+import { createHourly } from './hourly.js';
+import { createDebtMeter } from './debt.js';
+
+// The page has no text of its own. #status only appears if loading fails, or with ?debug.
+const status = document.getElementById('status');
+const say = (text) => { status.textContent = text; status.hidden = false; };
+if (CONFIG.basemap?.attribution) document.getElementById('credit').innerHTML = CONFIG.basemap.attribution;
+
+// URL switches: ?lines=1 / ?stations=1 / ?hourly=1 to show, =0 to hide.
+const params = new URLSearchParams(location.search);
+for (const [param, key] of [['lines', 'roadLines'], ['stations', 'stations']]) {
+  if (params.has(param)) CONFIG[key] = params.get(param) !== '0';
+}
+if (params.has('hourly')) CONFIG.traffic.hourly = params.get('hourly') !== '0';
+
+// Boston time, shared by the colors and the traffic. ?time, ?date and ?timelapse set it.
+const clock = createClock(params);
+
+async function loadCurrent() {
+  try {
+    const data = await loadLive(CONFIG, AbortSignal.timeout(CONFIG.liveTimeoutMs));
+    return { data, from: 'live from MassDOT' };
+  } catch (err) {
+    console.warn('Live load failed, using saved copy:', err);
+    const res = await fetch(CONFIG.fallbackUrl);
+    if (!res.ok) throw new Error(`Live load failed (${err.message}) and no saved copy found`);
+    const data = await res.json();
+    return { data, from: `saved copy from ${data.meta.generated.slice(0, 10)}` };
+  }
+}
+
+// How traffic spreads over the day; without it, every road shows its daily average all day.
+async function loadHourly() {
+  if (!CONFIG.traffic.hourly) return null;
+  try {
+    const res = await fetch(CONFIG.traffic.url);
+    return res.ok ? await res.json() : null;
+  } catch {
+    return null;
+  }
+}
+
+// Background water shapes; the page still works without them.
+async function loadBasemap() {
+  if (CONFIG.basemap?.type !== 'water') return null;
+  try {
+    const res = await fetch(CONFIG.basemap.url);
+    return res.ok ? await res.json() : null;
+  } catch {
+    return null;
+  }
+}
+
+try {
+  const [{ data, from }, basemap, hourlyData] = await Promise.all([loadCurrent(), loadBasemap(), loadHourly()]);
+  const hourly = hourlyData ? createHourly(hourlyData) : null;
+  window.trafficData = data; // handy for poking at in the console
+
+  // What's left to pay on the Big Dig's toll-road bonds; each toll on the map pays it down.
+  // It splits each day's payment across the day's tolls, so it asks the renderer how many
+  // tolls the map shows at a given traffic level (renderer is made just below).
+  let renderer = null;
+  const debtEl = document.getElementById('debt');
+  const meter = CONFIG.debt?.enabled && CONFIG.tolls?.enabled
+    ? createDebtMeter(debtEl, CONFIG.debt, clock, {
+      rate: (levels) => renderer.tollRate(levels),
+      levelsAt: (date) => (hourly ? hourly.at(date) : null),
+      lapseSec: clock.lapseSec,
+    })
+    : null;
+  debtEl.hidden = !meter;
+
+  renderer = createRenderer({
+    waterCanvas: document.getElementById('water'),
+    basemap,
+    roadsCanvas: document.getElementById('roads'),
+    dotsCanvas: document.getElementById('dots'),
+    tip: document.getElementById('tip'),
+    data,
+    config: CONFIG,
+    hourly,
+    clock,
+    onToll: meter ? () => meter.pay() : null,
+  });
+
+  // Colors follow the sun over Boston (js/sky.js). ?sky=0 turns it off.
+  const sky = CONFIG.sky?.enabled ? startSky(CONFIG.sky, params, clock, renderer.recolor) : null;
+
+  // The page shows one year: the newest in data.years. The data format and renderer
+  // handle any number of years; to add a year picker, merge more years into
+  // data.years and call renderer.setYear(year) when the reader picks one.
+  const { years, stats } = renderer;
+  const year = years[years.length - 1];
+  renderer.setYear(year);
+  document.title = `greater boston traffic ${year}`;
+
+  // Add ?debug to the URL to see the year, data source, dot count and drawing speed.
+  if (params.has('debug')) {
+    const summary = `${year} · ${Object.keys(data.roads).length} roads · ${from}`;
+    setInterval(() => {
+      const level = stats.levels?.['1'];
+      const traffic = level
+        ? ` · ${hourly.dayType(clock.now())} interstate traffic ×${level.peak.toFixed(2)} commute way, ×${level.counter.toFixed(2)} other way`
+        : '';
+      const toll = meter ? ` · each toll pays $${meter.perToll().toFixed(2)} (${renderer.tollRate(stats.levels).toFixed(1)} tolls/s)` : '';
+      say(`${summary}${sky ? ` · ${sky.describe()}` : ''}${traffic}${toll} · ${stats.dots.toLocaleString()} dots · ${stats.drawMs.toFixed(1)} ms/frame · ${stats.fps} fps`);
+    }, 1000);
+  }
+} catch (err) {
+  say(`Couldn't load traffic data: ${err.message}`);
+  console.error(err);
+}

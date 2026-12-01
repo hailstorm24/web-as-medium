@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>greater boston traffic</title>
+    <link rel="stylesheet" href="https://use.typekit.net/nak6tdv.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main id="stage">
+        <div id="basemap" class="tiles"></div>
+        <canvas id="water"></canvas>
+        <canvas id="roads"></canvas>
+        <canvas id="dots"></canvas>
+        <div id="labels" class="tiles"></div>
+        <div id="tip" hidden></div>
+    </main>
+
+    <!-- Big Dig debt meter (js/debt.js). -->
+    <aside id="debt" hidden></aside>
+
+    <!-- Only shown if loading fails, or with ?debug in the URL. -->
+    <p id="status" role="status" hidden></p>
+
+    <footer id="credit"></footer>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+
+</html>
