@@ -26,6 +26,8 @@ then open http://localhost:8137
 - `data/hourly.json`: hourly traffic curves from FHWA counts. Refresh with `node scripts/hourly.mjs [year]`.
 - `js/render.js`: canvas drawing and animation, including the toll rings.
 - `js/debt.js`: the Big Dig debt meter.
+- `js/headlines.js`: Boston Globe Big Dig headlines crawling across the top, picked at random and weighted by influence tier, with no repeats within 20 (`?headlines=0` hides them).
+- `data/headlines.json`: those headlines, built from `../data/big-dig-globe-headlines-all.csv`. Rebuild with `node scripts/headlines.mjs`.
 - `data/latest.json`: saved copy, used if the live fetch fails. Refresh with `node scripts/snapshot.mjs`.
 - `data/basemap.json`: the background's water shapes (reservoirs, lakes, rivers, harbor and ocean)
   from MassGIS 1:25,000 hydrography, simplified and clipped to the map area. Rebuild with

@@ -100,6 +100,20 @@ export const CONFIG = {
   // schedule. Within a fiscal year it moves evenly (the bonds actually pay interest twice
   // a year and principal once). Every figure, with its page, is in
   // change-over-time/data/big-dig-costs.csv.
+  // Boston Globe Big Dig headlines crawling across the top, picked at random (js/headlines.js).
+  // data/headlines.json is built from change-over-time/data/big-dig-globe-headlines-all.csv by
+  // node scripts/headlines.mjs. ?headlines=0 in the URL hides them.
+  headlines: {
+    enabled: true,
+    url: 'data/headlines.json',
+    pxPerSec: 60, // crawl speed
+    // How often each headline comes up, by its tier in the CSV (1 = most influential).
+    // Headlines outside the top 100 have no tier.
+    weights: { 1: 8, 2: 4, 3: 2, none: 1 },
+    noRepeatWithin: 20, // a headline can't come back until this many others have shown
+    holdMs: 7000, // with reduced motion: how long each headline stays before swapping
+  },
+
   debt: {
     enabled: true,
     payoffYear: 2039,

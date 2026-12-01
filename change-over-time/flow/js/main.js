@@ -5,18 +5,28 @@ import { startSky } from './sky.js';
 import { createClock } from './clock.js';
 import { createHourly } from './hourly.js';
 import { createDebtMeter } from './debt.js';
+import { createHeadlines } from './headlines.js';
 
 // The page has no text of its own. #status only appears if loading fails, or with ?debug.
 const status = document.getElementById('status');
 const say = (text) => { status.textContent = text; status.hidden = false; };
 if (CONFIG.basemap?.attribution) document.getElementById('credit').innerHTML = CONFIG.basemap.attribution;
 
-// URL switches: ?lines=1 / ?stations=1 / ?hourly=1 to show, =0 to hide.
+// URL switches: ?lines=1 / ?stations=1 / ?hourly=1 / ?headlines=1 to show, =0 to hide.
 const params = new URLSearchParams(location.search);
 for (const [param, key] of [['lines', 'roadLines'], ['stations', 'stations']]) {
   if (params.has(param)) CONFIG[key] = params.get(param) !== '0';
 }
 if (params.has('hourly')) CONFIG.traffic.hourly = params.get('hourly') !== '0';
+if (params.has('headlines')) CONFIG.headlines.enabled = params.get('headlines') !== '0';
+
+// Globe headlines across the top. Independent of the map, so it starts right away.
+if (CONFIG.headlines?.enabled) {
+  fetch(CONFIG.headlines.url)
+    .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`))))
+    .then(({ headlines }) => createHeadlines(document.getElementById('headlines'), headlines, CONFIG.headlines))
+    .catch((err) => console.warn('Headlines failed to load:', err));
+}
 
 // Boston time, shared by the colors and the traffic. ?time, ?date and ?timelapse set it.
 const clock = createClock(params);

@@ -74,7 +74,7 @@ body {
 
 #status {
     position: fixed;
-    top: 12px;
+    top: 48px; /* below the headlines */
     left: 12px;
     margin: 0;
     font: 12px/1.4 system-ui, sans-serif;
@@ -94,6 +94,57 @@ body {
 
 #tip span {
     color: rgba(239, 233, 220, 0.6); /* fixed: the tip is always dark, --muted flips by day */
+}
+
+/* Globe headlines crawling across the top (js/headlines.js). */
+#headlines {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    overflow: hidden;
+    padding: 9px 0 10px;
+    background: linear-gradient(color-mix(in srgb, var(--bg) 92%, transparent), transparent);
+    white-space: nowrap;
+    font-size: 17px;
+    line-height: 1.2;
+    /* fade the ends so headlines enter and leave softly */
+    mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+}
+
+#headlines[hidden] {
+    display: none;
+}
+
+#headlines .track {
+    display: inline-block;
+    will-change: transform;
+}
+
+#headlines .headline {
+    display: inline-block;
+    padding-right: 64px; /* gap between headlines; padding (not margin) so the crawl counts it */
+    color: var(--ink);
+    text-decoration: none;
+}
+
+#headlines a.headline:hover {
+    color: var(--toll);
+}
+
+#headlines time {
+    margin-right: 10px;
+    font: 11px/1 system-ui, sans-serif;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+/* Reduced motion: one headline at a time, centered. */
+@media (prefers-reduced-motion: reduce) {
+    #headlines { text-align: center; mask-image: none; }
+    #headlines .headline { padding-right: 0; }
 }
 
 /* Big Dig debt meter (js/debt.js): a thermometer bottom-right. Each toll's $ floats into it. */
