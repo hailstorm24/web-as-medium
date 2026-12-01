@@ -107,7 +107,7 @@ try {
   const { years, stats } = renderer;
   const year = years[years.length - 1];
   renderer.setYear(year);
-  document.title = `greater boston traffic ${year}`;
+  document.title = `big dig`;
 
   // Add ?debug to the URL to see the year, data source, dot count and drawing speed.
   if (params.has('debug')) {
