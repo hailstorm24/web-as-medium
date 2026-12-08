@@ -11,7 +11,8 @@
 //   of the record. Each year has a heading for screen readers; on screen, the headlines' own
 //   dates are enough. (Other looks, shaded bands, space only, and untiered headlines drawn
 //   as bars, are in commit 4fc08e2.)
-// - Size by tier (config.chronology.sizes): the most influential are biggest. Nothing is
+// - Size by tier (config.chronology.sizes): the most influential are biggest. Tier 3 looks
+//   like tier 2 (config.chronology.sameAs). Nothing is
 //   folded away: the length of 2006 is the point.
 // - Each headline links to its article, in a new tab, as in the crawl before.
 //
@@ -25,7 +26,6 @@ import { formatDate } from './headlines.js';
 
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const yearOf = (h) => Number(h.date.slice(0, 4));
-const tierKey = (h) => (h.tier == null ? 'none' : String(h.tier));
 
 export function createChronology(root, items, config, { onClose } = {}) {
   const sorted = items
@@ -33,11 +33,12 @@ export function createChronology(root, items, config, { onClose } = {}) {
     .sort((a, b) => (a.h.date < b.h.date ? -1 : a.h.date > b.h.date ? 1 : a.i - b.i))
     .map(({ h }) => h);
   const rowOf = new Map(); // headline -> li
+  // Which look a headline gets: its tier, unless config.sameAs folds that tier into another.
+  const tierKey = (h) => (h.tier == null ? 'none' : String(config.sameAs?.[h.tier] ?? h.tier));
 
   root.setAttribute('aria-label', text('chronology.label'));
   root.style.setProperty('--size-1', `${config.sizes[1]}px`);
   root.style.setProperty('--size-2', `${config.sizes[2]}px`);
-  root.style.setProperty('--size-3', `${config.sizes[3]}px`);
   root.style.setProperty('--size-none', `${config.sizes.none}px`);
   root.style.setProperty('--close-ms', `${config.closeMs}ms`);
 

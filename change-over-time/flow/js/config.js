@@ -147,10 +147,12 @@ export const CONFIG = {
   },
 
   // The chronology (js/chronology.js): every headline in date order, opened by clicking one in
-  // the crawl. Sizes are font sizes in px by tier (1 = most influential).
+  // the crawl. Sizes are font sizes in px by tier (1 = most influential). Tier 3 is drawn as
+  // tier 2 (sameAs), so there are three looks: tier 1, tiers 2-3, and untiered.
   chronology: {
     enabled: true,
-    sizes: { 1: 24, 2: 19, 3: 16, none: 14 },
+    sizes: { 1: 24, 2: 19, none: 14 },
+    sameAs: { 3: 2 }, // tier -> the tier it looks like
     slideMs: 700,       // the picked headline sliding left
     unrollMs: 900,      // the list unrolling below it
     closeMs: 300,       // fading out on close
