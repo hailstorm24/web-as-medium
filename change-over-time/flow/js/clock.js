@@ -67,6 +67,10 @@ export function bostonTime(date, { seconds = false } = {}) {
   return `${h % 12 || 12}:${two(mi)}${seconds ? `:${two(s)}` : ''} ${h < 12 ? 'am' : 'pm'}`;
 }
 
+// "December 7, 2026", in Boston.
+const DATE = new Intl.DateTimeFormat('en-US', { timeZone: TZ, month: 'long', day: 'numeric', year: 'numeric' });
+export const bostonDate = (date) => DATE.format(date);
+
 // "EST" in winter, "EDT" in summer.
 const ZONE = new Intl.DateTimeFormat('en-US', { timeZone: TZ, timeZoneName: 'short' });
 export const bostonZone = (date) => ZONE.formatToParts(date).find((p) => p.type === 'timeZoneName').value;

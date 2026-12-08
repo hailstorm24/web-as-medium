@@ -192,7 +192,7 @@ try {
   });
   renderer.setFrozen(frozen);
 
-  // The key, bottom left: real samples of the map's marks.
+  // The key, top left: real samples of the map's marks.
   const key = CONFIG.key ? createKey(document.getElementById('key'), CONFIG, renderer) : null;
 
   // Redrawn when light mode switches.

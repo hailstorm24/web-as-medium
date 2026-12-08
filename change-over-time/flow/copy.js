@@ -49,19 +49,23 @@ export const COPY = {
   // The intro: a window over the map every time the page loads.
   intro: {
     // Heading. Set to '' for none.
-    title: null,
+    title: '',
     // The body. One string for one paragraph, or a list for several:
     //   body: ['First paragraph.', 'Second paragraph.'],
-    body: null,
-    // A line with the time in Boston, live. {time} -> 3:12 am. Set to '' to leave it out.
-    time: null,
-    // The button that closes it.
-    start: null,
+    body: [
+      "In 1982, planning began on what would become the second most expensive public construction project in U.S history: Boston's Central Artery/Tunnel Project, more commonly known as the 'Big Dig'",
+      "The proposal included moving the central artery underground and creating the greenway in its place, connecting I-90 to Logan airport via tunnel, constructing a bridge across the Charles River, and supporting public transit, with an estimated timeline of seven years and budget of $2.56 billion dollars. Instead, construction spanned sixteen years from 1991 to 2007 and cost the city $14.8 billion, fivefold the original quote.",
+    ],
+    // A line with the time in Boston, live. {time} -> 3:12 PM, {date} -> December 7, 2026.
+    // Set to '' to leave it out.
+    time: '',
+    // The button that closes it. It takes {date} and {time} too, live.
+    start: "{date} {time} - Explore Boston, Massachusetts",
     // Screen reader: name for the window, used only if title is ''.
     label: null,
   },
 
-  // The key, bottom left. Which entries show is set in js/config.js (key.entries).
+  // The key, top left. Which entries show is set in js/config.js (key.entries).
   key: {
     // Heading above the entries. Set to '' for none.
     title: '',
@@ -75,7 +79,7 @@ export const COPY = {
       density: null,
       // Beside a toll point (its ring flashes when the row is hovered).
       toll: "toll zone",
-      // Beside a miniature of the debt meter's column.
+      // Beside a miniature of tce debt meter's column.
       debt: "accrued debt",
       // Beside a patch of water.
       water: null,
@@ -108,7 +112,7 @@ export const COPY = {
   },
 
   status: {
-    // Shown top left only if the traffic data can't load. {error} -> the technical reason.
+    // Shown top right only if the traffic data can't load. {error} -> the technical reason.
     // Was: "Couldn't load traffic data: {error}"
     loadFailed: "Couldn't load traffic data: {error}",
   },

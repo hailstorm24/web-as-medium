@@ -86,13 +86,6 @@ export const CONFIG = {
     ],
   },
 
-  // The debt meter: what's left to pay on the MHS bonds the tolls are pledged to, in
-  // principal + interest. Payments come from MHS tolls plus fixed contract assistance from
-  // the state ($100M + $25M a year), so tolls aren't the only thing paying it down.
-  // Up to June 2025 the meter follows the reported balances; after that, the repayment
-  // schedule. Within a fiscal year it moves evenly (the bonds actually pay interest twice
-  // a year and principal once). Every figure, with its page, is in
-  // change-over-time/data/big-dig-costs.csv.
   // The key, top left (js/key.js). Every candidate entry is listed: set show to pick which
   // appear; reorder to reorder. The words are in copy.js under key.entries. Entries for things
   // that are turned off (station without ?stations=1, road without ?lines=1) never show.
@@ -145,6 +138,13 @@ export const CONFIG = {
     closeMs: 300,       // fading out on close
   },
 
+  // The debt meter, bottom right: what's left to pay on the MHS bonds the tolls are pledged to,
+  // in principal + interest. Payments come from MHS tolls plus fixed contract assistance from
+  // the state ($100M + $25M a year), so tolls aren't the only thing paying it down.
+  // Up to June 2025 the meter follows the reported balances; after that, the repayment
+  // schedule. Within a fiscal year it moves evenly (the bonds actually pay interest twice
+  // a year and principal once). Every figure, with its page, is in
+  // change-over-time/data/big-dig-costs.csv.
   debt: {
     enabled: true,
     payoffYear: 2039,

@@ -1,13 +1,14 @@
 // The intro: a window over the live map explaining the piece, in the author's words (copy.js,
 // under intro). It opens every time the page loads. Once closed, it's gone until the next load.
 //
-// It can carry the time in Boston, live: {time} in copy.js intro.time, e.g. "3:12 am". It's
+// It can carry the time in Boston, live: {time} and {date} in copy.js intro.time and
+// intro.start, e.g. "3:12 PM" and "December 7, 2026". It's
 // the page's clock, so ?time, ?date and ?timelapse move it too.
 //
 // URL switch: ?intro=0 skips it (handy while working on the page).
 
 import { text, paragraphs } from './text.js';
-import { bostonTime } from './clock.js';
+import { bostonTime, bostonDate } from './clock.js';
 
 export function createIntro(dialog, clock, params) {
   // ---------- contents ----------
@@ -22,13 +23,19 @@ export function createIntro(dialog, clock, params) {
   }
   const time = document.createElement('p');
   time.className = 'time';
-  const showTime = () => { time.textContent = text('intro.time', { time: bostonTime(clock.now()) }); };
 
   const close = document.createElement('button');
   close.type = 'button';
   close.className = 'start';
-  close.textContent = text('intro.start');
   close.addEventListener('click', () => dialog.close());
+
+  // The time line and the button can both carry the live date and time.
+  const showTime = () => {
+    const now = clock.now();
+    const values = { time: bostonTime(now).toUpperCase(), date: bostonDate(now) };
+    time.textContent = text('intro.time', values);
+    close.textContent = text('intro.start', values);
+  };
 
   dialog.replaceChildren();
   if (title) {

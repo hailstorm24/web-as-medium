@@ -86,7 +86,7 @@ status line shows the interstate factor in each direction.
 
 ## Tolls and the Big Dig debt
 
-Bottom left is a thermometer of what's left to pay on the bonds the Big Dig's tolls are
+Bottom right is a thermometer of what's left to pay on the bonds the Big Dig's tolls are
 pledged to (MassDOT's Metropolitan Highway System bonds, principal + interest). Every time a
 dot passes a toll point on the map, a ring flashes there and the meter pulses and ticks down.
 
