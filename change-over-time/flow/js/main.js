@@ -7,6 +7,7 @@ import { createHourly } from './hourly.js';
 import { createDebtMeter } from './debt.js';
 import { createHeadlines } from './headlines.js';
 import { text, unwritten } from './text.js';
+import { createKey } from './key.js';
 
 // Every word on the page comes from copy.js (via text()). #status only appears if loading
 // fails, or with ?debug.
@@ -109,8 +110,12 @@ try {
     onToll: meter ? () => meter.pay() : null,
   });
 
+  // The key, bottom left: real samples of the map's marks.
+  const key = CONFIG.key ? createKey(document.getElementById('key'), CONFIG, renderer) : null;
+
   // Colors follow the sun over Boston (js/sky.js). ?sky=0 turns it off.
-  const sky = CONFIG.sky?.enabled ? startSky(CONFIG.sky, params, clock, renderer.recolor) : null;
+  const recolor = () => { renderer.recolor(); key?.redraw(); };
+  const sky = CONFIG.sky?.enabled ? startSky(CONFIG.sky, params, clock, recolor) : null;
 
   // The page shows one year: the newest in data.years. The data format and renderer
   // handle any number of years; to add a year picker, merge more years into

@@ -28,7 +28,7 @@ import { text, escapeHtml } from './text.js';
 
 const TRANSITION_MS = 900;
 const WIDTH_BUCKETS = 12;
-const RING_MS = 600;       // how long a toll ring takes to fade
+export const RING_MS = 600; // how long a toll ring takes to fade
 const RING_GAP_MS = 90;    // at most one new ring per toll point this often (busy roads)
 
 export function createRenderer({ waterCanvas, roadsCanvas, dotsCanvas, tip, data, basemap, config, hourly, clock, onToll }) {
@@ -52,6 +52,7 @@ export function createRenderer({ waterCanvas, roadsCanvas, dotsCanvas, tip, data
 
   let scene = null;
   let lastView = null;
+  let pxPerKm = 0; // map scale, for the key's samples (js/key.js)
   const css = () => getComputedStyle(document.documentElement);
 
   function layout() {
@@ -73,6 +74,10 @@ export function createRenderer({ waterCanvas, roadsCanvas, dotsCanvas, tip, data
       drawWater(waterCanvas, view.project, basemap, width, height);
     }
     lastView = view;
+    // Mercator: the whole world's width is view.scale px; at the map's middle latitude that's
+    // 40,075 km x cos(latitude).
+    const midLat = (config.bbox[1] + config.bbox[3]) / 2;
+    pxPerKm = view.scale / (40075.017 * Math.cos((midLat * Math.PI) / 180));
     const center = view.project(config.traffic.center);
     for (const run of runs) prepareRun(run, view.project, config.dots, center);
     placeGantries(view.project);
@@ -158,22 +163,8 @@ export function createRenderer({ waterCanvas, roadsCanvas, dotsCanvas, tip, data
   function drawTolls(ctx, color) {
     const now = performance.now();
     rings = rings.filter((r) => now - r.born < RING_MS);
-    ctx.strokeStyle = color;
-    ctx.lineWidth = 1.5;
-    for (const g of gantries) {
-      ctx.globalAlpha = 0.7;
-      ctx.beginPath();
-      ctx.arc(g.x, g.y, 4, 0, Math.PI * 2);
-      ctx.stroke();
-    }
-    for (const r of rings) {
-      const age = (now - r.born) / RING_MS;
-      ctx.globalAlpha = (1 - age) ** 2;
-      ctx.beginPath();
-      ctx.arc(r.x, r.y, 5 + 20 * age, 0, Math.PI * 2);
-      ctx.stroke();
-    }
-    ctx.globalAlpha = 1;
+    for (const g of gantries) drawTollMark(ctx, g.x, g.y, color);
+    for (const r of rings) drawTollRing(ctx, r.x, r.y, (now - r.born) / RING_MS, color);
   }
 
   function drawStatic() {
@@ -338,7 +329,29 @@ export function createRenderer({ waterCanvas, roadsCanvas, dotsCanvas, tip, data
   }
   requestAnimationFrame(frame);
 
-  return { years, setYear, recolor, stats, tollRate, get year() { return year; } };
+  return { years, setYear, recolor, stats, tollRate, get year() { return year; }, get pxPerKm() { return pxPerKm; } };
+}
+
+// A toll point's resting mark, and a ring flashing out of it (age 0 -> 1 over RING_MS).
+// Exported so the key (js/key.js) draws exactly what the map draws.
+export function drawTollMark(ctx, x, y, color) {
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 1.5;
+  ctx.globalAlpha = 0.7;
+  ctx.beginPath();
+  ctx.arc(x, y, 4, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.globalAlpha = 1;
+}
+
+export function drawTollRing(ctx, x, y, age, color) {
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 1.5;
+  ctx.globalAlpha = (1 - age) ** 2;
+  ctx.beginPath();
+  ctx.arc(x, y, 5 + 20 * age, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.globalAlpha = 1;
 }
 
 // Converts a run from lng/lat to screen pixels and scatters its dots (in place).

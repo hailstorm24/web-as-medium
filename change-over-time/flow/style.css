@@ -298,3 +298,90 @@ body {
     white-space: nowrap;
     z-index: 2;
 }
+
+/* The key, bottom left (js/key.js). Opens upward from the glyph in the corner. */
+#key {
+    position: fixed;
+    left: 28px;
+    bottom: 28px;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    font: 12px/1.3 system-ui, sans-serif;
+    color: var(--muted);
+}
+
+#key[hidden],
+#key .panel[hidden] {
+    display: none;
+}
+
+#key .panel {
+    padding: 10px 14px 10px 4px;
+    border-radius: 4px;
+    /* the map's own land color behind the samples, so they look as they do on the map */
+    background: color-mix(in srgb, var(--bg) 90%, transparent);
+}
+
+#key h2 {
+    margin: 0 0 6px calc(var(--sample-w) + 6px);
+    font: inherit;
+    color: var(--ink);
+}
+
+#key ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+#key li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: var(--row-h);
+    margin: 4px 0;
+}
+
+/* Samples are taller than their rows so a toll ring can reach its full size. */
+#key canvas {
+    flex: none;
+    width: var(--sample-w);
+    height: var(--sample-h);
+    margin: calc((var(--row-h) - var(--sample-h)) / 2) 0;
+    pointer-events: none;
+}
+
+/* The corner glyph: a toll mark around a dot, the map in miniature. */
+#key .glyph {
+    position: relative;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: 1.5px solid color-mix(in srgb, var(--muted) 70%, transparent);
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--bg) 90%, transparent);
+    cursor: pointer;
+}
+
+#key .glyph::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 3px;
+    height: 3px;
+    background: var(--dot);
+}
+
+#key .glyph:hover,
+#key.open .glyph {
+    border-color: var(--toll);
+}
+
+#key .glyph:focus-visible {
+    outline: 1px solid var(--toll);
+    outline-offset: 2px;
+}

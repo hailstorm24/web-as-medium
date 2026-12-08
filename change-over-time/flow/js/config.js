@@ -100,6 +100,23 @@ export const CONFIG = {
   // schedule. Within a fiscal year it moves evenly (the bonds actually pay interest twice
   // a year and principal once). Every figure, with its page, is in
   // change-over-time/data/big-dig-costs.csv.
+  // The key, bottom left (js/key.js). Every candidate entry is listed: set show to pick which
+  // appear; reorder to reorder. The words are in copy.js under key.entries. Entries for things
+  // that are turned off (station without ?stations=1, road without ?lines=1) never show.
+  key: {
+    enabled: true,
+    open: true, // open when the page loads (the glyph in the corner opens and closes it)
+    entries: [
+      { id: 'dot', show: true },                     // one dot = dots.vehiclesPerDot vehicles a day
+      { id: 'density', show: true, volume: 150000 }, // a stretch of road this busy (vehicles/day)
+      { id: 'toll', show: true },                    // toll point, and the ring when a car pays
+      { id: 'debt', show: true },                    // the debt meter's column
+      { id: 'water', show: false },
+      { id: 'road', show: false },                   // road lines (only with ?lines=1)
+      { id: 'station', show: false },                // count stations (only with ?stations=1)
+    ],
+  },
+
   // Boston Globe Big Dig headlines crawling across the top, picked at random (js/headlines.js).
   // data/headlines.json is built from change-over-time/data/big-dig-globe-headlines-all.csv by
   // node scripts/headlines.mjs. ?headlines=0 in the URL hides them.

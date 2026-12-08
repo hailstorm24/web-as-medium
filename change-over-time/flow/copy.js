@@ -11,6 +11,8 @@
 //
 // "Was:" notes record what the slot said before this file existed. They're for reference only;
 // they don't appear on the page.
+//
+// '' (empty quotes) means deliberately blank: the page shows nothing there.
 
 export const COPY = {
   page: {
@@ -55,6 +57,34 @@ export const COPY = {
       '2001 CSU8': null, //         was: "annual update"
       '2002 CSU9': null, //         was: "annual update"
       'final budget': null, //      was: "final budget"
+    },
+  },
+
+  // The key, bottom left. Which entries show is set in js/config.js (key.entries).
+  key: {
+    // Heading above the entries. Set to '' for none.
+    title: null,
+    // Screen reader: name for the key as a whole.
+    label: null,
+    // Screen reader: the corner glyph that opens and closes it.
+    open: null,
+    close: null,
+    entries: {
+      // Beside one dot. {vehicles} -> 10,000 (dots.vehiclesPerDot in js/config.js).
+      dot: null,
+      // Beside a stretch of road full of dots. {volume} -> 150,000 (set in js/config.js).
+      // It shows the daily average: the map thins it at night and thickens it at rush hour.
+      density: null,
+      // Beside a toll point (its ring flashes when the row is hovered).
+      toll: null,
+      // Beside a miniature of the debt meter's column.
+      debt: null,
+      // Beside a patch of water.
+      water: null,
+      // Beside a road line (only shown with ?lines=1).
+      road: null,
+      // Beside a count station (only shown with ?stations=1).
+      station: null,
     },
   },
 
