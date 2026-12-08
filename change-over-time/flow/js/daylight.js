@@ -21,7 +21,7 @@ export function startDaylight(config, params, clock, onChange) {
   const root = document.documentElement;
   const curtain = document.getElementById('curtain');
   const half = config.fadeMs / 2;
-  curtain.style.setProperty('--fade-ms', `${half}ms`);
+  root.style.setProperty('--fade-ms', `${half}ms`);
 
   const pinned = ['day', 'night'].includes(params.get('light')) ? params.get('light') : null;
   const altitude = () => sunAltitude(clock.now(), config.lat, config.lon);
@@ -36,11 +36,13 @@ export function startDaylight(config, params, clock, onChange) {
     if (next === state.mode || state.fading) return;
     state.fading = true;
     curtain.classList.add('down');
+    root.classList.add('dark-out'); // for the intro, which sits above the curtain
     setTimeout(() => {
       state.mode = next;
       root.dataset.light = next;
       onChange();
       curtain.classList.remove('down');
+      root.classList.remove('dark-out');
       setTimeout(() => { state.fading = false; }, half);
     }, half);
   }

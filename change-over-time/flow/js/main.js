@@ -34,6 +34,15 @@ if (params.has('headlines')) CONFIG.headlines.enabled = params.get('headlines') 
 // Boston time, shared by the colors and the traffic. ?time, ?date and ?timelapse set it.
 const clock = createClock(params);
 
+// Light by day, dark by night, with a fade to black at sunrise and sunset (js/daylight.js).
+// Starts before anything else so the intro and the loading page are already in the right
+// colors. The map and key join `redraw` once they exist.
+const redraw = [];
+const recolor = () => { for (const f of redraw) f(); };
+const daylight = CONFIG.daylight?.enabled && !CONFIG.sky?.enabled
+  ? startDaylight(CONFIG.daylight, params, clock, recolor)
+  : null;
+
 // The intro, over the map every time the page loads. It doesn't wait for the map: the map
 // loads behind it.
 if (CONFIG.intro?.enabled) createIntro(document.getElementById('intro'), clock, params);
@@ -138,10 +147,9 @@ try {
   const key = CONFIG.key ? createKey(document.getElementById('key'), CONFIG, renderer) : null;
 
   // Colors follow the sun over Boston (js/sky.js). ?sky=0 turns it off.
-  const recolor = () => { renderer.recolor(); key?.redraw(); };
+  redraw.push(renderer.recolor);
+  if (key) redraw.push(key.redraw);
   const sky = CONFIG.sky?.enabled ? startSky(CONFIG.sky, params, clock, recolor) : null;
-  // Light by day, dark by night, with a fade to black at sunrise and sunset (js/daylight.js).
-  const daylight = CONFIG.daylight?.enabled && !sky ? startDaylight(CONFIG.daylight, params, clock, recolor) : null;
 
   // The page shows one year: the newest in data.years. The data format and renderer
   // handle any number of years; to add a year picker, merge more years into

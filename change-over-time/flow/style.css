@@ -24,9 +24,7 @@
    - Water and roads: APCA reads near-black pairs as zero, so these match OKLab lightness
      difference instead. Water stays darker than land (-0.09), as water does by day; roads
      flip to darker (-0.05).
-   - Toll: its hue and chroma kept, and lightness solved for the same total color difference
-     from the land as at night (OKLab ΔE 0.22). The night purple itself would read more than
-     twice as strong by day (ΔE 0.55).
+   - Toll: the same purple day and night, so it reads as one color throughout.
    - --dot-scale: light dots on dark ground look bigger than dark dots on light ground
      (irradiation), so day dots are drawn 15% bigger to look the same size. */
 :root[data-light="day"] {
@@ -37,7 +35,6 @@
     --road: #e0e0e0;
     --dot: #393939;
     --station: #767676;
-    --toll: #f896dd;
     --station-dim: rgba(118, 118, 118, 0.35);
     --dot-scale: 1.15;
 }
@@ -55,6 +52,18 @@
 
 #curtain.down {
     opacity: 1;
+}
+
+/* The intro sits in the browser's top layer, above the curtain, so it fades on its own:
+   the window and the dimming behind it both go, leaving the curtain's black. */
+#intro,
+#intro::backdrop {
+    transition: opacity var(--fade-ms, 1500ms) ease-in-out;
+}
+
+:root.dark-out #intro,
+:root.dark-out #intro::backdrop {
+    opacity: 0;
 }
 
 * {

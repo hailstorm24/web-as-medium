@@ -108,8 +108,8 @@ The page is in light mode while the sun is up over Boston and dark mode after su
 (`js/daylight.js`, settings under `daylight` in `js/config.js`). If the page is open when the sun
 crosses the horizon, it fades to black over 1.5 s, switches, and fades back in. The day palette
 in `style.css` is derived from the night one: each pair (text, dots, stations on land) keeps its
-APCA contrast with the polarity flipped. Water and roads keep their OKLab lightness difference
-and the toll color its total OKLab color difference. Day dots are drawn 15% bigger to make up
+APCA contrast with the polarity flipped. Water and roads keep their OKLab lightness difference.
+The toll purple is the same day and night. Day dots are drawn 15% bigger to make up
 for the irradiation illusion. The comment above `:root[data-light="day"]` has the numbers.
 
 - `?light=day` / `?light=night`: pin a mode, to compare them
