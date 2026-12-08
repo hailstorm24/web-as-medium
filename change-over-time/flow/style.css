@@ -346,6 +346,25 @@ body {
     border-color: var(--toll);
 }
 
+/* Each bar's year underneath, read bottom to top like a spine (8px bars don't leave room for
+   it flat). It hangs into the margin below the meter, so the bars don't move. */
+#debt .bar .year {
+    position: absolute;
+    top: calc(100% + 3px);
+    left: 50%;
+    font: 9px/1 system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+    writing-mode: vertical-rl;
+    transform: translateX(-50%) rotate(180deg);
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+#debt .bar.on .year {
+    color: var(--ink);
+}
+
 #debt .bar.later {
     opacity: 0.15;
 }

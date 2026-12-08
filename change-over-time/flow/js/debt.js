@@ -156,6 +156,12 @@ function createEstimates(root, list, clock) {
     e.el.className = 'bar';
     e.el.style.height = `${(e.cost / max) * 100}%`;
     e.el.dataset.tip = `${e.date[0]} · ${text(['debt', 'estimates', e.name])} · ${short(e.cost)}`;
+    // The year it was issued, under the bar.
+    const year = document.createElement('span');
+    year.className = 'year';
+    year.textContent = e.date[0];
+    year.setAttribute('aria-hidden', 'true');
+    e.el.append(year);
     bars.appendChild(e.el);
   }
   // #debt is row-reverse: tube, bars, readout puts the bars between them, against the tube.
