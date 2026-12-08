@@ -96,7 +96,23 @@ dot passes a toll point on the map, a ring flashes there and the meter pulses an
 
 `debt.enabled` / `tolls.enabled` in `js/config.js` turn them off.
 
-## Colors through the day
+## Day and night
+
+The page is in light mode while the sun is up over Boston and dark mode after sunset
+(`js/daylight.js`, settings under `daylight` in `js/config.js`). If the page is open when the sun
+crosses the horizon, it fades to black over 1.5 s, switches, and fades back in. The day palette
+in `style.css` is derived from the night one: each pair (text, dots, stations on land) keeps its
+APCA contrast with the polarity flipped. Water and roads keep their OKLab lightness difference
+and the toll color its total OKLab color difference. Day dots are drawn 15% bigger to make up
+for the irradiation illusion. The comment above `:root[data-light="day"]` has the numbers.
+
+- `?light=day` / `?light=night`: pin a mode, to compare them
+- `?date=2026-12-07&time=16:10&timelapse=600`: watch a sunset a few seconds after loading
+
+## Colors through the day (physics model, off)
+
+The older model below (`sky`) is off while `daylight` is on.
+
 
 The colors follow the sun over Boston and are worked out from physics (`js/sky.js`):
 

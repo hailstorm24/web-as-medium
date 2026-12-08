@@ -8,6 +8,7 @@ import { createDebtMeter } from './debt.js';
 import { createHeadlines } from './headlines.js';
 import { text, unwritten } from './text.js';
 import { createKey } from './key.js';
+import { startDaylight } from './daylight.js';
 
 // Every word on the page comes from copy.js (via text()). #status only appears if loading
 // fails, or with ?debug.
@@ -116,6 +117,8 @@ try {
   // Colors follow the sun over Boston (js/sky.js). ?sky=0 turns it off.
   const recolor = () => { renderer.recolor(); key?.redraw(); };
   const sky = CONFIG.sky?.enabled ? startSky(CONFIG.sky, params, clock, recolor) : null;
+  // Light by day, dark by night, with a fade to black at sunrise and sunset (js/daylight.js).
+  const daylight = CONFIG.daylight?.enabled && !sky ? startDaylight(CONFIG.daylight, params, clock, recolor) : null;
 
   // The page shows one year: the newest in data.years. The data format and renderer
   // handle any number of years; to add a year picker, merge more years into
@@ -133,7 +136,7 @@ try {
         ? ` · ${hourly.dayType(clock.now())} interstate traffic ×${level.peak.toFixed(2)} commute way, ×${level.counter.toFixed(2)} other way`
         : '';
       const toll = meter ? ` · each toll pays $${meter.perToll().toFixed(2)} (${renderer.tollRate(stats.levels).toFixed(1)} tolls/s)` : '';
-      say(`${summary}${sky ? ` · ${sky.describe()}` : ''}${traffic}${toll} · ${stats.dots.toLocaleString()} dots · ${stats.drawMs.toFixed(1)} ms/frame · ${stats.fps} fps`);
+      say(`${summary}${sky ? ` · ${sky.describe()}` : ''}${daylight ? ` · ${daylight.describe()}` : ''}${traffic}${toll} · ${stats.dots.toLocaleString()} dots · ${stats.drawMs.toFixed(1)} ms/frame · ${stats.fps} fps`);
     }, 1000);
   }
 } catch (err) {

@@ -44,7 +44,7 @@ const AVAILABLE = {
 const SAMPLES = {
   // One dot, at its size on the map.
   dot(ctx, colors, entry, { config }) {
-    const s = config.dots.sizePx;
+    const s = config.dots.sizePx * colors.dotScale;
     ctx.fillStyle = colors.dot;
     ctx.fillRect(-s / 2, -s / 2, s, s);
   },
@@ -52,7 +52,8 @@ const SAMPLES = {
   // A stretch of road at entry.volume vehicles a day: as many dots as the map would put on
   // this length of it (the daily average; the map thins or thickens it by the hour).
   density(ctx, colors, entry, { config, renderer }) {
-    const { vehiclesPerDot, sizePx, bandHalfWidthPx = 3, centerGapPx = 0 } = config.dots;
+    const { vehiclesPerDot, bandHalfWidthPx = 3, centerGapPx = 0 } = config.dots;
+    const sizePx = config.dots.sizePx * colors.dotScale;
     const km = W / renderer.pxPerKm;
     const eachWay = Math.round(((entry.volume / 2) / vehiclesPerDot) * km);
     const inner = centerGapPx / 2 + sizePx / 2;
@@ -188,7 +189,10 @@ export function createKey(root, config, renderer) {
   function colorsNow() {
     const style = getComputedStyle(document.documentElement);
     const get = (name) => style.getPropertyValue(`--${name}`).trim();
-    return { dot: get('dot'), road: get('road'), station: get('station'), toll: get('toll'), muted: get('muted'), water: get('water') };
+    return {
+      dot: get('dot'), road: get('road'), station: get('station'), toll: get('toll'), muted: get('muted'), water: get('water'),
+      dotScale: parseFloat(get('dot-scale')) || 1,
+    };
   }
 
   function drawRow(row, colors = colorsNow()) {

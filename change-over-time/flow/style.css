@@ -12,6 +12,49 @@
     --station: #bdbdbd;
     --toll: #80276c;    /* toll marks, rings and the debt meter they pay into */
     --station-dim: rgba(189, 189, 189, 0.35);
+    --dot-scale: 1;     /* multiplies dots.sizePx */
+}
+
+/* Day: the sun is up over Boston (js/daylight.js). Derived from the night palette so each
+   thing stands out from the land exactly as much as it does at night, with figures flipped
+   from lighter to darker than the land:
+   - Text, dots, stations: the same APCA contrast (Lc, the perceptual contrast measure
+     built for reading, which weighs dark-on-light and light-on-dark differently) as at night.
+     ink 92, muted 44, dot 89, station 64. Land is the lightest gray where all of them fit.
+   - Water and roads: APCA reads near-black pairs as zero, so these match OKLab lightness
+     difference instead. Water stays darker than land (-0.09), as water does by day; roads
+     flip to darker (-0.05).
+   - Toll: its hue and chroma kept, and lightness solved for the same total color difference
+     from the land as at night (OKLab ΔE 0.22). The night purple itself would read more than
+     twice as strong by day (ΔE 0.55).
+   - --dot-scale: light dots on dark ground look bigger than dark dots on light ground
+     (irradiation), so day dots are drawn 15% bigger to look the same size. */
+:root[data-light="day"] {
+    --bg: #f2f2f2;
+    --water: #d4d4d4;
+    --ink: #2d2d2d;
+    --muted: #9e9e9e;
+    --road: #e0e0e0;
+    --dot: #393939;
+    --station: #767676;
+    --toll: #f896dd;
+    --station-dim: rgba(118, 118, 118, 0.35);
+    --dot-scale: 1.15;
+}
+
+/* Sunrise and sunset: the page fades to black, switches, and comes back (js/daylight.js). */
+#curtain {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: #000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--fade-ms, 1500ms) ease-in-out;
+}
+
+#curtain.down {
+    opacity: 1;
 }
 
 * {

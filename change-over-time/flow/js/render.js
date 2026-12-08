@@ -219,9 +219,13 @@ export function createRenderer({ waterCanvas, roadsCanvas, dotsCanvas, tip, data
     const ctx = dotsCanvas.getContext('2d');
     const { speedPxPerSec, sizePx } = config.dots;
     const travelled = (timeMs / 1000) * speedPxPerSec;
-    const half = sizePx / 2;
+    const style = css();
+    // --dot-scale: dark dots on light land look smaller than light on dark, so day mode
+    // draws them a little bigger (style.css).
+    const size = sizePx * (parseFloat(style.getPropertyValue('--dot-scale')) || 1);
+    const half = size / 2;
     ctx.clearRect(0, 0, scene.width, scene.height);
-    const dotColor = css().getPropertyValue('--dot').trim();
+    const dotColor = style.getPropertyValue('--dot').trim();
     ctx.fillStyle = dotColor;
 
     for (const run of runs) {
@@ -253,10 +257,10 @@ export function createRenderer({ waterCanvas, roadsCanvas, dotsCanvas, tip, data
         const off = dot.lane * dot.side;
         const x = ax + t * (run.xy[i + 1][0] - ax) + nx * off;
         const y = ay + t * (run.xy[i + 1][1] - ay) + ny * off;
-        ctx.fillRect(x - half, y - half, sizePx, sizePx);
+        ctx.fillRect(x - half, y - half, size, size);
       }
     }
-    if (gantries.length) drawTolls(ctx, css().getPropertyValue('--toll').trim());
+    if (gantries.length) drawTolls(ctx, style.getPropertyValue('--toll').trim());
   }
 
   function showTip(event) {

@@ -38,6 +38,17 @@ export const CONFIG = {
     attribution: null, // MassGIS and MassDOT data are public; sources are listed in the README
   },
 
+  // Light mode by day, dark by night, on Boston's clock (js/daylight.js). The palettes are in
+  // style.css. Leave sky (below) off while this is on: they'd both set the colors.
+  daylight: {
+    enabled: true,
+    lat: 42.36,
+    lon: -71.06,
+    horizonDeg: -0.833, // sunrise/sunset: the sun's top edge on the horizon, after refraction
+    fadeMs: 3000,       // the whole fade: down to black, switch, back up
+    checkMs: 250,       // how often to look at the sun
+  },
+
   // Colors follow the sun over Boston: night palette after dark, light by day, warm at
   // sunrise and sunset. All the math is in js/sky.js. URL switches for testing:
   // ?sky=0 (off), ?time=18:40, ?date=2026-06-21, ?timelapse=60 (one day in 60 s).
