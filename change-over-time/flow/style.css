@@ -390,7 +390,7 @@ body {
 }
 
 #key h2 {
-    margin: 0 0 6px calc(var(--sample-w) + 6px);
+    margin: 0 0 6px -4px; /* flush left on the page's 28px edge, past the panel's 4px padding */
     font: inherit;
     color: var(--ink);
 }
