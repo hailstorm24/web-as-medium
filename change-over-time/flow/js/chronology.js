@@ -6,9 +6,11 @@
 // list unrolls downward from it. Earlier headlines are above it, later ones below. Esc, or a
 // click on the dimmed map, closes it.
 //
-// - One band per year, from the first headline's year to the last, empty years included
-//   (as thin bands): the gaps in coverage are part of the record. Each band has a year heading
-//   for screen readers; on screen, the headlines' own dates are enough.
+// - One section per year, from the first headline's year to the last, with a thin rule between
+//   them. Empty years are included (as a few px between rules): the gaps in coverage are part
+//   of the record. Each year has a heading for screen readers; on screen, the headlines' own
+//   dates are enough. (Other looks, shaded bands, space only, and untiered headlines drawn
+//   as bars, are in commit 4fc08e2.)
 // - Size by tier (config.chronology.sizes): the most influential are biggest. Nothing is
 //   folded away: the length of 2006 is the point.
 // - Each headline links to its article, in a new tab, as in the crawl before.
@@ -33,10 +35,6 @@ export function createChronology(root, items, config, { onClose } = {}) {
   const rowOf = new Map(); // headline -> li
 
   root.setAttribute('aria-label', text('chronology.label'));
-  // How years are separated, and whether untiered headlines show as bars (config.look).
-  // TEMPORARY while choosing: ?chron=rules, ?chron=space, ?chron=bars, ?chron=rules,bars
-  const look = new URLSearchParams(location.search).get('chron')?.split(',') ?? config.look;
-  for (const name of look) root.classList.add(`look-${name}`);
   root.style.setProperty('--size-1', `${config.sizes[1]}px`);
   root.style.setProperty('--size-2', `${config.sizes[2]}px`);
   root.style.setProperty('--size-3', `${config.sizes[3]}px`);
@@ -71,17 +69,14 @@ export function createChronology(root, items, config, { onClose } = {}) {
     const date = document.createElement('time');
     date.dateTime = h.date;
     date.textContent = formatDate(h.date);
-    const words = document.createElement('span');
-    words.className = 'words';
-    words.textContent = h.headline;
-    el.append(date, ' ', words);
+    el.append(date, ` ${h.headline}`);
     li.append(el);
     return li;
   }
 
   const first = yearOf(sorted[0]);
   const last = yearOf(sorted[sorted.length - 1]);
-  const bands = new Map(); // year -> section
+  const sections = new Map(); // year -> section
   for (let year = first; year <= last; year++) {
     const section = document.createElement('section');
     section.className = 'year';
@@ -94,7 +89,7 @@ export function createChronology(root, items, config, { onClose } = {}) {
     if (!these.length) section.classList.add('empty');
     else section.append(list(these));
     column.append(section);
-    bands.set(year, section);
+    sections.set(year, section);
   }
 
   // A year's headlines.
@@ -121,8 +116,6 @@ export function createChronology(root, items, config, { onClose } = {}) {
     if (isOpen) return;
     isOpen = true;
     const li = rowOf.get(h);
-    for (const other of column.querySelectorAll('.picked')) other.classList.remove('picked');
-    li.classList.add('picked'); // stays as text even if its tier shows as a bar
     root.hidden = false;
     root.classList.remove('closing');
 
@@ -190,7 +183,7 @@ export function createChronology(root, items, config, { onClose } = {}) {
   // Which year is at the top of the screen.
   let topYear = null;
   root.addEventListener('scroll', () => {
-    for (const [year, section] of bands) {
+    for (const [year, section] of sections) {
       if (section.getBoundingClientRect().bottom > 0) {
         if (year !== topYear) { topYear = year; announce(year); }
         break;
