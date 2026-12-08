@@ -496,24 +496,13 @@ body.chronology-open #headlines {
     background: color-mix(in srgb, var(--ink) 4%, transparent);
 }
 
-#chronology h3 {
-    margin: 0 0 6px;
-    font: 11px/1 system-ui, sans-serif;
-    letter-spacing: 0.04em;
-    font-variant-numeric: tabular-nums;
-    color: var(--muted);
-}
 
 /* A year with no headlines: just a thin band. */
 #chronology .year.empty {
-    padding-top: 4px;
-    padding-bottom: 4px;
+    padding: 0;
+    height: 8px;
 }
 
-#chronology .year.empty h3 {
-    margin: 0;
-    opacity: 0.6;
-}
 
 #chronology ol {
     margin: 0;
@@ -526,9 +515,6 @@ body.chronology-open #headlines {
     line-height: 1.2;
 }
 
-#chronology li[hidden] {
-    display: none;
-}
 
 #chronology .tier-1 { font-size: var(--size-1); }
 #chronology .tier-2 { font-size: var(--size-2); }
@@ -563,21 +549,7 @@ body.chronology-open #headlines {
     white-space: nowrap;
 }
 
-#chronology .more button {
-    padding: 0 4px;
-    border: 0;
-    background: none;
-    font: inherit;
-    font-size: var(--size-none);
-    color: var(--muted);
-    letter-spacing: 0.1em;
-    cursor: pointer;
-}
 
-#chronology .more button:hover,
-#chronology .more button:focus-visible {
-    color: var(--ink);
-}
 
 /* The intro (js/intro.js): a window over the live map. */
 #intro {

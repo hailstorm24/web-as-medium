@@ -78,7 +78,7 @@ export const COPY = {
   // The key, bottom left. Which entries show is set in js/config.js (key.entries).
   key: {
     // Heading above the entries. Set to '' for none.
-    title: null,
+    title: '',
     // Screen reader: name for the key as a whole.
     label: null,
     entries: {
@@ -104,8 +104,6 @@ export const COPY = {
   chronology: {
     // Screen reader: name for the chronology as a whole.
     label: null,
-    // Screen reader: the "…" that opens a run of folded headlines. {count} -> 14.
-    more: null,
     // Screen reader / keyboard: a button that closes the chronology and goes back to the map.
     // Not shown (Esc or clicking the dimmed map does the same).
     close: null,

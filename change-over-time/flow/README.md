@@ -36,7 +36,7 @@ then open http://localhost:8137
   time in Boston, live. `?intro=0` skips it.
 - `js/chronology.js`: every headline in date order, opened by clicking one in the crawl. The
   map, debt meter and clock freeze while it's open, and the map dims. One band per year (empty
-  years too), sizes by tier, untiered runs folded into "…". Settings under `chronology` in
+  years too), sizes by tier, nothing folded. Settings under `chronology` in
   `js/config.js`.
 - `data/headlines.json`: those headlines, built from `../data/big-dig-globe-headlines-all.csv`. Rebuild with `node scripts/headlines.mjs`.
 - `data/latest.json`: saved copy, used if the live fetch fails. Refresh with `node scripts/snapshot.mjs`.

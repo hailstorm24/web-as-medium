@@ -7,10 +7,10 @@
 // click on the dimmed map, closes it.
 //
 // - One band per year, from the first headline's year to the last, empty years included
-//   (as thin bands): the gaps in coverage are part of the record.
-// - Size by tier (config.chronology.sizes): the most influential are biggest.
-// - Runs of config.chronology.collapse tiers (by default the untiered ones) fold into a "…"
-//   that opens in place.
+//   (as thin bands): the gaps in coverage are part of the record. Each band has a year heading
+//   for screen readers; on screen, the headlines' own dates are enough.
+// - Size by tier (config.chronology.sizes): the most influential are biggest. Nothing is
+//   folded away: the length of 2006 is the point.
 // - Each headline links to its article, in a new tab, as in the crawl before.
 //
 // createChronology(root, items, config, { onClose }) -> { open(headline, crawlElement), close(), isOpen }
@@ -30,8 +30,7 @@ export function createChronology(root, items, config, { onClose } = {}) {
     .map((h, i) => ({ h, i }))
     .sort((a, b) => (a.h.date < b.h.date ? -1 : a.h.date > b.h.date ? 1 : a.i - b.i))
     .map(({ h }) => h);
-  const rowOf = new Map(); // headline -> { li, run }
-  const collapse = new Set(config.collapse.map(String));
+  const rowOf = new Map(); // headline -> li
 
   root.setAttribute('aria-label', text('chronology.label'));
   root.style.setProperty('--size-1', `${config.sizes[1]}px`);
@@ -81,6 +80,7 @@ export function createChronology(root, items, config, { onClose } = {}) {
     section.className = 'year';
     section.dataset.year = year;
     const h3 = document.createElement('h3');
+    h3.className = 'visually-hidden';
     h3.textContent = year;
     section.append(h3);
     const these = sorted.filter((h) => yearOf(h) === year);
@@ -90,52 +90,15 @@ export function createChronology(root, items, config, { onClose } = {}) {
     bands.set(year, section);
   }
 
-  // A year's headlines, with runs of collapsed tiers folded behind a "…".
+  // A year's headlines.
   function list(these) {
     const ol = document.createElement('ol');
-    let run = null;
-    const flush = () => {
-      if (!run) return;
-      if (run.items.length < config.minRun) {
-        for (const li of run.items) li.hidden = false;
-      } else {
-        const more = document.createElement('li');
-        more.className = 'more';
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.textContent = '…';
-        button.setAttribute('aria-label', text('chronology.more', { count: run.items.length }));
-        const thisRun = run;
-        button.addEventListener('click', () => expand(thisRun, true));
-        more.append(button);
-        run.more = more;
-        run.items[0].before(more);
-      }
-      run = null;
-    };
     for (const h of these) {
       const li = row(h);
       ol.append(li);
-      if (collapse.has(tierKey(h))) {
-        run ??= { items: [], more: null };
-        run.items.push(li);
-        li.hidden = true;
-        rowOf.set(h, { li, run });
-      } else {
-        flush();
-        rowOf.set(h, { li, run: null });
-      }
+      rowOf.set(h, li);
     }
-    flush();
     return ol;
-  }
-
-  function expand(run, focus = false) {
-    if (!run?.more) return;
-    for (const li of run.items) li.hidden = false;
-    run.more.remove();
-    run.more = null;
-    if (focus) run.items[0].querySelector('.headline').focus();
   }
 
   // ---------- open and close ----------
@@ -150,8 +113,7 @@ export function createChronology(root, items, config, { onClose } = {}) {
   function open(h, crawlEl) {
     if (isOpen) return;
     isOpen = true;
-    const { li, run } = rowOf.get(h);
-    expand(run);
+    const li = rowOf.get(h);
     root.hidden = false;
     root.classList.remove('closing');
 
@@ -210,9 +172,8 @@ export function createChronology(root, items, config, { onClose } = {}) {
   document.addEventListener('keydown', (e) => {
     if (isOpen && e.key === 'Escape') close();
   });
-  // A click outside the column is a click on the dimmed map. (composedPath is where the click
-  // was when it happened: the "…" removes itself on click, and a removed element is no
-  // longer inside the column.)
+  // A click outside the column is a click on the dimmed map. (composedPath: where the click
+  // was when it happened, even if what was clicked has since left the page.)
   root.addEventListener('click', (e) => {
     if (!e.composedPath().includes(column)) close();
   });
