@@ -60,6 +60,24 @@ export const COPY = {
     },
   },
 
+  // The intro: a window over the map on someone's first visit (and whenever they press the
+  // button bottom left).
+  intro: {
+    // Heading. Set to '' for none.
+    title: null,
+    // The body. One string for one paragraph, or a list for several:
+    //   body: ['First paragraph.', 'Second paragraph.'],
+    body: null,
+    // A line with the time in Boston, live. {time} -> 3:12 am. Set to '' to leave it out.
+    time: null,
+    // The button that closes it.
+    start: null,
+    // The button bottom left that opens it again.
+    reopen: null,
+    // Screen reader: name for the window, used only if title is ''.
+    label: null,
+  },
+
   // The key, bottom left. Which entries show is set in js/config.js (key.entries).
   key: {
     // Heading above the entries. Set to '' for none.

@@ -20,6 +20,14 @@ export function text(id, values = {}) {
   return s.replace(/\{(\w+)\}/g, (match, key) => (key in values ? values[key] : match));
 }
 
+// A slot that holds several paragraphs: an array of strings, or one string.
+export function paragraphs(id) {
+  const path = id.split('.');
+  const value = lookup(path);
+  if (Array.isArray(value)) return value.map((_, i) => text([...path, String(i)])).filter((s) => s !== '');
+  return [text(id)].filter((s) => s !== '');
+}
+
 // For text going into innerHTML.
 export const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 

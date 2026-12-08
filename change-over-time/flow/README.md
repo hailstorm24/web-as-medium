@@ -32,6 +32,9 @@ then open http://localhost:8137
 - `js/key.js`: the key, bottom left. Real samples drawn with the map's own code and colors. Pick
   entries with `key.entries` in `js/config.js`; their words are in `copy.js`.
 - `js/headlines.js`: Boston Globe Big Dig headlines crawling across the top, picked at random and weighted by influence tier, with no repeats within 20 (`?headlines=0` hides them). Hovering one picks it out; clicking opens the chronology.
+- `js/intro.js`: the intro window over the live map, on a browser's first visit (remembered in
+  localStorage) and from the button bottom left. It can show the time in Boston, live.
+  `?intro=1` opens it anyway, `?intro=0` never on its own.
 - `js/chronology.js`: every headline in date order, opened by clicking one in the crawl. The
   map, debt meter and clock freeze while it's open, and the map dims. One band per year (empty
   years too), sizes by tier, untiered runs folded into "…". Settings under `chronology` in

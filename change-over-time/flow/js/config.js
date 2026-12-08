@@ -142,6 +142,13 @@ export const CONFIG = {
     holdMs: 7000, // with reduced motion: how long each headline stays before swapping
   },
 
+  // The intro window (js/intro.js): opens on a browser's first visit, then only from its button.
+  // ?intro=1 in the URL opens it anyway (for checking it), ?intro=0 never on its own.
+  intro: {
+    enabled: true,
+    storageKey: 'bigdig.introSeen', // localStorage key that remembers it's been closed
+  },
+
   // The chronology (js/chronology.js): every headline in date order, opened by clicking one in
   // the crawl. Sizes are font sizes in px by tier (1 = most influential).
   chronology: {
