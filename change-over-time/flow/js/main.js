@@ -127,7 +127,7 @@ async function loadHourly() {
 
 // Background water shapes; the page still works without them.
 async function loadBasemap() {
-  if (CONFIG.basemap?.type !== 'water') return null;
+  if (!CONFIG.basemap?.url) return null;
   try {
     const res = await fetch(CONFIG.basemap.url);
     return res.ok ? await res.json() : null;

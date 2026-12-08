@@ -473,7 +473,7 @@ body.chronology-open #headlines {
 /* Left-justified, on the same left edge as the key. Space below so the last headlines can
    scroll up to where the crawl was. */
 #chronology .column {
-    max-width: 760px;
+    width: max-content; /* as wide as the longest headline: headlines never wrap */
     padding: 9px 28px 70vh;
 }
 
@@ -505,6 +505,7 @@ body.chronology-open #headlines {
 #chronology li {
     margin: 0 0 0.35em;
     line-height: 1.2;
+    white-space: nowrap;
 }
 
 
