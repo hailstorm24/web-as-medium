@@ -151,6 +151,9 @@ export const CONFIG = {
   chronology: {
     enabled: true,
     sizes: { 1: 24, 2: 19, 3: 16, none: 14 },
+    // Between years: 'bands' (shaded), 'rules' (a thin line) or 'space'. Add 'bars' to draw
+    // untiered headlines as thin bars that turn back into text on hover.
+    look: ['bands'],
     slideMs: 700,       // the picked headline sliding left
     unrollMs: 900,      // the list unrolling below it
     closeMs: 300,       // fading out on close

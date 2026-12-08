@@ -492,8 +492,49 @@ body.chronology-open #headlines {
     margin: 0 -12px;
 }
 
-#chronology .year:nth-child(even) {
+#chronology.look-bands .year:nth-child(even) {
     background: color-mix(in srgb, var(--ink) 4%, transparent);
+}
+
+/* Years separated by a thin line instead (config chronology.look: 'rules'). */
+#chronology.look-rules .year {
+    border-top: 1px solid color-mix(in srgb, var(--muted) 35%, transparent);
+}
+
+#chronology.look-rules .year.empty {
+    height: 4px;
+}
+
+/* Or only by space ('space'): empty years take up none. */
+#chronology.look-space .year {
+    padding-top: 14px;
+    padding-bottom: 14px;
+}
+
+#chronology.look-space .year.empty {
+    display: none;
+}
+
+/* Untiered headlines as thin bars, as wide as their words ('bars'); hovering or focusing one
+   turns it back into text. The headline that was picked from the crawl stays text. */
+#chronology.look-bars .tier-none:not(.picked):not(:hover):not(:focus-within) {
+    margin: 0;
+}
+
+#chronology.look-bars .tier-none:not(.picked):not(:hover):not(:focus-within) .headline {
+    display: block;
+    height: 7px;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+#chronology.look-bars .tier-none:not(.picked):not(:hover):not(:focus-within) time {
+    display: none;
+}
+
+#chronology.look-bars .tier-none:not(.picked):not(:hover):not(:focus-within) .words {
+    color: transparent;
+    background: linear-gradient(color-mix(in srgb, var(--muted) 60%, transparent), color-mix(in srgb, var(--muted) 60%, transparent)) 0 2px / 100% 2px no-repeat;
 }
 
 

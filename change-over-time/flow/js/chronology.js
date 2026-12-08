@@ -33,6 +33,10 @@ export function createChronology(root, items, config, { onClose } = {}) {
   const rowOf = new Map(); // headline -> li
 
   root.setAttribute('aria-label', text('chronology.label'));
+  // How years are separated, and whether untiered headlines show as bars (config.look).
+  // TEMPORARY while choosing: ?chron=rules, ?chron=space, ?chron=bars, ?chron=rules,bars
+  const look = new URLSearchParams(location.search).get('chron')?.split(',') ?? config.look;
+  for (const name of look) root.classList.add(`look-${name}`);
   root.style.setProperty('--size-1', `${config.sizes[1]}px`);
   root.style.setProperty('--size-2', `${config.sizes[2]}px`);
   root.style.setProperty('--size-3', `${config.sizes[3]}px`);
@@ -67,7 +71,10 @@ export function createChronology(root, items, config, { onClose } = {}) {
     const date = document.createElement('time');
     date.dateTime = h.date;
     date.textContent = formatDate(h.date);
-    el.append(date, ` ${h.headline}`);
+    const words = document.createElement('span');
+    words.className = 'words';
+    words.textContent = h.headline;
+    el.append(date, ' ', words);
     li.append(el);
     return li;
   }
@@ -114,6 +121,8 @@ export function createChronology(root, items, config, { onClose } = {}) {
     if (isOpen) return;
     isOpen = true;
     const li = rowOf.get(h);
+    for (const other of column.querySelectorAll('.picked')) other.classList.remove('picked');
+    li.classList.add('picked'); // stays as text even if its tier shows as a bar
     root.hidden = false;
     root.classList.remove('closing');
 
