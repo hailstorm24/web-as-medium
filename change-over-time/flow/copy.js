@@ -23,41 +23,27 @@ export const COPY = {
   headlines: {
     // Screen reader: name for the crawl of Globe headlines across the top.
     // Was: "Boston Globe headlines about the Big Dig"
-    label: null,
+    label: "Big Dig headlines in the Boston Globe",
   },
 
   debt: {
     // Screen reader, and the tooltip when hovering the meter's column. {payoffYear} -> 2039.
     // Was: "left to pay on the Big Dig's toll-road bonds, paid off {payoffYear}; each ring is a
     // toll paying it down"
-    meaning: null,
+    meaning: "outstanding Big Dig cost, projected to be paid off by {payoffYear}",
 
     // Under the dollar amount. Was: "still unpaid"
-    unpaid: null,
+    unpaid: "outstanding",
 
     // Screen reader: the < button next to that, which opens the bars of past cost estimates.
     // Was: "show what the Big Dig was supposed to cost"
-    open: null,
+    open: "see cost projections",
     // Screen reader: the same button once they're open. Was: "hide the cost estimates"
-    close: null,
+    close: "hide cost projections",
 
-    // Tooltip for each estimate bar, shown as "1985 · your text · $2.56B".
-    // Keyed by the estimate's name in the source (see `estimates` in js/config.js).
-    estimates: {
-      '1985 EIS': null, //          was: "first official estimate"
-      '1987 ICE': null, //          was: "federal highway estimate"
-      '1989 ICE': null, //          was: "federal highway estimate"
-      '1991 ICE': null, //          was: "federal highway estimate"
-      '1991 APF': null, //          was: "project estimate"
-      '1992 APF': null, //          was: "project estimate"
-      '1992 APF w/ NCRC': null, //  was: "adds the Charles River crossing"
-      '1994 CSU6': null, //         was: "first to count future inflation"
-      '1997 rebaseline': null, //   was: "budget reset"
-      '2000 CSU7': null, //         was: "after a $1.4B overrun came to light"
-      '2001 CSU8': null, //         was: "annual update"
-      '2002 CSU9': null, //         was: "annual update"
-      'final budget': null, //      was: "final budget"
-    },
+    // Tooltip on each cost-estimate bar. {cost} -> $2.56B (that estimate's total);
+    // {year} -> 1985 (the year it was issued, also shown under the bar).
+    estimate: "{cost} estimated total cost",
   },
 
   // The intro: a window over the map every time the page loads.
@@ -80,17 +66,17 @@ export const COPY = {
     // Heading above the entries. Set to '' for none.
     title: '',
     // Screen reader: name for the key as a whole.
-    label: null,
+    label: "map key",
     entries: {
       // Beside one dot. {vehicles} -> 10,000 (dots.vehiclesPerDot in js/config.js).
-      dot: null,
+      dot: " {vehicles} vehicles",
       // Beside a stretch of road full of dots. {volume} -> 150,000 (set in js/config.js).
       // It shows the daily average: the map thins it at night and thickens it at rush hour.
       density: null,
       // Beside a toll point (its ring flashes when the row is hovered).
-      toll: null,
+      toll: "toll zone",
       // Beside a miniature of the debt meter's column.
-      debt: null,
+      debt: "accrued debt",
       // Beside a patch of water.
       water: null,
       // Beside a road line (only shown with ?lines=1).
@@ -103,7 +89,7 @@ export const COPY = {
   // The chronology: all the headlines in order, opened by clicking one in the crawl.
   chronology: {
     // Screen reader: name for the chronology as a whole.
-    label: null,
+    label: "big dig headlines",
     // Screen reader / keyboard: a button that closes the chronology and goes back to the map.
     // Not shown (Esc or clicking the dimmed map does the same).
     close: null,
@@ -124,6 +110,6 @@ export const COPY = {
   status: {
     // Shown top left only if the traffic data can't load. {error} -> the technical reason.
     // Was: "Couldn't load traffic data: {error}"
-    loadFailed: null,
+    loadFailed: "Couldn't load traffic data: {error}",
   },
 };

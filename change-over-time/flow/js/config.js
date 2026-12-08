@@ -169,8 +169,8 @@ export const CONFIG = {
     // Figure 2.2, and the final CA/T Finance Plan budget (2012); rows in big-dig-costs.csv.
     // `name` is the bar's label in the source (EIS = Environmental Impact Statement,
     // ICE = FHWA Interstate Cost Estimate, CSU = Cost and Schedule Update, NCRC = the
-    // Charles River crossing; APF isn't spelled out there). Each bar's tooltip words are in
-    // copy.js (debt.estimates), keyed by `name`.
+    // Charles River crossing; APF isn't spelled out there). The bars' tooltip is copy.js
+    // debt.estimate.
     estimates: [
       { date: [1985, 8], name: '1985 EIS', cost: 2.564e9, real: 2.564e9 },
       { date: [1986, 10], name: '1987 ICE', cost: 3.175e9, real: null },

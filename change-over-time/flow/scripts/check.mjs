@@ -50,7 +50,7 @@ function slots(node, prefix = []) {
 const defined = new Set(slots(COPY));
 
 // Slots the code asks for: quoted 'a.b' ids inside text(...) and paragraphs(...) calls,
-// plus the slots named by data (key entries, cost estimates).
+// plus the slots named by data (key entries).
 const used = new Set();
 for (const file of scripts.filter((f) => f.startsWith('js/'))) {
   // The first argument: up to the first comma or closing paren (ids are plain quoted strings,
@@ -60,7 +60,6 @@ for (const file of scripts.filter((f) => f.startsWith('js/'))) {
   }
 }
 for (const e of CONFIG.key.entries) used.add(`key.entries.${e.id}`);
-for (const e of CONFIG.debt.estimates) used.add(`debt.estimates.${e.name}`);
 
 for (const id of used) if (!defined.has(id)) errors.push(`The code asks for copy.js slot ${id}, which doesn't exist`);
 for (const id of defined) if (!used.has(id)) warnings.push(`copy.js slot ${id} isn't used by the code`);

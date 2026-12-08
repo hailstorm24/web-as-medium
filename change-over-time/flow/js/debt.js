@@ -155,7 +155,7 @@ function createEstimates(root, list, clock) {
     e.el = document.createElement('div');
     e.el.className = 'bar';
     e.el.style.height = `${(e.cost / max) * 100}%`;
-    e.el.dataset.tip = `${e.date[0]} · ${text(['debt', 'estimates', e.name])} · ${short(e.cost)}`;
+    e.el.dataset.tip = text('debt.estimate', { cost: short(e.cost), year: e.date[0] });
     // The year it was issued, under the bar.
     const year = document.createElement('span');
     year.className = 'year';
