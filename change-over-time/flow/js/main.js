@@ -32,21 +32,26 @@ if (params.has('headlines')) CONFIG.headlines.enabled = params.get('headlines') 
 // Boston time, shared by the colors and the traffic. ?time, ?date and ?timelapse set it.
 const clock = createClock(params);
 
-// The time in Boston, top left: the page's clock, so it agrees with the traffic and light
-// mode (and moves with ?time and ?timelapse, and stops while the chronology is open).
+// The time in Boston, bottom left, across from the debt meter: the page's clock, so it agrees
+// with the traffic and light mode (and moves with ?time and ?timelapse, and stops while the
+// chronology is open). Laid out like the meter: the time big, am/pm smaller, the zone below.
 if (CONFIG.clock?.enabled) {
-  const el = document.getElementById('now');
+  const root = document.getElementById('now');
+  root.innerHTML = '<time class="time"><span class="hms"></span> <span class="ampm"></span></time><div class="zone"></div>';
+  const [time, hms, ampm, zone] = ['.time', '.hms', '.ampm', '.zone'].map((s) => root.querySelector(s));
+  let last = '';
   const tick = () => {
     const now = clock.now();
-    const shown = `${bostonTime(now)} ${bostonZone(now)}`;
-    if (el.textContent !== shown) {
-      el.textContent = shown;
-      el.dateTime = now.toISOString();
-    }
+    const shown = bostonTime(now, { seconds: true }); // "9:50:12 pm"
+    if (shown === last) return;
+    last = shown;
+    [hms.textContent, ampm.textContent] = shown.split(' ');
+    zone.textContent = bostonZone(now);
+    time.dateTime = now.toISOString();
   };
   tick();
-  setInterval(tick, 1000);
-  el.hidden = false;
+  setInterval(tick, 200); // often enough that seconds never skip
+  root.hidden = false;
 }
 
 // Light by day, dark by night, with a fade to black at sunrise and sunset (js/daylight.js).

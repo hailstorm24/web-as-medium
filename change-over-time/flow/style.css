@@ -97,22 +97,42 @@ body {
 
 
 
-/* The time in Boston, under the headlines on the page's left edge; same style as their dates. */
+/* The time in Boston, bottom left, mirroring the debt amount bottom right: the same serif and
+   size, am/pm like its cents, the zone like its "outstanding" line. The key sits above it. */
 #now {
     position: fixed;
-    top: 44px;
     left: 28px;
-    z-index: 2;
-    font: 11px/1 system-ui, sans-serif;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    font-variant-numeric: tabular-nums;
-    color: var(--muted);
+    bottom: 28px;
+    z-index: 1;
     transition: opacity 600ms ease;
 }
 
 #now[hidden] {
     display: none;
+}
+
+/* With the clock off (config clock.enabled), the key drops back to the corner. */
+body:has(#now[hidden]) #key {
+    bottom: 28px;
+}
+
+#now .time {
+    display: block;
+    font-size: 22px;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+}
+
+#now .ampm {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+#now .zone {
+    margin-top: 3px;
+    font: 11px/1.3 system-ui, sans-serif;
+    color: var(--muted);
 }
 
 body.chronology-open #now {
@@ -121,7 +141,7 @@ body.chronology-open #now {
 
 #status {
     position: fixed;
-    top: 66px; /* below the headlines and the clock */
+    top: 48px; /* below the headlines */
     left: 12px;
     margin: 0;
     font: 12px/1.4 system-ui, sans-serif;
@@ -382,7 +402,7 @@ body.chronology-open #now {
 #key {
     position: fixed;
     left: 28px;
-    bottom: 28px;
+    bottom: 84px; /* above the clock */
     z-index: 1;
     display: flex;
     flex-direction: column;

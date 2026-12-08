@@ -60,10 +60,11 @@ export function bostonInstant(y, mo, d, h, mi, s = 0) {
   return new Date(guess - offset);
 }
 
-// "3:12 am", Boston time.
-export function bostonTime(date) {
-  const { h, mi } = bostonParts(date);
-  return `${h % 12 || 12}:${String(mi).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`;
+// "3:12 am" (or "3:12:08 am" with seconds), Boston time.
+export function bostonTime(date, { seconds = false } = {}) {
+  const { h, mi, s } = bostonParts(date);
+  const two = (n) => String(n).padStart(2, '0');
+  return `${h % 12 || 12}:${two(mi)}${seconds ? `:${two(s)}` : ''} ${h < 12 ? 'am' : 'pm'}`;
 }
 
 // "EST" in winter, "EDT" in summer.

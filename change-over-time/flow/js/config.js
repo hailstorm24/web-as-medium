@@ -123,7 +123,7 @@ export const CONFIG = {
     holdMs: 7000, // with reduced motion: how long each headline stays before swapping
   },
 
-  // The time in Boston, top left, under the headlines (EST or EDT, whichever is in effect).
+  // The time in Boston, bottom left, with seconds (EST or EDT, whichever is in effect).
   clock: {
     enabled: true,
   },
