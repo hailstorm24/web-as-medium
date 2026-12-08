@@ -151,7 +151,7 @@ export const CONFIG = {
   // tier 2 (sameAs), so there are three looks: tier 1, tiers 2-3, and untiered.
   chronology: {
     enabled: true,
-    sizes: { 1: 24, 2: 19, none: 14 },
+    sizes: { 1: 24, 2: 16, none: 14 },
     sameAs: { 3: 2 }, // tier -> the tier it looks like
     slideMs: 700,       // the picked headline sliding left
     unrollMs: 900,      // the list unrolling below it
