@@ -106,7 +106,7 @@ export const CONFIG = {
   headlines: {
     enabled: true,
     url: 'data/headlines.json',
-    pxPerSec: 60, // crawl speed
+    // Crawl speed: the same as the traffic dots (dots.speedPxPerSec), set in js/main.js.
     // How often each headline comes up, by its tier in the CSV (1 = most influential).
     // Headlines outside the top 100 have no tier.
     weights: { 1: 8, 2: 4, 3: 2, none: 1 },

@@ -21,10 +21,14 @@ if (params.has('hourly')) CONFIG.traffic.hourly = params.get('hourly') !== '0';
 if (params.has('headlines')) CONFIG.headlines.enabled = params.get('headlines') !== '0';
 
 // Globe headlines across the top. Independent of the map, so it starts right away.
+// They crawl at the same speed as the traffic dots.
 if (CONFIG.headlines?.enabled) {
   fetch(CONFIG.headlines.url)
     .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`))))
-    .then(({ headlines }) => createHeadlines(document.getElementById('headlines'), headlines, CONFIG.headlines))
+    .then(({ headlines }) => createHeadlines(document.getElementById('headlines'), headlines, {
+      ...CONFIG.headlines,
+      pxPerSec: CONFIG.dots.speedPxPerSec,
+    }))
     .catch((err) => console.warn('Headlines failed to load:', err));
 }
 
