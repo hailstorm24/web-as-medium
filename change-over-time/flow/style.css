@@ -167,13 +167,26 @@ body {
 
 #headlines .headline {
     display: inline-block;
-    padding-right: 64px; /* gap between headlines; padding (not margin) so the crawl counts it */
+    padding: 0 64px 0 0; /* gap between headlines; padding (not margin) so the crawl counts it */
+    border: 0;
+    background: none;
+    font: inherit;
     color: var(--ink);
-    text-decoration: none;
+    text-align: left;
+    cursor: pointer;
+    transition: opacity 200ms;
 }
 
-#headlines a.headline:hover {
-    color: var(--toll);
+/* Hovering picks one headline out of the crawl: it stays bright, the rest dim.
+   Clicking it opens the chronology. */
+#headlines:hover .headline {
+    opacity: 0.35;
+}
+
+#headlines .headline:hover,
+#headlines .headline:focus-visible {
+    opacity: 1;
+    outline: none;
 }
 
 #headlines time {
@@ -427,4 +440,164 @@ body {
 #key .glyph:focus-visible {
     outline: 1px solid var(--toll);
     outline-offset: 2px;
+}
+
+/* For text only screen readers and keyboards meet. */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.visually-hidden:focus {
+    width: auto;
+    height: auto;
+    clip-path: none;
+}
+
+/* The chronology (js/chronology.js). While it's open the map dims and freezes (main.js), the
+   meter and key fade out, and the crawl goes away: its picked headline has moved into the list. */
+#stage,
+#debt,
+#key,
+#headlines {
+    transition: opacity 600ms ease;
+}
+
+/* The map dims; the key and meter (interface, not map) go entirely, so nothing shows
+   through behind the headlines. */
+body.chronology-open #stage {
+    opacity: 0.12;
+}
+
+body.chronology-open #debt,
+body.chronology-open #key {
+    opacity: 0;
+    pointer-events: none;
+}
+
+body.chronology-open #headlines {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#chronology {
+    position: fixed;
+    inset: 0;
+    z-index: 3;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    transition: opacity var(--close-ms, 300ms) ease;
+}
+
+#chronology[hidden] {
+    display: none;
+}
+
+#chronology.closing {
+    opacity: 0;
+}
+
+/* Left-justified, on the same left edge as the key. Space below so the last headlines can
+   scroll up to where the crawl was. */
+#chronology .column {
+    max-width: 760px;
+    padding: 9px 28px 70vh;
+}
+
+/* Years as bands, alternately shaded. */
+#chronology .year {
+    position: relative;
+    padding: 10px 12px 14px;
+    margin: 0 -12px;
+}
+
+#chronology .year:nth-child(even) {
+    background: color-mix(in srgb, var(--ink) 4%, transparent);
+}
+
+#chronology h3 {
+    margin: 0 0 6px;
+    font: 11px/1 system-ui, sans-serif;
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+}
+
+/* A year with no headlines: just a thin band. */
+#chronology .year.empty {
+    padding-top: 4px;
+    padding-bottom: 4px;
+}
+
+#chronology .year.empty h3 {
+    margin: 0;
+    opacity: 0.6;
+}
+
+#chronology ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+#chronology li {
+    margin: 0 0 0.35em;
+    line-height: 1.2;
+}
+
+#chronology li[hidden] {
+    display: none;
+}
+
+#chronology .tier-1 { font-size: var(--size-1); }
+#chronology .tier-2 { font-size: var(--size-2); }
+#chronology .tier-3 { font-size: var(--size-3); }
+#chronology .tier-none { font-size: var(--size-none); color: var(--muted); }
+
+#chronology .headline {
+    display: inline-block;
+    color: inherit;
+    text-decoration: none;
+    transform-origin: left top;
+}
+
+#chronology a.headline:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+#chronology .headline:focus-visible {
+    outline: 1px solid var(--toll);
+    outline-offset: 2px;
+}
+
+/* Same date style as the crawl. */
+#chronology time {
+    margin-right: 10px;
+    font: 11px/1 system-ui, sans-serif;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+#chronology .more button {
+    padding: 0 4px;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: var(--size-none);
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    cursor: pointer;
+}
+
+#chronology .more button:hover,
+#chronology .more button:focus-visible {
+    color: var(--ink);
 }

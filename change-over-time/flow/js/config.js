@@ -142,6 +142,18 @@ export const CONFIG = {
     holdMs: 7000, // with reduced motion: how long each headline stays before swapping
   },
 
+  // The chronology (js/chronology.js): every headline in date order, opened by clicking one in
+  // the crawl. Sizes are font sizes in px by tier (1 = most influential).
+  chronology: {
+    enabled: true,
+    sizes: { 1: 24, 2: 19, 3: 16, none: 14 },
+    collapse: ['none'], // tiers whose runs fold into a "…"
+    minRun: 2,          // fold only runs at least this long
+    slideMs: 700,       // the picked headline sliding left
+    unrollMs: 900,      // the list unrolling below it
+    closeMs: 300,       // fading out on close
+  },
+
   debt: {
     enabled: true,
     payoffYear: 2039,

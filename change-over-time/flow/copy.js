@@ -88,6 +88,17 @@ export const COPY = {
     },
   },
 
+  // The chronology: all the headlines in order, opened by clicking one in the crawl.
+  chronology: {
+    // Screen reader: name for the chronology as a whole.
+    label: null,
+    // Screen reader: the "…" that opens a run of folded headlines. {count} -> 14.
+    more: null,
+    // Screen reader / keyboard: a button that closes the chronology and goes back to the map.
+    // Not shown (Esc or clicking the dimmed map does the same).
+    close: null,
+  },
+
   // Tooltip on hovering a count station (only when stations are turned on: ?stations=1).
   tip: {
     // In place of the name when a station has none. Was: "Station"

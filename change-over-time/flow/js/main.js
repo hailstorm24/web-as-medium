@@ -9,6 +9,7 @@ import { createHeadlines } from './headlines.js';
 import { text, unwritten } from './text.js';
 import { createKey } from './key.js';
 import { startDaylight } from './daylight.js';
+import { createChronology } from './chronology.js';
 
 // Every word on the page comes from copy.js (via text()). #status only appears if loading
 // fails, or with ?debug.
@@ -29,20 +30,38 @@ for (const [param, key] of [['lines', 'roadLines'], ['stations', 'stations']]) {
 if (params.has('hourly')) CONFIG.traffic.hourly = params.get('hourly') !== '0';
 if (params.has('headlines')) CONFIG.headlines.enabled = params.get('headlines') !== '0';
 
-// Globe headlines across the top. Independent of the map, so it starts right away.
-// They crawl at the same speed as the traffic dots.
+// Boston time, shared by the colors and the traffic. ?time, ?date and ?timelapse set it.
+const clock = createClock(params);
+
+// The map, once it's loaded (below). The chronology freezes it.
+let renderer = null;
+
+// Globe headlines across the top. Independent of the map, so they start right away.
+// They crawl at the same speed as the traffic dots. Clicking one opens the chronology:
+// the crawl stops and the map, debt meter and clock freeze and dim until it closes.
 if (CONFIG.headlines?.enabled) {
   fetch(CONFIG.headlines.url)
     .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`))))
-    .then(({ headlines }) => createHeadlines(document.getElementById('headlines'), headlines, {
-      ...CONFIG.headlines,
-      pxPerSec: CONFIG.dots.speedPxPerSec,
-    }))
+    .then(({ headlines }) => {
+      let crawl = null;
+      const freeze = (on) => {
+        document.body.classList.toggle('chronology-open', on);
+        if (on) { crawl.stop(); clock.freeze(); } else { crawl.start(); clock.resume(); }
+        renderer?.setFrozen(on);
+      };
+      const chronology = CONFIG.chronology?.enabled
+        ? createChronology(document.getElementById('chronology'), headlines, CONFIG.chronology, {
+          onClose: () => freeze(false),
+        })
+        : null;
+      crawl = createHeadlines(document.getElementById('headlines'), headlines, {
+        ...CONFIG.headlines,
+        pxPerSec: CONFIG.dots.speedPxPerSec,
+        onPick: chronology ? (h, el) => { freeze(true); chronology.open(h, el); } : null,
+      });
+    })
     .catch((err) => console.warn('Headlines failed to load:', err));
 }
-
-// Boston time, shared by the colors and the traffic. ?time, ?date and ?timelapse set it.
-const clock = createClock(params);
 
 async function loadCurrent() {
   try {
@@ -87,7 +106,6 @@ try {
   // What's left to pay on the Big Dig's toll-road bonds; each toll on the map pays it down.
   // It splits each day's payment across the day's tolls, so it asks the renderer how many
   // tolls the map shows at a given traffic level (renderer is made just below).
-  let renderer = null;
   const debtEl = document.getElementById('debt');
   const meter = CONFIG.debt?.enabled && CONFIG.tolls?.enabled
     ? createDebtMeter(debtEl, CONFIG.debt, clock, {

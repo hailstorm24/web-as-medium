@@ -7,7 +7,9 @@
 
 const TZ = 'America/New_York';
 
-// Returns { now(), moving, lapseSec }. now() gives the page's current instant as a Date.
+// Returns { now(), moving, lapseSec, freeze(), resume() }. now() gives the page's current
+// instant as a Date. freeze() stops it (the chronology view); resume() starts it again: a live
+// clock jumps back to real time, a timelapse carries on from where it stopped.
 export function createClock(params) {
   const real = new Date();
   const today = bostonParts(real);
@@ -17,12 +19,24 @@ export function createClock(params) {
   const start = pinned ? bostonInstant(y, mo, d, h, mi, params.has('time') ? 0 : today.s) : real;
 
   const lapseSec = params.has('timelapse') ? Number(params.get('timelapse')) || 60 : 0;
-  const t0 = performance.now();
-  const now = () => {
+  let t0 = performance.now();
+  let frozenAt = null; // { date, perf } while frozen
+  const running = () => {
     if (lapseSec) return new Date(start.getTime() + (performance.now() - t0) * (86400 / lapseSec));
     return pinned ? start : new Date();
   };
-  return { now, moving: Boolean(lapseSec) || !pinned, lapseSec };
+  const now = () => (frozenAt ? frozenAt.date : running());
+  return {
+    now,
+    moving: Boolean(lapseSec) || !pinned,
+    lapseSec,
+    freeze() { if (!frozenAt) frozenAt = { date: running(), perf: performance.now() }; },
+    resume() {
+      if (!frozenAt) return;
+      t0 += performance.now() - frozenAt.perf;
+      frozenAt = null;
+    },
+  };
 }
 
 // Made once: the traffic reads the clock every frame.

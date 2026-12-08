@@ -220,7 +220,7 @@ export function createKey(root, config, renderer) {
     if (reduceMotion.matches || row.state.ringAge != null) return;
     const born = performance.now();
     const tick = (now) => {
-      const age = (now - born) / RING_MS;
+      const age = Math.max(0, (now - born) / RING_MS); // a frame can start before born
       row.state.ringAge = age < 1 ? age : null;
       drawRow(row);
       if (row.state.ringAge != null) requestAnimationFrame(tick);

@@ -315,7 +315,21 @@ export function createRenderer({ waterCanvas, roadsCanvas, dotsCanvas, tip, data
   const stats = { dots: 0, drawMs: 0, fps: 0, levels: null };
   let frames = 0;
   let windowStart = performance.now();
+  // While frozen (the chronology view) the last frame stays on screen: no movement, no tolls.
+  // Dots pick up where they stopped.
+  let frozen = false;
+  let frozenFor = 0;
+  let frozeAt = 0;
+  function setFrozen(next) {
+    if (next === frozen) return;
+    frozen = next;
+    if (frozen) frozeAt = performance.now();
+    else frozenFor += performance.now() - frozeAt;
+  }
+
   function frame(t) {
+    if (frozen) { requestAnimationFrame(frame); return; }
+    t -= frozenFor;
     const t0 = performance.now();
     if (transition && reduceMotion.matches) transition.start = -Infinity; // jump straight to the new year
     step(t0);
@@ -333,7 +347,11 @@ export function createRenderer({ waterCanvas, roadsCanvas, dotsCanvas, tip, data
   }
   requestAnimationFrame(frame);
 
-  return { years, setYear, recolor, stats, tollRate, get year() { return year; }, get pxPerKm() { return pxPerKm; } };
+  return {
+    years, setYear, recolor, setFrozen, stats, tollRate,
+    get year() { return year; },
+    get pxPerKm() { return pxPerKm; },
+  };
 }
 
 // A toll point's resting mark, and a ring flashing out of it (age 0 -> 1 over RING_MS).

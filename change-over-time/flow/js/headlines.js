@@ -1,14 +1,18 @@
 // Boston Globe Big Dig headlines crawling across the top of the page, picked at random.
 // Picks are weighted by tier (config.headlines.weights), so the most influential come up most,
 // and none comes back until noRepeatWithin others have shown (the recently shown are left out
-// of the draw). Hovering pauses the crawl; each headline links to its article. With reduced
-// motion, headlines swap in place instead of moving.
+// of the draw). Hovering pauses the crawl and picks out the headline under the pointer;
+// clicking one calls onPick(headline, element), which opens the chronology (js/chronology.js),
+// where the links to the articles are. With reduced motion, headlines swap in place instead
+// of moving.
+//
+// Returns { stop(), start() }: the chronology stops the crawl while it's open.
 // Data: data/headlines.json (built by scripts/headlines.mjs from ../data/big-dig-globe-headlines-all.csv).
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 // "2006-07-12" -> "Jul 12, 2006"; "2009-05" -> "May 2009"
-function formatDate(d) {
+export function formatDate(d) {
   const [y, m, day] = d.split('-').map(Number);
   if (!m) return String(y);
   return day ? `${MONTHS[m - 1]} ${day}, ${y}` : `${MONTHS[m - 1]} ${y}`;
@@ -35,17 +39,15 @@ export function picker(items, weights, noRepeatWithin) {
   };
 }
 
-export function createHeadlines(root, items, { pxPerSec = 60, holdMs = 7000, weights = { none: 1 }, noRepeatWithin = 20 } = {}) {
+export function createHeadlines(root, items, { pxPerSec = 60, holdMs = 7000, weights = { none: 1 }, noRepeatWithin = 20, onPick = null } = {}) {
   const next = picker(items, weights, noRepeatWithin);
+  let stopped = false;
 
   const make = (h) => {
-    const el = document.createElement(h.url ? 'a' : 'span');
+    const el = document.createElement('button');
+    el.type = 'button';
     el.className = 'headline';
-    if (h.url) {
-      el.href = h.url;
-      el.target = '_blank';
-      el.rel = 'noopener';
-    }
+    el.addEventListener('click', () => onPick?.(h, el));
     const date = document.createElement('time');
     date.dateTime = h.date;
     date.textContent = formatDate(h.date);
@@ -60,10 +62,10 @@ export function createHeadlines(root, items, { pxPerSec = 60, holdMs = 7000, wei
 
   // Reduced motion: one headline at a time, swapped every holdMs.
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const show = () => track.replaceChildren(make(next()));
+    const show = () => { if (!stopped) track.replaceChildren(make(next())); };
     show();
     setInterval(show, holdMs);
-    return;
+    return { stop() { stopped = true; }, start() { stopped = false; } };
   }
 
   // Keep the track at least two screens wide; drop items once they've scrolled off the left.
@@ -81,7 +83,7 @@ export function createHeadlines(root, items, { pxPerSec = 60, holdMs = 7000, wei
   const frame = (now) => {
     const dt = Math.min(now - prev, 100) / 1000; // don't jump after a background tab
     prev = now;
-    if (!paused) x -= pxPerSec * dt;
+    if (!paused && !stopped) x -= pxPerSec * dt;
     const first = track.firstElementChild;
     if (first && x + first.offsetWidth < 0) {
       x += first.offsetWidth;
@@ -92,4 +94,5 @@ export function createHeadlines(root, items, { pxPerSec = 60, holdMs = 7000, wei
     requestAnimationFrame(frame);
   };
   requestAnimationFrame(frame);
+  return { stop() { stopped = true; }, start() { stopped = false; } };
 }
