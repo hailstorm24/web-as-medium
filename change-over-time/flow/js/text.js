@@ -1,0 +1,33 @@
+// Reads the page's words from copy.js (the author writes all of them; code writes none).
+//
+//   text('debt.unpaid')                       -> the string, or [YOUR TEXT: debt.unpaid]
+//   text('tip.volume', { volume: '12,345' })  -> fills {volume}
+//
+// An unwritten slot's placeholder also carries its live values, so the layout stays realistic.
+
+import { COPY } from '../copy.js';
+
+const lookup = (path) => path.reduce((node, key) => node?.[key], COPY);
+
+// id is dot-separated ('debt.unpaid'); pass an array when a key has dots or spaces in it.
+export function text(id, values = {}) {
+  const path = Array.isArray(id) ? id : id.split('.');
+  const s = lookup(path);
+  if (s == null) {
+    const live = Object.values(values);
+    return `[YOUR TEXT: ${path.join('.')}${live.length ? ` · ${live.join(' · ')}` : ''}]`;
+  }
+  return s.replace(/\{(\w+)\}/g, (match, key) => (key in values ? values[key] : match));
+}
+
+// For text going into innerHTML.
+export const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
+// Every slot still null, as dot paths.
+export function unwritten(node = COPY, prefix = []) {
+  return Object.entries(node).flatMap(([key, value]) => {
+    const path = [...prefix, key];
+    if (value === null) return [path.join('.')];
+    return typeof value === 'object' ? unwritten(value, path) : [];
+  });
+}

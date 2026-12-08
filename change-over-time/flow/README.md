@@ -19,6 +19,9 @@ then open http://localhost:8137
 ## Files
 
 - `js/config.js`: map rectangle, road classes, dot look. Start here.
+- `copy.js`: every word on the page, written by hand. Empty slots (`null`) show as
+  `[YOUR TEXT: id]`, and the browser console lists them. Code reads it through `js/text.js`
+  and never writes page text itself.
 - `js/load.js`: fetches MassDOT data and converts it to the format below. The only file that knows MassDOT field names.
 - `js/model.js`: lookups (`volumeAt`, `buildRuns`).
 - `js/clock.js`: the page's clock in Boston time (`?time`, `?date`, `?timelapse`), shared by colors and traffic.
@@ -126,7 +129,7 @@ Testing (times are Boston time):
   data.transportation.gov (2023: dataset `kv7k-jsg5`)
 - Background water: MassGIS, 1:25,000 USGS-MassDEP Hydrography (water bodies)
 
-The only text on the page is the debt meter's. Map tiles (e.g. Esri's) can be swapped back in with `basemap.type: 'tiles'`
+All text on the page comes from `copy.js`. Map tiles (e.g. Esri's) can be swapped back in with `basemap.type: 'tiles'`
 in `js/config.js`, but those come with labels and need a credit line.
 
 ## Adding more years

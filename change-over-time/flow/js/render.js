@@ -24,6 +24,7 @@
 // passes one, a ring flashes there and fades at once, and onToll(gantry) is called (the
 // debt meter in js/debt.js listens).
 import { buildRuns, pointAtMile, runVolumes, volumeAt, yearsOf } from './model.js';
+import { text, escapeHtml } from './text.js';
 
 const TRANSITION_MS = 900;
 const WIDTH_BUCKETS = 12;
@@ -281,9 +282,11 @@ export function createRenderer({ waterCanvas, roadsCanvas, dotsCanvas, tip, data
     const { s } = best;
     const onRoad = s.road ? volumeAt(data, s.road, s.at, year) : null;
     const volume = onRoad != null
-      ? `${Math.round(onRoad).toLocaleString()} vehicles/day <span>(${year})</span>`
-      : `<span>no number for ${year}</span>`;
-    tip.innerHTML = `<strong>${s.name || 'Station'}</strong><br>${s.town ?? ''} · station ${s.id}<br>${volume}`;
+      ? `${escapeHtml(text('tip.volume', { volume: Math.round(onRoad).toLocaleString() }))} <span>(${year})</span>`
+      : `<span>${escapeHtml(text('tip.noVolume', { year }))}</span>`;
+    const name = escapeHtml(s.name || text('tip.unnamed'));
+    const station = escapeHtml(text('tip.station', { id: s.id }));
+    tip.innerHTML = `<strong>${name}</strong><br>${escapeHtml(s.town ?? '')} · ${station}<br>${volume}`;
     // Below-right of the cursor, flipped to the other side where it would run off screen.
     tip.hidden = false;
     const { width, height } = tip.getBoundingClientRect();

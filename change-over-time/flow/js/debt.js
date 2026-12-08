@@ -9,6 +9,7 @@
 // on average a day of tolls pays a day of the schedule. The column pulses with each toll.
 
 import { bostonInstant, bostonParts } from './clock.js';
+import { text } from './text.js';
 
 const DAY_MS = 86400000;
 const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
@@ -75,16 +76,18 @@ export function createDebtMeter(root, debt, clock, tolls) {
 
   // On screen: the amount, "still unpaid", and the < that opens the estimate bars. The
   // fuller meaning is in the label (and the column's tooltip).
-  const meaning = `left to pay on the Big Dig's toll-road bonds, paid off ${debt.payoffYear}; each ring is a toll paying it down`;
+  const meaning = text('debt.meaning', { payoffYear: debt.payoffYear });
   root.setAttribute('aria-label', meaning);
   root.innerHTML = `
-    <div class="tube" title="${meaning}">
+    <div class="tube">
       <div class="fill"></div>
     </div>
     <div class="readout">
       <div class="amount"><span class="dollars"></span><span class="cents"></span></div>
-      <div class="unpaid">still unpaid <button type="button" class="open" hidden>&lt;</button></div>
+      <div class="unpaid"><span class="words"></span> <button type="button" class="open" hidden>&lt;</button></div>
     </div>`;
+  root.querySelector('.tube').title = meaning;
+  root.querySelector('.unpaid .words').textContent = text('debt.unpaid');
   const fill = root.querySelector('.fill');
   const dollars = root.querySelector('.dollars');
   const cents = root.querySelector('.cents');
@@ -152,7 +155,7 @@ function createEstimates(root, list, clock) {
     e.el = document.createElement('div');
     e.el.className = 'bar';
     e.el.style.height = `${(e.cost / max) * 100}%`;
-    e.el.dataset.tip = `${e.date[0]} · ${e.says ?? e.name} · ${short(e.cost)}`;
+    e.el.dataset.tip = `${e.date[0]} · ${text(['debt', 'estimates', e.name])} · ${short(e.cost)}`;
     bars.appendChild(e.el);
   }
   // #debt is row-reverse: tube, bars, readout puts the bars between them, against the tube.
@@ -161,7 +164,7 @@ function createEstimates(root, list, clock) {
   // The < after "still unpaid" is the toggle (it turns to > while open); the column and the
   // bars also toggle on click, as a bigger target.
   const button = root.querySelector('.open');
-  const label = () => (open ? 'hide the cost estimates' : 'show what the Big Dig was supposed to cost');
+  const label = () => text(open ? 'debt.close' : 'debt.open');
   button.hidden = false;
 
   let open = false;

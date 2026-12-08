@@ -143,21 +143,22 @@ export const CONFIG = {
     // Figure 2.2, and the final CA/T Finance Plan budget (2012); rows in big-dig-costs.csv.
     // `name` is the bar's label in the source (EIS = Environmental Impact Statement,
     // ICE = FHWA Interstate Cost Estimate, CSU = Cost and Schedule Update, NCRC = the
-    // Charles River crossing; APF isn't spelled out there). `says` is what the tooltip shows.
+    // Charles River crossing; APF isn't spelled out there). Each bar's tooltip words are in
+    // copy.js (debt.estimates), keyed by `name`.
     estimates: [
-      { date: [1985, 8], name: '1985 EIS', says: 'first official estimate', cost: 2.564e9, real: 2.564e9 },
-      { date: [1986, 10], name: '1987 ICE', says: 'federal highway estimate', cost: 3.175e9, real: null },
-      { date: [1988, 9], name: '1989 ICE', says: 'federal highway estimate', cost: 4.436e9, real: 3.409e9 },
-      { date: [1990, 8], name: '1991 ICE', says: 'federal highway estimate', cost: 5.193e9, real: 3.708e9 },
-      { date: [1992, 3], name: '1991 APF', says: 'project estimate', cost: 5.780e9, real: 3.963e9 },
-      { date: [1993, 9], name: '1992 APF', says: 'project estimate', cost: 6.443e9, real: 4.317e9 },
-      { date: [1993, 11], name: '1992 APF w/ NCRC', says: 'adds the Charles River crossing', cost: 7.740e9, real: 5.187e9 },
-      { date: [1995, 5], name: '1994 CSU6', says: 'first to count future inflation', cost: 10.468e9, real: 5.597e9 },
-      { date: [1997, 6], name: '1997 rebaseline', says: 'budget reset', cost: 10.841e9, real: 5.810e9 },
-      { date: [2000, 7], name: '2000 CSU7', says: 'after a $1.4B overrun came to light', cost: 14.075e9, real: 7.658e9 },
-      { date: [2001, 8], name: '2001 CSU8', says: 'annual update', cost: 14.475e9, real: 7.886e9 },
-      { date: [2002, 4], name: '2002 CSU9', says: 'annual update', cost: 14.625e9, real: 8.000e9 },
-      { date: [2012, 6], name: 'final budget', says: 'final budget', cost: 14.798e9, real: null },
+      { date: [1985, 8], name: '1985 EIS', cost: 2.564e9, real: 2.564e9 },
+      { date: [1986, 10], name: '1987 ICE', cost: 3.175e9, real: null },
+      { date: [1988, 9], name: '1989 ICE', cost: 4.436e9, real: 3.409e9 },
+      { date: [1990, 8], name: '1991 ICE', cost: 5.193e9, real: 3.708e9 },
+      { date: [1992, 3], name: '1991 APF', cost: 5.780e9, real: 3.963e9 },
+      { date: [1993, 9], name: '1992 APF', cost: 6.443e9, real: 4.317e9 },
+      { date: [1993, 11], name: '1992 APF w/ NCRC', cost: 7.740e9, real: 5.187e9 },
+      { date: [1995, 5], name: '1994 CSU6', cost: 10.468e9, real: 5.597e9 },
+      { date: [1997, 6], name: '1997 rebaseline', cost: 10.841e9, real: 5.810e9 },
+      { date: [2000, 7], name: '2000 CSU7', cost: 14.075e9, real: 7.658e9 },
+      { date: [2001, 8], name: '2001 CSU8', cost: 14.475e9, real: 7.886e9 },
+      { date: [2002, 4], name: '2002 CSU9', cost: 14.625e9, real: 8.000e9 },
+      { date: [2012, 6], name: 'final budget', cost: 14.798e9, real: null },
     ],
   },
 

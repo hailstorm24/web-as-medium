@@ -6,8 +6,15 @@ import { createClock } from './clock.js';
 import { createHourly } from './hourly.js';
 import { createDebtMeter } from './debt.js';
 import { createHeadlines } from './headlines.js';
+import { text, unwritten } from './text.js';
 
-// The page has no text of its own. #status only appears if loading fails, or with ?debug.
+// Every word on the page comes from copy.js (via text()). #status only appears if loading
+// fails, or with ?debug.
+document.title = text('page.title');
+document.getElementById('headlines').setAttribute('aria-label', text('headlines.label'));
+const todo = unwritten();
+if (todo.length) console.info(`copy.js: ${todo.length} slots not written yet:\n  ${todo.join('\n  ')}`);
+
 const status = document.getElementById('status');
 const say = (text) => { status.textContent = text; status.hidden = false; };
 if (CONFIG.basemap?.attribution) document.getElementById('credit').innerHTML = CONFIG.basemap.attribution;
@@ -111,7 +118,6 @@ try {
   const { years, stats } = renderer;
   const year = years[years.length - 1];
   renderer.setYear(year);
-  document.title = `big dig`;
 
   // Add ?debug to the URL to see the year, data source, dot count and drawing speed.
   if (params.has('debug')) {
@@ -126,6 +132,6 @@ try {
     }, 1000);
   }
 } catch (err) {
-  say(`Couldn't load traffic data: ${err.message}`);
+  say(text('status.loadFailed', { error: err.message }));
   console.error(err);
 }
