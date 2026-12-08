@@ -77,16 +77,36 @@ if (CONFIG.headlines?.enabled) {
     .catch((err) => console.warn('Headlines failed to load:', err));
 }
 
+// The saved copy first, so the map appears without waiting on MassDOT's server (which can
+// take seconds, or time out). MassDOT itself is checked once the map is up (checkLive below).
+// Only if there's no saved copy does the page wait for the live data.
 async function loadCurrent() {
   try {
-    const data = await loadLive(CONFIG, AbortSignal.timeout(CONFIG.liveTimeoutMs));
-    return { data, from: 'live from MassDOT' };
-  } catch (err) {
-    console.warn('Live load failed, using saved copy:', err);
-    const res = await fetch(CONFIG.fallbackUrl);
-    if (!res.ok) throw new Error(`Live load failed (${err.message}) and no saved copy found`);
+    const res = await fetch(CONFIG.savedUrl);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
-    return { data, from: `saved copy from ${data.meta.generated.slice(0, 10)}` };
+    return { data, from: `saved copy from ${data.meta.generated.slice(0, 10)}`, saved: true };
+  } catch (err) {
+    console.warn('No saved copy, loading live from MassDOT:', err);
+    const data = await loadLive(CONFIG, AbortSignal.timeout(CONFIG.liveTimeoutMs));
+    return { data, from: 'live from MassDOT', saved: false };
+  }
+}
+
+// Does MassDOT have a newer year than the saved copy? Once a year it will, until the copy is
+// refreshed. If so, the map eases to the new year's numbers.
+async function checkLive(data, renderer, onNewer) {
+  const newest = Math.max(...Object.keys(data.years).map(Number));
+  try {
+    const live = await loadLive(CONFIG, AbortSignal.timeout(CONFIG.liveTimeoutMs));
+    const liveYear = Math.max(...Object.keys(live.years).map(Number));
+    if (liveYear <= newest) return;
+    console.info(`MassDOT has ${liveYear} data; the saved copy has ${newest}. Refresh it with node scripts/snapshot.mjs`);
+    renderer.addYear(liveYear, live.years[liveYear]);
+    renderer.setYear(liveYear);
+    onNewer(liveYear);
+  } catch (err) {
+    console.info('Couldn\'t check MassDOT for newer data:', err.message);
   }
 }
 
@@ -113,7 +133,8 @@ async function loadBasemap() {
 }
 
 try {
-  const [{ data, from }, basemap, hourlyData] = await Promise.all([loadCurrent(), loadBasemap(), loadHourly()]);
+  const [{ data, from: source, saved }, basemap, hourlyData] = await Promise.all([loadCurrent(), loadBasemap(), loadHourly()]);
+  let from = source;
   const hourly = hourlyData ? createHourly(hourlyData) : null;
   window.trafficData = data; // handy for poking at in the console
 
@@ -155,19 +176,22 @@ try {
   // handle any number of years; to add a year picker, merge more years into
   // data.years and call renderer.setYear(year) when the reader picks one.
   const { years, stats } = renderer;
-  const year = years[years.length - 1];
+  let year = years[years.length - 1];
   renderer.setYear(year);
+  if (saved) {
+    checkLive(data, renderer, (newer) => { year = newer; from = 'live from MassDOT'; });
+  }
 
   // Add ?debug to the URL to see the year, data source, dot count and drawing speed.
   if (params.has('debug')) {
-    const summary = `${year} · ${Object.keys(data.roads).length} roads · ${from}`;
+    const summary = () => `${year} · ${Object.keys(data.roads).length} roads · ${from}`;
     setInterval(() => {
       const level = stats.levels?.['1'];
       const traffic = level
         ? ` · ${hourly.dayType(clock.now())} interstate traffic ×${level.peak.toFixed(2)} commute way, ×${level.counter.toFixed(2)} other way`
         : '';
       const toll = meter ? ` · each toll pays $${meter.perToll().toFixed(2)} (${renderer.tollRate(stats.levels).toFixed(1)} tolls/s)` : '';
-      say(`${summary}${sky ? ` · ${sky.describe()}` : ''}${daylight ? ` · ${daylight.describe()}` : ''}${traffic}${toll} · ${stats.dots.toLocaleString()} dots · ${stats.drawMs.toFixed(1)} ms/frame · ${stats.fps} fps`);
+      say(`${summary()}${sky ? ` · ${sky.describe()}` : ''}${daylight ? ` · ${daylight.describe()}` : ''}${traffic}${toll} · ${stats.dots.toLocaleString()} dots · ${stats.drawMs.toFixed(1)} ms/frame · ${stats.fps} fps`);
     }, 1000);
   }
 } catch (err) {

@@ -13,8 +13,10 @@ export const CONFIG = {
     stations: 'https://gis.massdot.state.ma.us/arcgis/rest/services/Roads/TrafficCountLocations/FeatureServer/0',
   },
 
-  // Saved copy used when the live fetch fails. Refresh with: node scripts/snapshot.mjs
-  fallbackUrl: 'data/latest.json',
+  // The saved copy the page starts from, so the map appears at once. MassDOT is checked in
+  // the background; if it has a newer year, the map eases to it. Refresh the saved copy with:
+  // node scripts/snapshot.mjs
+  savedUrl: 'data/latest.json',
   liveTimeoutMs: 15000,
 
   // A station is attached to a road if it sits within this distance of it.

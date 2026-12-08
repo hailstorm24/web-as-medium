@@ -1,6 +1,6 @@
 # Greater Boston traffic flow
 
-Loads MassDOT's newest yearly traffic layer live on page load and animates dots
+Shows MassDOT's newest yearly traffic layer (from a saved copy, checked against MassDOT live) and animates dots
 along each road. Each dot stands for a fixed number of vehicles a day
 (`dots.vehiclesPerDot` in `js/config.js`, 10,000 by default), scattered at random
 positions. A road with 100,000 vehicles/day gets 5 dots per km in each direction.
@@ -39,7 +39,9 @@ then open http://localhost:8137
   (empty years too), sizes by tier, nothing folded. Settings under `chronology` in
   `js/config.js`.
 - `data/headlines.json`: those headlines, built from `../data/big-dig-globe-headlines-all.csv`. Rebuild with `node scripts/headlines.mjs`.
-- `data/latest.json`: saved copy, used if the live fetch fails. Refresh with `node scripts/snapshot.mjs`.
+- `data/latest.json`: saved copy of MassDOT's data. The page starts from it, so the map appears at once,
+  then checks MassDOT in the background and eases to a newer year if there is one. Refresh it with
+  `node scripts/snapshot.mjs` (the console says when it's out of date).
 - `data/basemap.json`: the background's water shapes (reservoirs, lakes, rivers, harbor and ocean)
   from MassGIS 1:25,000 hydrography, simplified and clipped to the map area. Rebuild with
   `node scripts/build-basemap.mjs`. Land and water colors are `--bg` and `--water` in `style.css`.

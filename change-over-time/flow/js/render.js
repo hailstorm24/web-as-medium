@@ -291,6 +291,25 @@ export function createRenderer({ waterCanvas, roadsCanvas, dotsCanvas, tip, data
     tip.style.top = `${Math.max(0, y)}px`;
   }
 
+  // A year that arrives after the page has started (main.js checks MassDOT in the background).
+  // The new year may be busier than any the dots were seeded for, so they're reseeded.
+  function addYear(next, yearData) {
+    if (data.years[next]) return;
+    data.years[next] = yearData;
+    years.push(next);
+    years.sort((a, b) => a - b);
+    for (const run of runs) {
+      const volumes = runVolumes(data, run, next);
+      run.byYear.set(next, volumes);
+      for (const x of volumes) {
+        if (x > run.max) run.max = x;
+        if (x > maxVolume) maxVolume = x;
+      }
+      run.capacity = run.max * (hourly ? hourly.peak(run.cls) : 1);
+    }
+    layout();
+  }
+
   function setYear(next) {
     if (next === year || !data.years[next]) return;
     transition = { start: performance.now(), from: runs.map((r) => Float32Array.from(r.cur)) };
@@ -348,7 +367,7 @@ export function createRenderer({ waterCanvas, roadsCanvas, dotsCanvas, tip, data
   requestAnimationFrame(frame);
 
   return {
-    years, setYear, recolor, setFrozen, stats, tollRate,
+    years, setYear, addYear, recolor, setFrozen, stats, tollRate,
     get year() { return year; },
     get pxPerKm() { return pxPerKm; },
   };

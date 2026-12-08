@@ -162,12 +162,35 @@ function methodOf(qc = '') {
   return 'unknown';
 }
 
+// Each segment's bounding box in lng/lat, worked out once, so a station only measures the
+// segments that come near it. (Measuring every point of every road for every station froze
+// the page for about half a second.)
+const segmentBoxes = new WeakMap();
+function boxOf(seg) {
+  let box = segmentBoxes.get(seg);
+  if (!box) {
+    box = [Infinity, Infinity, -Infinity, -Infinity];
+    for (const [x, y] of seg.path) {
+      if (x < box[0]) box[0] = x;
+      if (y < box[1]) box[1] = y;
+      if (x > box[2]) box[2] = x;
+      if (y > box[3]) box[3] = y;
+    }
+    segmentBoxes.set(seg, box);
+  }
+  return box;
+}
+
 function nearestRoadPoint(roads, [lng, lat], maxMeters) {
   const kx = 111320 * Math.cos((lat * Math.PI) / 180);
   const ky = 110540;
+  const dLng = maxMeters / kx;
+  const dLat = maxMeters / ky;
   let best = null;
   for (const [roadId, road] of Object.entries(roads)) {
     for (const seg of road.segments) {
+      const [w, s, e, n] = boxOf(seg);
+      if (lng < w - dLng || lng > e + dLng || lat < s - dLat || lat > n + dLat) continue;
       const pts = seg.path.map(([x, y]) => [(x - lng) * kx, (y - lat) * ky]); // meters, station at origin
       let walked = 0;
       let total = 0;
