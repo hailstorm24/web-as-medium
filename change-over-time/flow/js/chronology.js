@@ -4,7 +4,7 @@
 // one pulls it out of the noise: the crawl stops, the map dims and freezes (main.js), the
 // headline slides left along the crawl's line to the list's left edge, and the rest of the
 // list unrolls downward from it. Earlier headlines are above it, later ones below. Esc, or a
-// click on the dimmed map, closes it.
+// click anywhere that isn't a headline, closes it.
 //
 // - One section per year, from the first headline's year to the last, with a thin rule between
 //   them. Empty years are included (as a few px between rules): the gaps in coverage are part
@@ -175,10 +175,10 @@ export function createChronology(root, items, config, { onClose } = {}) {
   document.addEventListener('keydown', (e) => {
     if (isOpen && e.key === 'Escape') close();
   });
-  // A click outside the column is a click on the dimmed map. (composedPath: where the click
-  // was when it happened, even if what was clicked has since left the page.)
+  // Any click that isn't on a headline closes it: the dimmed map, and the empty space beside,
+  // between and after the headlines (which never wrap, so the list can cover most of the map).
   root.addEventListener('click', (e) => {
-    if (!e.composedPath().includes(column)) close();
+    if (!e.target.closest('.headline, button')) close();
   });
 
   // Which year is at the top of the screen.
