@@ -32,21 +32,22 @@ if (params.has('headlines')) CONFIG.headlines.enabled = params.get('headlines') 
 // Boston time, shared by the colors and the traffic. ?time, ?date and ?timelapse set it.
 const clock = createClock(params);
 
-// The time in Boston, bottom left, across from the debt meter: the page's clock, so it agrees
-// with the traffic and light mode (and moves with ?time and ?timelapse, and stops while the
-// chronology is open). Laid out like the meter: the time big, am/pm smaller, the zone below.
+// The time in Boston, bottom left: the page's clock, so it agrees with the traffic and light
+// mode (and moves with ?time and ?timelapse, and stops while the chronology is open).
+// "9:50:12" big, then "PM EST" small on the same line.
 if (CONFIG.clock?.enabled) {
   const root = document.getElementById('now');
-  root.innerHTML = '<time class="time"><span class="hms"></span> <span class="ampm"></span></time><div class="zone"></div>';
-  const [time, hms, ampm, zone] = ['.time', '.hms', '.ampm', '.zone'].map((s) => root.querySelector(s));
+  root.innerHTML = '<time class="time"><span class="hms"></span><span class="suffix"></span></time>';
+  const [time, hms, suffix] = ['.time', '.hms', '.suffix'].map((s) => root.querySelector(s));
   let last = '';
   const tick = () => {
     const now = clock.now();
     const shown = bostonTime(now, { seconds: true }); // "9:50:12 pm"
     if (shown === last) return;
     last = shown;
-    [hms.textContent, ampm.textContent] = shown.split(' ');
-    zone.textContent = bostonZone(now);
+    const [hms12, ampm] = shown.split(' ');
+    hms.textContent = hms12;
+    suffix.textContent = `${ampm} ${bostonZone(now)}`;
     time.dateTime = now.toISOString();
   };
   tick();

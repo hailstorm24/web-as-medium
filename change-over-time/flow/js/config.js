@@ -93,7 +93,7 @@ export const CONFIG = {
   // schedule. Within a fiscal year it moves evenly (the bonds actually pay interest twice
   // a year and principal once). Every figure, with its page, is in
   // change-over-time/data/big-dig-costs.csv.
-  // The key, bottom left (js/key.js). Every candidate entry is listed: set show to pick which
+  // The key, top left (js/key.js). Every candidate entry is listed: set show to pick which
   // appear; reorder to reorder. The words are in copy.js under key.entries. Entries for things
   // that are turned off (station without ?stations=1, road without ?lines=1) never show.
   key: {

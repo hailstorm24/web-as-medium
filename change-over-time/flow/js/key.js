@@ -1,4 +1,4 @@
-// The key, bottom left: a real sample of each mark on the map beside the author's words for it.
+// The key, top left: a real sample of each mark on the map beside the author's words for it.
 //
 // - Which entries show, and in what order: CONFIG.key.entries (js/config.js). Entries for
 //   things that are turned off (e.g. stations without ?stations=1) never show.
@@ -38,6 +38,18 @@ const AVAILABLE = {
   road: (c) => c.roadLines,
   toll: (c) => c.tolls?.enabled,
   debt: (c) => c.debt?.enabled && c.tolls?.enabled,
+};
+
+// How wide each drawing is, in px (ring flashes and the like excepted), so its left edge can sit
+// on the key's left edge.
+const WIDTH = {
+  dot: (config) => config.dots.sizePx,
+  density: () => W,
+  road: () => W - 4,
+  station: () => 5.2,
+  toll: () => 9.5, // radius 4, plus the 1.5px stroke
+  debt: () => 6,
+  water: () => 24,
 };
 
 // The drawings. (ctx, colors, entry, renderer, state) with the origin at the canvas center.
@@ -157,10 +169,16 @@ export function createKey(root, config, renderer) {
   const list = document.createElement('ul');
   panel.append(list);
 
-  const rows = entries.map((entry) => {
+  // Labels line up after the widest sample.
+  const widths = entries.map((e) => WIDTH[e.id](config));
+  root.style.setProperty('--marks-w', `${Math.ceil(Math.max(...widths))}px`);
+
+  const rows = entries.map((entry, i) => {
     const li = document.createElement('li');
     const canvas = document.createElement('canvas');
     canvas.setAttribute('aria-hidden', 'true');
+    // Centered on its drawing, so the drawing's left edge is the key's left edge.
+    canvas.style.left = `${widths[i] / 2 - W / 2}px`;
     const label = document.createElement('span');
     label.textContent = words(entry, config);
     li.append(canvas, label);

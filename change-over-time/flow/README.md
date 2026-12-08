@@ -40,7 +40,7 @@ npm run check
 - `data/hourly.json`: hourly traffic curves from FHWA counts. Refresh with `node scripts/hourly.mjs [year]`.
 - `js/render.js`: canvas drawing and animation, including the toll rings.
 - `js/debt.js`: the Big Dig debt meter.
-- `js/key.js`: the key, bottom left. Real samples drawn with the map's own code and colors. Pick
+- `js/key.js`: the key, top left. Real samples drawn with the map's own code and colors. Pick
   entries with `key.entries` in `js/config.js`; their words are in `copy.js`.
 - `js/headlines.js`: Boston Globe Big Dig headlines crawling across the top, picked at random and weighted by influence tier, with no repeats within 20 (`?headlines=0` hides them). Hovering one picks it out; clicking opens the chronology.
 - `js/intro.js`: the intro window over the live map, every time the page loads. It can show the
