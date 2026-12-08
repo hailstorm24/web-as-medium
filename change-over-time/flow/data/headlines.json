@@ -35,7 +35,7 @@
    "date": "1990-12-02",
    "headline": "Dukakis aides made crucial revisions in project's initial OK",
    "url": "https://web.archive.org/web/20071105064639/http://libraries.mit.edu/rotch/artery/boston_globe.htm",
-   "tier": null
+   "tier": 2
   },
   {
    "date": "1990-12-04",
@@ -56,22 +56,10 @@
    "tier": null
   },
   {
-   "date": "1990-12-07",
-   "headline": "Engineer proposes an all-tunnel option to Scheme Z",
-   "url": "https://web.archive.org/web/20071105064639/http://libraries.mit.edu/rotch/artery/boston_globe.htm#engineer",
-   "tier": null
-  },
-  {
    "date": "1990-12-09",
    "headline": "Scheme Z: It'll get you across the Charles River, but at what price? Critics ask",
    "url": "https://web.archive.org/web/20071105064639/http://libraries.mit.edu/rotch/artery/boston_globe.htm#price",
-   "tier": null
-  },
-  {
-   "date": "1990-12-09",
-   "headline": "Salvucci hit for backing Garden plan",
-   "url": "https://web.archive.org/web/20071105064639/http://libraries.mit.edu/rotch/artery/boston_globe.htm",
-   "tier": null
+   "tier": 3
   },
   {
    "date": "1990-12-13",
@@ -95,7 +83,7 @@
    "date": "1991-01-03",
    "headline": "DeVillars gives major OK to Artery project",
    "url": "https://web.archive.org/web/20071105064639/http://libraries.mit.edu/rotch/artery/boston_globe.htm#major",
-   "tier": null
+   "tier": 2
   },
   {
    "date": "1991-01-27",
@@ -125,7 +113,7 @@
    "date": "1991-06-01",
    "headline": "Scheme Z declared 'dead' by panel chief; but agreement is lacking on an alternative; higher costs also feared",
    "url": "https://web.archive.org/web/20071105064639/http://libraries.mit.edu/rotch/artery/boston_globe.htm#dead",
-   "tier": null
+   "tier": 1
   },
   {
    "date": "1992-01-24",
@@ -137,7 +125,7 @@
    "date": "1992-03-13",
    "headline": "Accord lifts a roadblock to Big Dig; conservationists to shelve suit; separate move ends Scheme Z",
    "url": "https://web.archive.org/web/20071105064639/http://libraries.mit.edu/rotch/artery/boston_globe.htm#shelve",
-   "tier": null
+   "tier": 2
   },
   {
    "date": "1992-09-13",
@@ -167,7 +155,7 @@
    "date": "1993-11-16",
    "headline": "New design set for Charles crossing; plan that contains no river tunnel is said to cost less, take fewer years",
    "url": "https://web.archive.org/web/20071105064639/http://libraries.mit.edu/rotch/artery/boston_globe.htm#design",
-   "tier": null
+   "tier": 2
   },
   {
    "date": "1993-11-17",
@@ -257,6 +245,36 @@
    "date": "1997-08-05",
    "headline": "Big Dig wins battle over bridge plans; judge throws out suits against state",
    "url": "https://web.archive.org/web/20071105064639/http://libraries.mit.edu/rotch/artery/boston_globe.htm",
+   "tier": 2
+  },
+  {
+   "date": "1999-01-29",
+   "headline": "Halfway through the Big Dig, there's light at the end of the tunnel",
+   "url": "https://web.archive.org/web/19990202072545/http://www.boston.com/dailyglobe2/029/oped/Halfway_through_the_Big_Dig__there_s_light_at_the_end_of_the_tunnel+.shtml",
+   "tier": null
+  },
+  {
+   "date": "1999-01-31",
+   "headline": "Auditor faults Turnpike financing; Pike officer faults report",
+   "url": "https://web.archive.org/web/19990202072545/http://www.boston.com/dailyglobe2/031/metro/Auditor_faults_Turnpike_financing__Pike_officer_faults_report+.shtml",
+   "tier": null
+  },
+  {
+   "date": "1999-10-05",
+   "headline": "A tunnel prepares to set sail",
+   "url": "https://web.archive.org/web/19991007220428/http://www.boston.com/dailyglobe2/278/metro/A_tunnel_prepares_to_set_sail+.shtml",
+   "tier": null
+  },
+  {
+   "date": "1999-10-07",
+   "headline": "Planner to eye space created by Artery work",
+   "url": "https://web.archive.org/web/19991007220428/http://www.boston.com/dailyglobe2/280/metro/Planner_to_eye_space_created_by_Artery_work+.shtml",
+   "tier": null
+  },
+  {
+   "date": "1999-10-07",
+   "headline": "Now is the time to focus on what the Big Dig will leave behind",
+   "url": "https://web.archive.org/web/19991007220428/http://www.boston.com/dailyglobe2/280/oped/Now_is_the_time_to_focus_on_what_the_Big_Dig_will_leave_behind+.shtml",
    "tier": null
   },
   {
@@ -284,16 +302,292 @@
    "tier": 2
   },
   {
+   "date": "2000-08-23",
+   "headline": "Contractor plays host to Cellucci in Azores",
+   "url": "https://web.archive.org/web/20000824070730/http://www.boston.com/dailyglobe2/236/metro/Contractor_plays_host_to_Cellucci_in_Azores+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2000-10-02",
+   "headline": "A longer walk to Amtrak trains lets commuters breathe easier",
+   "url": "https://web.archive.org/web/20001007002111/http://www.boston.com/dailyglobe2/276/metro/A_longer_walk_to_Amtrak_trains_lets_commuters_breathe_easier+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2001-01-31",
+   "headline": "Big Dig accomplishes another breakthrough",
+   "url": "https://web.archive.org/web/20010207021500/http://www.boston.com/dailyglobe2/031/metro/Big_Dig_accomplishes_another_breakthrough+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2001-01-31",
+   "headline": "US report raps state transportation management",
+   "url": "https://web.archive.org/web/20010207021500/http://www.boston.com/dailyglobe2/031/metro/US_report_raps_state_transportation_management+.shtml",
+   "tier": 2
+  },
+  {
+   "date": "2001-02-02",
+   "headline": "Ruling to add $30 million to Big Dig; contractor to be paid for delays",
+   "url": "https://web.archive.org/web/20010207021500/http://www.boston.com/dailyglobe2/033/metro/Ruling_to_add_30_million_to_Big_Dig_contractor_to_be_paid_for_delays+.shtml",
+   "tier": null
+  },
+  {
    "date": "2001-03-21",
    "headline": "Cerasoli charges Big Dig coverup",
    "url": "https://web.archive.org/web/20121104000302/https://www.boston.com/globe/metro/packages/bechtel/archives/032101.htm",
    "tier": 1
   },
   {
+   "date": "2001-04-21",
+   "headline": "Another Artery milestone",
+   "url": "https://web.archive.org/web/20010428080452/http://www.boston.com/dailyglobe2/111/metro/Another_Artery_milestone+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2001-04-22",
+   "headline": "Big Dig sees light as tunnel advances",
+   "url": "https://web.archive.org/web/20010428080452/http://www.boston.com/dailyglobe2/112/metro/Big_Dig_sees_light_as_tunnel_advances+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2001-04-23",
+   "headline": "Unless you're a bigshot, getting Big Dig tour is a big problem",
+   "url": "https://web.archive.org/web/20010428080452/http://www.boston.com/dailyglobe2/113/metro/Unless_you_re_a_bigshot_getting_Big_Dig_tour_is_a_big_problem+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2001-04-25",
+   "headline": "Mass. Pike director hits Big Dig spending",
+   "url": "https://web.archive.org/web/20010428080452/http://www.boston.com/dailyglobe2/115/metro/Mass_Pike_director_hits_Big_Dig_spending+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2001-04-27",
+   "headline": "Surface Artery draft seen to lack detail",
+   "url": "https://web.archive.org/web/20010428080452/http://www.boston.com/dailyglobe2/117/metro/Surface_Artery_draft_seen_to_lack_detail+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2001-05-31",
+   "headline": "Still missing: a vision for Artery land",
+   "url": "https://web.archive.org/web/20010604202623/http://www.boston.com/dailyglobe2/151/living/Still_missing_a_vision_for_Artery_land+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2001-06-03",
+   "headline": "Revere renews toll request",
+   "url": "https://web.archive.org/web/20010604202623/http://www.boston.com/dailyglobe2/154/north/Revere_renews_toll_request+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2001-06-03",
+   "headline": "Traffic flow has been success story of the Big Dig",
+   "url": "https://web.archive.org/web/20010604202623/http://www.boston.com/dailyglobe2/154/metro/Traffic_flow_has_been_success_story_of_the_Big_Dig+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2001-09-06",
+   "headline": "Raising tolls a bad way to fund Big Dig",
+   "url": "https://web.archive.org/web/20010913010832/http://www.boston.com/dailyglobe2/249/west/Raising_tolls_a_bad_way_to_fund_Big_Dig+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2001-09-07",
+   "headline": "Amid differences, officials meet on Big Dig",
+   "url": "https://web.archive.org/web/20010913010832/http://www.boston.com/dailyglobe2/250/metro/Amid_differences_officials_meet_on_Big_Dig+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2001-09-08",
+   "headline": "The high road",
+   "url": "https://web.archive.org/web/20010913010832/http://www.boston.com/dailyglobe2/251/metro/The_high_road+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2001-09-11",
+   "headline": "Easing toll on suburban commuters",
+   "url": "https://web.archive.org/web/20010913010832/http://www.boston.com/dailyglobe2/254/west/Easing_toll_on_suburban_commuters+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2001-09-11",
+   "headline": "Swift eyes easier tax rebate rules for Pike regulars",
+   "url": "https://web.archive.org/web/20010913010832/http://www.boston.com/dailyglobe2/254/metro/Swift_eyes_easier_tax_rebate_rules_for_Pike_regulars+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2001-10-01",
+   "headline": "Toll hikes in a political jam",
+   "url": "https://web.archive.org/web/20011007083240/http://www.boston.com/dailyglobe2/274/metro/Toll_hikes_in_a_political_jam+.shtml",
+   "tier": 3
+  },
+  {
+   "date": "2001-10-01",
+   "headline": "Big Dig leak swamping schedule of tunnel link",
+   "url": "https://web.archive.org/web/20011007083240/http://www.boston.com/dailyglobe2/274/metro/Big_Dig_leak_swamping_schedule_of_tunnel_link+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2001-10-02",
+   "headline": "Turnpike's request for refund gets a reply",
+   "url": "https://web.archive.org/web/20011007083240/http://www.boston.com/dailyglobe2/275/metro/Turnpike_s_request_for_refund_gets_a_reply+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2001-10-03",
+   "headline": "Commuters on road to toll increases",
+   "url": "https://web.archive.org/web/20011007083240/http://www.boston.com/dailyglobe2/276/west/Commuters_on_road_to_toll_increases+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2001-11-20",
+   "headline": "New tunnel leak to delay Transitway",
+   "url": "https://web.archive.org/web/20011127014713/http://www.boston.com/dailyglobe2/324/metro/New_tunnel_leak_to_delay_Transitway+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2001-11-25",
+   "headline": "Rejected Big Dig claims send contractors to court",
+   "url": "https://web.archive.org/web/20011127014713/http://www.boston.com/dailyglobe2/329/metro/Rejected_Big_Dig_claims_send_contractors_to_court+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2001-11-25",
+   "headline": "At Pike, more than just traffic",
+   "url": "https://web.archive.org/web/20011127014713/http://www.boston.com/dailyglobe2/329/metro/At_Pike_more_than_just_traffic+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2001-12-01",
+   "headline": "2 on Turnpike panel lose a legal round",
+   "url": "https://web.archive.org/web/20011207020338/http://www.boston.com/dailyglobe2/335/metro/2_on_Turnpike_panel_lose_a_legal_round+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2001-12-03",
+   "headline": "Mihos says secret talks hurt mission",
+   "url": "https://web.archive.org/web/20011207020338/http://www.boston.com/dailyglobe2/337/metro/Mihos_says_secret_talks_hurt_mission+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2001-12-05",
+   "headline": "'99 memos warned of tunnel leaks",
+   "url": "https://web.archive.org/web/20011207020338/http://www.boston.com/dailyglobe2/339/metro/_99_memos_warned_of_tunnel_leaks+.shtml",
+   "tier": 2
+  },
+  {
+   "date": "2001-12-06",
+   "headline": "High court is wary of Pike feud",
+   "url": "https://web.archive.org/web/20011207020338/http://www.boston.com/dailyglobe2/340/metro/High_court_is_wary_of_Pike_feud+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2002-01-30",
+   "headline": "Big Dig lacks key state overseer",
+   "url": "https://web.archive.org/web/20020205224642/http://www.boston.com/dailyglobe2/030/metro/Big_Dig_lacks_key_state_overseer+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2002-02-03",
+   "headline": "Amorello may chair Turnpike",
+   "url": "https://web.archive.org/web/20020205224642/http://www.boston.com/dailyglobe2/034/metro/Amorello_may_chair_Turnpike+.shtml",
+   "tier": 3
+  },
+  {
+   "date": "2002-02-04",
+   "headline": "The man Artery commuters love to hate",
+   "url": "https://web.archive.org/web/20020205224642/http://www.boston.com/dailyglobe2/035/metro/The_man_Artery_commuters_love_to_hate+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2002-02-04",
+   "headline": "Turnpike choice raises questions",
+   "url": "https://web.archive.org/web/20020205224642/http://www.boston.com/dailyglobe2/035/metro/Turnpike_choice_raises_questions+.shtml",
+   "tier": null
+  },
+  {
    "date": "2002-03-24",
    "headline": "The smart highway",
    "url": "https://cache.boston.com/traffic/bigdig/stories/032402_smart_highway.htm",
    "tier": 3
+  },
+  {
+   "date": "2002-05-27",
+   "headline": "A world-class open space",
+   "url": "https://web.archive.org/web/20020601153017/http://www.boston.com/dailyglobe2/147/oped/A_world_class_open_space+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2002-05-28",
+   "headline": "Levy, Mihos to find Pike board's plate full",
+   "url": "https://web.archive.org/web/20020601153017/http://www.boston.com/dailyglobe2/148/metro/Levy_Mihos_to_find_Pike_board_s_plate_full+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2002-05-28",
+   "headline": "Artery Turf Battle",
+   "url": "https://web.archive.org/web/20020601153017/http://www.boston.com/dailyglobe2/148/editorials/Artery_Turf_Battle+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2002-08-01",
+   "headline": "Effort fails to form trust for Artery's greenway",
+   "url": "https://web.archive.org/web/20020807192020/http://www.boston.com/dailyglobe2/213/nation/Effort_fails_to_form_trust_for_Artey_s_greenway+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2002-08-04",
+   "headline": "Toll hearing dates faulted",
+   "url": "https://web.archive.org/web/20020807192020/http://www.boston.com/dailyglobe2/216/west/Toll_hearing_dates_faulted+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2002-08-04",
+   "headline": "Disrupted shopowners don't Dig it",
+   "url": "https://web.archive.org/web/20020807192020/http://www.boston.com/dailyglobe2/216/city/Disrupted_shopowners_don_t_Dig_it+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2002-08-06",
+   "headline": "Big Dig, fire officials prepare for tunnel chaos",
+   "url": "https://web.archive.org/web/20020807192020/http://www.boston.com/dailyglobe2/218/metro/Big_Dig_fire_officials_prepare_for_tunnel_chaos+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2002-08-07",
+   "headline": "Tunnel tour a sign end is near",
+   "url": "https://web.archive.org/web/20020807192020/http://www.boston.com/dailyglobe2/219/metro/Tunnel_tour_a_sign_end_is_near+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2002-10-09",
+   "headline": "Voiceless on the artery",
+   "url": "https://web.archive.org/web/20021016002343/http://www.boston.com/dailyglobe2/282/editorials/Voiceless_on_the_artery+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2002-10-09",
+   "headline": "Big Dig laborers accused of worker's compensation fraud",
+   "url": "https://web.archive.org/web/20021016002343/http://www.boston.com/dailyglobe2/282/metro/Big_Dig_laborers_accused_of_worker_s_compensation_fraud+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2002-10-15",
+   "headline": "Another view of Artery planning",
+   "url": "https://web.archive.org/web/20021016002343/http://www.boston.com/dailyglobe2/288/letter/Another_view_of_Artery_planning+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2002-11-28",
+   "headline": "Task force on Pike tolls awaits traffic-flow data",
+   "url": "https://web.archive.org/web/20021201113621/http://www.boston.com/dailyglobe2/332/west/Task_force_on_Pike_tolls_awaits_traffic_flow_data+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2002-12-01",
+   "headline": "Surface Artery process going forth from the drawing board",
+   "url": "https://web.archive.org/web/20021201113621/http://www.boston.com/dailyglobe2/335/realestate/Surface_Artery_process_going_forth_from_the_drawing_board+.shtml",
+   "tier": null
   },
   {
    "date": "2003-01-17",
@@ -308,15 +602,69 @@
    "tier": 1
   },
   {
+   "date": "2003-02-10",
+   "headline": "Cost recovery on the Artery has been nearly a lost cause",
+   "url": "https://web.archive.org/web/20030212142325/http://www.boston.com/dailyglobe2/041/nation/Cost_recovery_on_the_Artery_has_been_nearly_a_lost_cause+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2003-02-10",
+   "headline": "Keeping parkland promises",
+   "url": "https://web.archive.org/web/20030212142325/http://www.boston.com/dailyglobe2/041/oped/Keeping_parkland_promises+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2003-02-11",
+   "headline": "Romney vows to recover Big Dig funds",
+   "url": "https://web.archive.org/web/20030212142325/http://www.boston.com/dailyglobe2/042/metro/Romney_vows_to_recover_Big_Dig_funds+.shtml",
+   "tier": 3
+  },
+  {
+   "date": "2003-02-12",
+   "headline": "Bill seeks to revive Big Dig claims",
+   "url": "https://web.archive.org/web/20030212142325/http://www.boston.com/dailyglobe2/043/metro/Bill_seeks_to_revive_Big_Dig_claims+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2003-03-25",
+   "headline": "Big Dig's backbone to be named Liberty Tunnel",
+   "url": "https://web.archive.org/web/20030401092209/http://www.boston.com/dailyglobe2/084/metro/Big_Dig_s_backbone_to_be_named_Liberty_Tunnel+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2003-03-25",
+   "headline": "Big Dig worker crushed by crane",
+   "url": "https://web.archive.org/web/20030401092209/http://www.boston.com/dailyglobe2/084/metro/Big_Dig_worker_crushed_by_crane+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2003-03-26",
+   "headline": "Big Dig heads down under",
+   "url": "https://web.archive.org/web/20030401092209/http://www.boston.com/dailyglobe2/085/metro/Big_Dig_heads_down_under+.shtml",
+   "tier": null
+  },
+  {
    "date": "2003-03-27",
    "headline": "Motorists urged to steer clear of Central Artery",
    "url": "https://www.newspapers.com/article/the-boston-globe/172329194/",
    "tier": 3
   },
   {
-   "date": "2003-03-27",
-   "headline": "Another piece of the puzzle",
-   "url": "https://www.newspapers.com/article/the-boston-globe/172329154/",
+   "date": "2003-03-30",
+   "headline": "After final tie-up, northbound Artery opens",
+   "url": "https://web.archive.org/web/20030401092209/http://www.boston.com/dailyglobe2/089/metro/After_final_tie_up_northbound_Artery_opens+.shtml",
+   "tier": 2
+  },
+  {
+   "date": "2003-03-31",
+   "headline": "After rocky test drive, tunnel takes final today",
+   "url": "https://web.archive.org/web/20030401092209/http://www.boston.com/dailyglobe2/090/metro/After_rocky_test_drive_tunnel_takes_final_today+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2003-03-31",
+   "headline": "Get set for 'Little Dig' to make a mess of Boston again",
+   "url": "https://web.archive.org/web/20030401092209/http://www.boston.com/dailyglobe2/090/oped/Get_set_for_Little_Dig_to_make_a_mess_of_Boston_again+.shtml",
    "tier": null
   },
   {
@@ -332,9 +680,123 @@
    "tier": 2
   },
   {
-   "date": "2003-12-05",
-   "headline": "Big Dig I-93 south ramp set to open",
-   "url": "https://www.newspapers.com/article/the-boston-globe/172331225/",
+   "date": "2003-06-22",
+   "headline": "Barry O'Brien, 39, tunnel worker",
+   "url": "https://web.archive.org/web/20030628150316/http://www.boston.com/dailyglobe2/173/metro/Barry_O_Brien_39_tunnel_worker+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2003-06-23",
+   "headline": "Despite controversy, Pike chief appears safe",
+   "url": "https://web.archive.org/web/20030628150316/http://www.boston.com/dailyglobe2/174/metro/Despite_controversy_Pike_chief_appears_safe+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2003-06-23",
+   "headline": "Panel sought for recouping Big Dig costs",
+   "url": "https://web.archive.org/web/20030628150316/http://www.boston.com/dailyglobe2/174/metro/Panel_sought_for_recouping_Big_Dig_costs+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2003-06-24",
+   "headline": "Bill is filed for independent cost recovery on Big Dig",
+   "url": "https://web.archive.org/web/20030628150316/http://www.boston.com/dailyglobe2/175/metro/Bill_is_filed_for_independent_cost_recovery_on_Big_Dig+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2003-06-30",
+   "headline": "Despite tunnel, some find commute still slow",
+   "url": "https://web.archive.org/web/20030707064058/http://www.boston.com/dailyglobe2/181/metro/Despite_tunnel_some_find_commute_still_slow+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2003-06-30",
+   "headline": "Lessons in foresight from 'big dig' of 1800s",
+   "url": "https://web.archive.org/web/20030707064058/http://www.boston.com/dailyglobe2/181/oped/Lessons_in_foresight_from_big_dig_of_1800s+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2003-07-02",
+   "headline": "SEC finds ex-Big Dig chief negligent, not fraudulent",
+   "url": "https://web.archive.org/web/20030707064058/http://www.boston.com/dailyglobe2/183/metro/SEC_finds_ex_Big_Dig_chief_negligent_not_fraudulent+.shtml",
+   "tier": 3
+  },
+  {
+   "date": "2003-07-06",
+   "headline": "Artery connection",
+   "url": "https://web.archive.org/web/20030707064058/http://www.boston.com/dailyglobe2/187/metro/Artery_connection+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2003-09-27",
+   "headline": "YMCA unveils plans for $40m Surface Artery site",
+   "url": "https://web.archive.org/web/20031003024459/http://www.boston.com/dailyglobe2/270/business/YMCA_unveils_plans_for_40m_Surface_Artery_site+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2003-09-27",
+   "headline": "Daunting numbers in Big Dig milestone",
+   "url": "https://web.archive.org/web/20031003024459/http://www.boston.com/dailyglobe2/270/metro/Daunting_numbers_in_Big_Dig_milestone+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2003-09-30",
+   "headline": "Boston Museum Project hopes for history center for artery site",
+   "url": "https://web.archive.org/web/20031003024459/http://www.boston.com/dailyglobe2/273/business/Boston_Museum_Project_hopes_for_history_center_for_artery_site+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2003-10-01",
+   "headline": "Big Dig officials rebut audit findings",
+   "url": "https://web.archive.org/web/20031003024459/http://www.boston.com/dailyglobe2/274/metro/Big_Dig_officials_rebut_audit_findings+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2003-10-28",
+   "headline": "Central Artery demolition to be complete within a year",
+   "url": "https://web.archive.org/web/200312/http://www.boston.com/news/local/massachusetts/articles/2003/10/28/other_green_monster_falls",
+   "tier": null
+  },
+  {
+   "date": "2003-11-25",
+   "headline": "Stores fear a detour in sales",
+   "url": "https://web.archive.org/web/200312/http://www.boston.com/news/local/massachusetts/articles/2003/11/25/stores_fear_a_detour_in_sales",
+   "tier": null
+  },
+  {
+   "date": "2003-11-29",
+   "headline": "Fete will mark a Big Dig feat",
+   "url": "https://web.archive.org/web/20031203163949/http://www.boston.com/dailyglobe2/333/metro/Fete_will_mark_a_Big_Dig_feat+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2003-11-30",
+   "headline": "Big Dig backup funds shrink to dangerous low",
+   "url": "https://web.archive.org/web/200312/http://www.boston.com/news/local/massachusetts/articles/2003/11/30/big_dig_backup_funds_shrink_to_dangerous_low",
+   "tier": null
+  },
+  {
+   "date": "2003-12-03",
+   "headline": "Greenway perspective",
+   "url": "https://web.archive.org/web/20031203163949/http://www.boston.com/dailyglobe2/337/editorials/Greenway_perspective+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2003-12-04",
+   "headline": "Big Dig plans gala underground concert to mark tunnel opening",
+   "url": "https://web.archive.org/web/200312/http://www.boston.com/news/local/massachusetts/articles/2003/12/04/party_on____underground",
+   "tier": null
+  },
+  {
+   "date": "2003-12-06",
+   "headline": "Top lawmakers rail against Big Dig hoopla",
+   "url": "https://web.archive.org/web/200312/http://www.boston.com/news/local/massachusetts/articles/2003/12/06/top_lawmakers_rail_against_big_dig_hoopla",
+   "tier": null
+  },
+  {
+   "date": "2003-12-09",
+   "headline": "Public fund to be tapped for opening",
+   "url": "https://web.archive.org/web/200312/http://www.boston.com/news/local/massachusetts/articles/2003/12/09/public_fund_to_be_tapped_for_opening",
    "tier": null
   },
   {
@@ -374,40 +836,10 @@
    "tier": null
   },
   {
-   "date": "2003-12-20",
-   "headline": "Big Dig race in final lap",
-   "url": "https://archive.boston.com/news/local/massachusetts/articles/2003/12/20/big_dig_race_in_final_lap",
-   "tier": null
-  },
-  {
-   "date": "2003-12-20",
-   "headline": "Solemnity marks occasion amid opening of roadway",
-   "url": "https://archive.boston.com/news/local/massachusetts/articles/2003/12/20/solemnity_marks_occasion_amid_opening_of_roadway",
-   "tier": null
-  },
-  {
-   "date": "2003-12-20",
-   "headline": "With history of firsts, duo gunning to be last",
-   "url": "https://archive.boston.com/news/local/massachusetts/articles/2003/12/20/with_history_of_firsts_duo_gunning_to_be_last",
-   "tier": null
-  },
-  {
    "date": "2003-12-21",
    "headline": "Drivers cruise through history",
    "url": "https://archive.boston.com/news/local/massachusetts/articles/2003/12/21/drivers_cruise_through_history",
    "tier": 2
-  },
-  {
-   "date": "2003-12-21",
-   "headline": "For these pioneers, it's one for the road",
-   "url": "https://archive.boston.com/news/local/massachusetts/articles/2003/12/21/for_these_pioneers_its_one_for_the_road",
-   "tier": null
-  },
-  {
-   "date": "2003-12-22",
-   "headline": "As Big Dig continues, so will delays in traffic",
-   "url": "https://archive.boston.com/news/local/massachusetts/articles/2003/12/22/as_big_dig_continues_so_will_delays_in_traffic",
-   "tier": null
   },
   {
    "date": "2003-12-23",
@@ -470,6 +902,18 @@
    "tier": null
   },
   {
+   "date": "2004-02-05",
+   "headline": "Critics question candidate's links to project's insurer",
+   "url": "https://web.archive.org/web/20040211162017/http://www.boston.com/dailyglobe2/036/nation/Critics_question_candidate_s_links_to_project_s_insurer+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2004-02-06",
+   "headline": "1990 transit projects may face alterations",
+   "url": "https://web.archive.org/web/20040211162017/http://www.boston.com/dailyglobe2/037/metro/1990_transit_projects_may_face_alterations+.shtml",
+   "tier": null
+  },
+  {
    "date": "2004-02-27",
    "headline": "Dig's next squeeze may be tightest yet",
    "url": "https://archive.boston.com/news/local/massachusetts/articles/2004/02/27/digs_next_squeeze_may_be_tightest_yet",
@@ -500,12 +944,6 @@
    "tier": null
   },
   {
-   "date": "2004-03-26",
-   "headline": "Big Dig preparing for major lane shift",
-   "url": "https://archive.boston.com/news/local/massachusetts/articles/2004/03/26/big_dig_preparing_for_major_lane_shift",
-   "tier": null
-  },
-  {
    "date": "2004-04-01",
    "headline": "'Man of House' may win another",
    "url": "https://archive.boston.com/news/local/massachusetts/articles/2004/04/01/man_of_house_may_win_another",
@@ -518,21 +956,33 @@
    "tier": 2
   },
   {
-   "date": "2004-04-03",
-   "headline": "I-93 southbound detour just ahead",
-   "url": "https://archive.boston.com/news/local/massachusetts/articles/2004/04/03/i_93_southbound_detour_just_ahead",
-   "tier": null
-  },
-  {
    "date": "2004-04-04",
    "headline": "I-93 lane reduction to bring 10-month headache",
    "url": "https://archive.boston.com/news/local/massachusetts/articles/2004/04/04/i_93_lane_reduction_to_bring_10_month_headache",
    "tier": null
   },
   {
-   "date": "2004-04-05",
-   "headline": "I-93 south detour in effect for 10 months",
-   "url": "https://archive.boston.com/news/local/massachusetts/articles/2004/04/05/i_93_south_detour_in_effect_for_10_months",
+   "date": "2004-04-25",
+   "headline": "He could call it his Big Digs",
+   "url": "https://web.archive.org/web/200406/http://www.boston.com/news/local/massachusetts/articles/2004/04/25/he_could_call_it_his_big_digs",
+   "tier": null
+  },
+  {
+   "date": "2004-04-27",
+   "headline": "Big Dig's halfpipe to heaven",
+   "url": "https://web.archive.org/web/200406/http://www.boston.com/news/local/massachusetts/articles/2004/04/27/big_digs_halfpipe_to_heaven",
+   "tier": null
+  },
+  {
+   "date": "2004-05-07",
+   "headline": "Artery greenway plans far behind schedule",
+   "url": "https://web.archive.org/web/200406/http://www.boston.com/news/local/massachusetts/articles/2004/05/07/artery_greenway_plans_far_behind_schedule",
+   "tier": null
+  },
+  {
+   "date": "2004-05-12",
+   "headline": "State punishes Big Dig company",
+   "url": "https://archive.boston.com/news/local/articles/2004/05/12/state_punishes_big_dig_company/",
    "tier": null
   },
   {
@@ -630,12 +1080,6 @@
    "headline": "Boston drivers are split on the Big Dig, poll says",
    "url": "https://archive.boston.com/news/local/massachusetts/articles/2004/08/23/boston_drivers_are_split_on_the_big_dig_poll_says/",
    "tier": 3
-  },
-  {
-   "date": "2004-08-26",
-   "headline": "More woes for commute from north",
-   "url": "https://archive.boston.com/news/local/massachusetts/articles/2004/08/26/more_woes_for_commute_from_north/",
-   "tier": null
   },
   {
    "date": "2004-09-16",
@@ -746,10 +1190,460 @@
    "tier": 3
   },
   {
+   "date": "2004-11-18",
+   "headline": "'97 report warned of tunnel problems",
+   "url": "https://web.archive.org/web/200412/http://www.boston.com/news/local/massachusetts/articles/2004/11/18/97_report_warned_of_tunnel_problems",
+   "tier": 3
+  },
+  {
+   "date": "2004-11-18",
+   "headline": "Big Dig muck sticks to Bechtel",
+   "url": "https://archive.boston.com/news/globe/editorial_opinion/oped/articles/2004/11/18/big_dig_muck_sticks_to_bechtel/",
+   "tier": null
+  },
+  {
+   "date": "2004-11-23",
+   "headline": "Bechtel deems Big Dig leaks routine",
+   "url": "https://web.archive.org/web/200412/http://www.boston.com/news/local/massachusetts/articles/2004/11/23/bechtel_deems_big_dig_leaks_routine",
+   "tier": null
+  },
+  {
+   "date": "2004-11-24",
+   "headline": "Big Dig firm says leaks are exaggerated",
+   "url": "https://web.archive.org/web/200412/http://www.boston.com/news/local/massachusetts/articles/2004/11/24/big_dig_firm_says_leaks_are_exaggerated",
+   "tier": null
+  },
+  {
+   "date": "2004-11-25",
+   "headline": "Congress to hold Big Dig hearing",
+   "url": "https://web.archive.org/web/200412/http://www.boston.com/news/local/massachusetts/articles/2004/11/25/congress_to_hold_big_dig_hearing",
+   "tier": 3
+  },
+  {
+   "date": "2004-12-01",
+   "headline": "10 named to govern -- and raise money for -- Greenway",
+   "url": "https://web.archive.org/web/20041204193108/http://www.boston.com/dailyglobe2/336/business/10_named_to_govern_and_raise_money_for_Greenway+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2004-12-02",
+   "headline": "Big Dig probe comes down to what Bechtel knew",
+   "url": "https://web.archive.org/web/20041204193108/http://www.boston.com/dailyglobe2/337/oped/Big_Dig_probe_comes_down_to_what_Bechtel_knew+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2004-12-02",
+   "headline": "Big Dig engineers find new wall flaw",
+   "url": "https://web.archive.org/web/20041204193108/http://www.boston.com/dailyglobe2/337/metro/Big_Dig_engineers_find_new_wall_flaw+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2004-12-03",
+   "headline": "Big Dig firm apologizes, considers fund for repairs",
+   "url": "https://web.archive.org/web/20041204193108/http://www.boston.com/dailyglobe2/338/metro/Big_Dig_firm_apologizes_considers_fund_for_repairs+.shtml",
+   "tier": 2
+  },
+  {
    "date": "2004-12-19",
    "headline": "Use of slurry walls may have spawned leaks",
    "url": "https://archive.boston.com/news/local/articles/2004/12/19/big_dig_began_with_a_critical_decision",
    "tier": 2
+  },
+  {
+   "date": "2005-01-08",
+   "headline": "Legislative leaders back AG's takeover of Big Dig cost recovery",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2005/01/08/legislative_leaders_back_ags_takeover_of_big_dig_cost_recovery",
+   "tier": null
+  },
+  {
+   "date": "2005-01-12",
+   "headline": "Suits look to force transit upgrades",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2005/01/12/suits_look_to_force_transit_upgrades",
+   "tier": null
+  },
+  {
+   "date": "2005-01-19",
+   "headline": "Health and the Big Dig",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2005/01/19/health_and_the_big_dig",
+   "tier": null
+  },
+  {
+   "date": "2005-01-22",
+   "headline": "Birds, homeless have designs on the Big Dig",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2005/01/22/birds_homeless_have_designs_on_the_big_dig",
+   "tier": null
+  },
+  {
+   "date": "2005-01-23",
+   "headline": "Doubt cast over tip on terror plot",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2005/01/23/doubt_cast_over_tip_on_terror_plot",
+   "tier": null
+  },
+  {
+   "date": "2005-01-25",
+   "headline": "Big Dig probe allegedly impeded",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2005/01/25/big_dig_probe_allegedly_impeded",
+   "tier": null
+  },
+  {
+   "date": "2005-01-26",
+   "headline": "Romney, spurred by report, again asks Turnpike chief to quit",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2005/01/26/romney_spurred_by_report_again_asks_turnpike_chief_to_quit",
+   "tier": null
+  },
+  {
+   "date": "2005-01-29",
+   "headline": "Big Dig said to break rule with pumping",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2005/01/29/big_dig_said_to_break_rule_with_pumping",
+   "tier": null
+  },
+  {
+   "date": "2005-01-31",
+   "headline": "Flooding in I-93 tunnel snarls traffic for hours",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2005/01/31/flooding_in_i_93_tunnel_snarls_traffic_for_hours",
+   "tier": null
+  },
+  {
+   "date": "2005-02-02",
+   "headline": "Reilly eyes dropping $150m suit against Big Dig managers",
+   "url": "https://web.archive.org/web/20050206185217/http://www.boston.com/dailyglobe2/033/metro/Reilly_eyes_dropping_150m_suit_against_Big_Dig_managers+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2005-02-02",
+   "headline": "Taking detour through frustration",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2005/02/02/taking_detour_through_frustration",
+   "tier": null
+  },
+  {
+   "date": "2005-02-18",
+   "headline": "Audit says Big Dig oversight cost $10m",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2005/02/18/audit_says_big_dig_oversight_cost_10m",
+   "tier": null
+  },
+  {
+   "date": "2005-02-20",
+   "headline": "Tunnels' leaks may hike cost of Big Dig",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2005/02/20/tunnels_leaks_may_hike_cost_of_big_dig",
+   "tier": null
+  },
+  {
+   "date": "2005-02-23",
+   "headline": "High court reverses two Mass. findings",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2005/02/23/high_court_reverses_two_mass_findings",
+   "tier": null
+  },
+  {
+   "date": "2005-02-25",
+   "headline": "Big Dig ready to open last major roadways",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2005/02/25/big_dig_ready_to_open_last_major_roadways",
+   "tier": null
+  },
+  {
+   "date": "2005-02-25",
+   "headline": "More defects found in leak-prone tunnel",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2005/02/25/more_defects_found_in_leak_prone_tunnel",
+   "tier": null
+  },
+  {
+   "date": "2005-03-01",
+   "headline": "Chunks of material fall from Central Artery tunnel ceiling",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2005/03/01/chunks_of_material_fall_from_central_artery_tunnel_ceiling",
+   "tier": 2
+  },
+  {
+   "date": "2005-03-04",
+   "headline": "Leaks harm fireproofing of Big Dig",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2005/03/04/leaks_harm_fireproofing_of_big_dig",
+   "tier": null
+  },
+  {
+   "date": "2005-03-06",
+   "headline": "Romney raps Reilly on Big Dig effort",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2005/03/06/romney_raps_reilly_on_big_dig_effort",
+   "tier": null
+  },
+  {
+   "date": "2005-03-06",
+   "headline": "Ex-Plimoth Plantation chief to manage city greenway parks",
+   "url": "https://web.archive.org/web/20050307123645/http://www.boston.com/dailyglobe2/065/metro/Ex_Plimoth_Plantation_chief_to_manage_city_greenway_parks+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2005-03-08",
+   "headline": "Big Dig's changes ease I-93 commute",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2005/03/08/big_digs_changes_ease_i_93_commute",
+   "tier": null
+  },
+  {
+   "date": "2005-03-15",
+   "headline": "Doubt aired on safety of I-93 tunnels",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2005/03/15/doubt_aired_on_safety_of_i_93_tunnel",
+   "tier": null
+  },
+  {
+   "date": "2005-03-15",
+   "headline": "Bridge's falling ice called fluke of nature",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2005/03/15/bridges_falling_ice_called_fluke_of_nature",
+   "tier": null
+  },
+  {
+   "date": "2005-03-16",
+   "headline": "AG probes Big Dig firms; Romney rips Amorello",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2005/03/16/ag_probes_big_dig_firms_romney_rips_amorello",
+   "tier": 3
+  },
+  {
+   "date": "2005-03-16",
+   "headline": "Governor argues law lets him oust turnpike chairman",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2005/03/16/governor_argues_law_lets_him_oust_turnpike_chairman",
+   "tier": null
+  },
+  {
+   "date": "2005-03-23",
+   "headline": "Amorello's repair job",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2005/03/23/amorellos_repair_job",
+   "tier": null
+  },
+  {
+   "date": "2005-03-24",
+   "headline": "Mineta touts Big Dig safety",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2005/03/24/mineta_touts_big_dig_safety",
+   "tier": null
+  },
+  {
+   "date": "2005-03-25",
+   "headline": "3 more defects found in tunnels",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2005/03/25/3_more_defects_found_in_tunnels",
+   "tier": null
+  },
+  {
+   "date": "2005-03-29",
+   "headline": "Last major Big Dig openings set Saturday",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2005/03/29/last_major_big_dig_openings_set_saturday",
+   "tier": null
+  },
+  {
+   "date": "2005-03-29",
+   "headline": "Panel proposed on Big Dig claims",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2005/03/29/panel_proposed_on_big_dig_claims",
+   "tier": null
+  },
+  {
+   "date": "2005-04-01",
+   "headline": "More flaws discovered in Big Dig wall panels",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2005/04/01/more_flaws_discovered_in_big_dig_wall_panels",
+   "tier": null
+  },
+  {
+   "date": "2005-04-07",
+   "headline": "Expenses reviewed in Big Dig leaks probe",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2005/04/07/expenses_reviewed_in_big_dig_leaks_probe",
+   "tier": null
+  },
+  {
+   "date": "2005-04-07",
+   "headline": "Big Dig blues? Here's an idea",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2005/04/07/big_dig_blues_heres_an_idea",
+   "tier": null
+  },
+  {
+   "date": "2005-04-07",
+   "headline": "Pike halts work above I-93 tunnels",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2005/04/07/pike_halts_work_above_i_93_tunnels",
+   "tier": null
+  },
+  {
+   "date": "2005-04-11",
+   "headline": "Green beginning",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2005/04/11/green_beginning",
+   "tier": null
+  },
+  {
+   "date": "2005-04-15",
+   "headline": "Chicago firm hired for Big Dig repairs",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2005/04/15/chicago_firm_hired_for_big_dig_repairs",
+   "tier": null
+  },
+  {
+   "date": "2005-04-20",
+   "headline": "Lynch seeks warranty on Big Dig work",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2005/04/20/lynch_seeks_warranty_on_big_dig_work",
+   "tier": null
+  },
+  {
+   "date": "2005-04-22",
+   "headline": "US House committee to hold Big Dig hearing today",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2005/04/22/us_house_committee_to_hold_big_dig_hearing_today",
+   "tier": null
+  },
+  {
+   "date": "2005-04-23",
+   "headline": "Leaks may cost taxpayers",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2005/04/23/leaks_may_cost_taxpayers",
+   "tier": null
+  },
+  {
+   "date": "2005-04-26",
+   "headline": "Time, money, and the Big Dig",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2005/04/26/time_money_and_the_big_dig",
+   "tier": null
+  },
+  {
+   "date": "2005-07-30",
+   "headline": "Agency fight keeps public from island",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2005/07/30/agency_fight_keeps_public_from_island",
+   "tier": null
+  },
+  {
+   "date": "2005-07-31",
+   "headline": "Life in a troubled marriage",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2005/07/31/life_in_a_troubled_marriage",
+   "tier": null
+  },
+  {
+   "date": "2005-07-31",
+   "headline": "Can you dig it: road to success or distress?",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2005/07/31/can_you_dig_it_road_to_success_or_distress",
+   "tier": null
+  },
+  {
+   "date": "2005-08-01",
+   "headline": "Pike is said to foil study",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2005/08/01/pike_is_said_to_foil_study",
+   "tier": null
+  },
+  {
+   "date": "2005-08-01",
+   "headline": "T ridership reaches low point of decade",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2005/08/01/t_ridership_reaches_low_point_of_decade",
+   "tier": null
+  },
+  {
+   "date": "2005-08-02",
+   "headline": "I-93 tunnels to bear 'Tip' O'Neill's name",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2005/08/02/i_93_tunnels_to_bear_tip_oneills_name",
+   "tier": 3
+  },
+  {
+   "date": "2005-08-03",
+   "headline": "Horticultural group seeks temporary Greenway plan",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2005/08/03/horticultural_group_seeks_temporary_greenway_plan",
+   "tier": null
+  },
+  {
+   "date": "2005-08-11",
+   "headline": "Supplier of Big Dig concrete investigated",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2005/08/11/supplier_of_big_dig_concrete_investigated",
+   "tier": 3
+  },
+  {
+   "date": "2005-08-12",
+   "headline": "Concrete firm fined on water, air issues",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2005/08/12/concrete_firm_fined_on_water_air_issues",
+   "tier": null
+  },
+  {
+   "date": "2005-08-14",
+   "headline": "State readies Big Dig takeover as closure nears",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2005/08/14/state_readies_big_dig_takeover_as_closure_nears",
+   "tier": 2
+  },
+  {
+   "date": "2005-08-16",
+   "headline": "Big Dig fixes foster new tunnel leaks",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2005/08/16/big_dig_fixes_foster_new_tunnel_leaks",
+   "tier": null
+  },
+  {
+   "date": "2005-08-20",
+   "headline": "Final Big Dig tunnel ramp opens",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2005/08/20/final_big_dig_tunnel_ramp_opens",
+   "tier": null
+  },
+  {
+   "date": "2005-10-23",
+   "headline": "One wrong turn leads to a long haul",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2005/10/23/one_wrong_turn_leads_to_a_long_haul",
+   "tier": null
+  },
+  {
+   "date": "2005-10-23",
+   "headline": "A test of stamina for any athlete",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2005/10/23/a_test_of_stamina_for_any_athlete",
+   "tier": null
+  },
+  {
+   "date": "2005-10-23",
+   "headline": "Finding Boston destination can make a clown smile",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2005/10/23/caution_lost_in_boston",
+   "tier": null
+  },
+  {
+   "date": "2005-10-29",
+   "headline": "Online maps slow to catch up with Big Dig changes",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2005/10/29/online_maps_slow_to_catch_up_with_big_dig_changes",
+   "tier": null
+  },
+  {
+   "date": "2005-12-01",
+   "headline": "Amorello vied for projects post at 2012 Olympics",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2005/12/01/amorello_vied_for_projects_post_at_2012_olympics",
+   "tier": null
+  },
+  {
+   "date": "2005-12-06",
+   "headline": "A chance to build the Greenway",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2005/12/06/a_chance_to_build_the_greenway",
+   "tier": null
+  },
+  {
+   "date": "2005-12-25",
+   "headline": "Big Dig set to put down roots",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2005/12/25/big_dig_set_to_put_down_roots",
+   "tier": null
+  },
+  {
+   "date": "2005-12-27",
+   "headline": "A public trust",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2005/12/27/a_public_trust",
+   "tier": null
+  },
+  {
+   "date": "2006-01-08",
+   "headline": "Big Dig. Done.",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/01/08/big_dig_done",
+   "tier": 3
+  },
+  {
+   "date": "2006-01-14",
+   "headline": "Big Dig finally nears endgame",
+   "url": "https://web.archive.org/web/20060116170509/http://www.boston.com/dailyglobe2/014/metro/Big_Dig_finally_nears_endgame+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2006-01-25",
+   "headline": "Finishing the Big Dig",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/01/25/finishing_the_big_dig",
+   "tier": null
+  },
+  {
+   "date": "2006-01-27",
+   "headline": "Growth stunted along Greenway",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/01/27/growth_stunted_along_greenway",
+   "tier": null
+  },
+  {
+   "date": "2006-01-29",
+   "headline": "A Bigger Dig? State not ready to handle large-scale projects",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/01/29/a_bigger_dig_state_not_ready_to_handle_large_scale_projects",
+   "tier": null
+  },
+  {
+   "date": "2006-03-02",
+   "headline": "Last chunk of Central Artery set to vanish",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/03/02/last_chunk_of_central_artery_set_to_vanish",
+   "tier": null
   },
   {
    "date": "2006-03-16",
@@ -764,9 +1658,87 @@
    "tier": 2
   },
   {
+   "date": "2006-03-19",
+   "headline": "Patrick takes a dig at rival Reilly",
+   "url": "https://web.archive.org/web/20060514114029/http://www.boston.com/dailyglobe2/078/metro/Patrick_takes_a_dig_at_rival_Reilly+.shtml",
+   "tier": null
+  },
+  {
    "date": "2006-03-21",
    "headline": "Reilly keeps pressure on for Big Dig settlement",
    "url": "http://archive.boston.com/dailyglobe2/080/metro/Reilly_keeps_pressure_on_for_Big_Dig_settlement+.shtml",
+   "tier": null
+  },
+  {
+   "date": "2006-03-23",
+   "headline": "Mihos rebukes Reilly, says Big Dig refund premature",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/03/23/mihos_rebukes_reilly_says_big_dig_refund_premature",
+   "tier": null
+  },
+  {
+   "date": "2006-03-26",
+   "headline": "Questions shadow Reilly's Big Dig cost recovery",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/03/26/questions_shadow_reillys_big_dig_cost_recovery",
+   "tier": null
+  },
+  {
+   "date": "2006-06-04",
+   "headline": "Tunnel is Tip O'Neill's triumphant legacy",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/06/04/tunnel_is_tip_oneills_triumphant_legacy",
+   "tier": null
+  },
+  {
+   "date": "2006-06-04",
+   "headline": "Big Dig settlement talks may be heating up",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/06/04/big_dig_settlement_talks_may_be_heating_up",
+   "tier": null
+  },
+  {
+   "date": "2006-06-05",
+   "headline": "Big Dig event honors a hometown hero",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/06/05/big_dig_event_honors_a_hometown_hero",
+   "tier": null
+  },
+  {
+   "date": "2006-06-06",
+   "headline": "At bottom, Big Dig is all about Tip O'Neill",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/06/06/at_bottom_big_dig_is_all_about_tip_oneill",
+   "tier": null
+  },
+  {
+   "date": "2006-06-06",
+   "headline": "Unexcused absence",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/06/06/unexcused_absence",
+   "tier": null
+  },
+  {
+   "date": "2006-06-13",
+   "headline": "Big Dig's required parks said to lag",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/06/13/big_digs_required_parks_said_to_lag",
+   "tier": null
+  },
+  {
+   "date": "2006-06-20",
+   "headline": "Big Dig bailing out tunnels",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/06/20/big_dig_bailing_out_tunnels",
+   "tier": null
+  },
+  {
+   "date": "2006-06-22",
+   "headline": "Cellphone bill seeks to open tunnel connections",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/06/22/cellphone_bill_seeks_to_open_tunnel_connections",
+   "tier": null
+  },
+  {
+   "date": "2006-07-11",
+   "headline": "Ceiling tumbles in tunnel in Boston",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/11/ceiling_tumbles_in_tunnel_in_boston",
+   "tier": null
+  },
+  {
+   "date": "2006-07-11",
+   "headline": "The greenway is play space",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/11/the_greenway_is_play_space",
    "tier": null
   },
   {
@@ -806,36 +1778,6 @@
    "tier": null
   },
   {
-   "date": "2006-07-12",
-   "headline": "Haunted by a disaster that they barely escaped",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/12/haunted_by_a_disaster_that_they_barely_escaped",
-   "tier": null
-  },
-  {
-   "date": "2006-07-12",
-   "headline": "Lawmakers' support for Amorello shaken",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/12/amorellos_support_among_lawmakers_shaken",
-   "tier": null
-  },
-  {
-   "date": "2006-07-12",
-   "headline": "Ceiling collapse adds to fears",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/12/new_fear_factor_on_commute",
-   "tier": null
-  },
-  {
-   "date": "2006-07-12",
-   "headline": "Tunnel vision",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/12/tunnel_vision",
-   "tier": null
-  },
-  {
-   "date": "2006-07-12",
-   "headline": "Matt, enough already",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/12/matt_enough_already",
-   "tier": null
-  },
-  {
    "date": "2006-07-13",
    "headline": "Investigators say 60 bad bolt fixtures found",
    "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/13/60_bad_fixtures_found_in_ceiling",
@@ -854,48 +1796,6 @@
    "tier": 2
   },
   {
-   "date": "2006-07-13",
-   "headline": "Commuters look to alternative routes",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/13/city_girds_as_connector_shuts_indefinitely",
-   "tier": null
-  },
-  {
-   "date": "2006-07-13",
-   "headline": "Romney turns up the heat on Amorello",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/13/romney_turns_up_heat_on_former_ally_amorello",
-   "tier": null
-  },
-  {
-   "date": "2006-07-13",
-   "headline": "Big Dig accident shakes up Reilly's campaign",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/13/accident_probe_has_reilly_campaign_on_hold",
-   "tier": null
-  },
-  {
-   "date": "2006-07-13",
-   "headline": "Good guy, exit right",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/13/good_guy_exit_right",
-   "tier": null
-  },
-  {
-   "date": "2006-07-13",
-   "headline": "A changed playing field",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/13/a_changed_playing_field",
-   "tier": null
-  },
-  {
-   "date": "2006-07-13",
-   "headline": "Big lack of public trust",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/13/fear_factor",
-   "tier": null
-  },
-  {
-   "date": "2006-07-13",
-   "headline": "Safety first",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/13/safety_first",
-   "tier": null
-  },
-  {
    "date": "2006-07-14",
    "headline": "Many more flaws detected; Romney to take over probe",
    "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/14/many_more_flaws_detected_romney_to_take_over_probe",
@@ -908,76 +1808,10 @@
    "tier": 2
   },
   {
-   "date": "2006-07-14",
-   "headline": "Amorello resisting pressure to step down",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/14/turnpike_chief_resisting_pressure_to_step_down",
-   "tier": null
-  },
-  {
-   "date": "2006-07-14",
-   "headline": "Probe looks at epoxy handling",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/14/probe_looks_at_possible_problems_with_handling_epoxy",
-   "tier": null
-  },
-  {
-   "date": "2006-07-14",
-   "headline": "City honors those who answered the call",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/14/city_honors_those_who_answered_the_call_to_attempted_rescue_amid_rubble",
-   "tier": null
-  },
-  {
-   "date": "2006-07-14",
-   "headline": "No shortage of needs",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/14/no_shortage_of_needs",
-   "tier": null
-  },
-  {
-   "date": "2006-07-14",
-   "headline": "Amorello, now adrift",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/14/amorello_now_adrift",
-   "tier": null
-  },
-  {
-   "date": "2006-07-14",
-   "headline": "A small world",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/14/a_small_world",
-   "tier": null
-  },
-  {
    "date": "2006-07-15",
    "headline": "Nationwide search begun for other flawed tunnels",
    "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/15/nationwide_search_begun_for_other_flawed_tunnels",
    "tier": 2
-  },
-  {
-   "date": "2006-07-15",
-   "headline": "Business urged to avoid rush hour",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/15/business_urged_to_avoid_rush_hour",
-   "tier": null
-  },
-  {
-   "date": "2006-07-15",
-   "headline": "Collapse could lead to higher tolls",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/15/tunnel_ceilings_collapse_could_lead_to_higher_tolls_on_turnpike",
-   "tier": null
-  },
-  {
-   "date": "2006-07-15",
-   "headline": "Safety board sends team to assess design",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/15/safety_board_sends_team_to_assess_design",
-   "tier": null
-  },
-  {
-   "date": "2006-07-15",
-   "headline": "Answers sought",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/15/answers_sought",
-   "tier": null
-  },
-  {
-   "date": "2006-07-15",
-   "headline": "Romney in command",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/15/romney_in_command",
-   "tier": null
   },
   {
    "date": "2006-07-16",
@@ -990,42 +1824,6 @@
    "headline": "The culture of stressing costs over safety",
    "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/16/the_culture_of_stressing_costs_over_safety",
    "tier": 3
-  },
-  {
-   "date": "2006-07-16",
-   "headline": "Big Dig role poses opportunity, risk for Romney",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/16/big_dig_role_poses_opportunity_and_risk_for_romney",
-   "tier": null
-  },
-  {
-   "date": "2006-07-16",
-   "headline": "Tunnel visions",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/16/tunnel_visions",
-   "tier": null
-  },
-  {
-   "date": "2006-07-16",
-   "headline": "Officials don't want to get their hands dirty",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/16/dirty_work_left_undone",
-   "tier": null
-  },
-  {
-   "date": "2006-07-16",
-   "headline": "Some drivers in denial over closures",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/16/some_drivers_in_denial_over_closures",
-   "tier": null
-  },
-  {
-   "date": "2006-07-16",
-   "headline": "Family, officials mourn victim",
-   "url": "https://archive.boston.com/news/local/massachusetts/articles/2006/07/16/lets_not_allow_another_life_to_be_taken",
-   "tier": null
-  },
-  {
-   "date": "2006-07-17",
-   "headline": "Another key connector shut",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/17/another_key_connector_shut",
-   "tier": null
   },
   {
    "date": "2006-07-17",
@@ -1052,48 +1850,6 @@
    "tier": 2
   },
   {
-   "date": "2006-07-18",
-   "headline": "Residents, businesses feel effects of Big Dig reroutes",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/18/headaches_return_in_north_end_s_boston",
-   "tier": null
-  },
-  {
-   "date": "2006-07-18",
-   "headline": "Despite closings, traffic better than expected",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/18/despite_closings_traffic_is_better_than_expected",
-   "tier": null
-  },
-  {
-   "date": "2006-07-18",
-   "headline": "Romney details repair plan for tunnel ceiling",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/18/romney_details_repair_plan_for_tunnel_ceiling",
-   "tier": null
-  },
-  {
-   "date": "2006-07-18",
-   "headline": "Dukakis says he gave advice on Big Dig",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/18/problems_happened_later_says_dukakis",
-   "tier": null
-  },
-  {
-   "date": "2006-07-18",
-   "headline": "Time for another commission",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/18/time_for_another_commission",
-   "tier": null
-  },
-  {
-   "date": "2006-07-18",
-   "headline": "A deep sense of fairness",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/18/a_deep_sense_of_fairness",
-   "tier": null
-  },
-  {
-   "date": "2006-07-18",
-   "headline": "Victim's mother moves on",
-   "url": "https://archive.boston.com/news/world/latinamerica/articles/2006/07/18/dead_womans_mother_strives_to_move_forward",
-   "tier": null
-  },
-  {
    "date": "2006-07-19",
    "headline": "Romney takes steps to remove Amorello",
    "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/19/romney_takes_steps_to_remove_amorello",
@@ -1112,100 +1868,10 @@
    "tier": 3
   },
   {
-   "date": "2006-07-19",
-   "headline": "Safety testing of bolts questioned",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/19/probers_ask_if_bolts_got_safety_tests",
-   "tier": null
-  },
-  {
-   "date": "2006-07-19",
-   "headline": "Eyes turn to state's non-engineer at the helm",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/19/eyes_turn_to_states_non_engineer_at_the_helm",
-   "tier": null
-  },
-  {
-   "date": "2006-07-19",
-   "headline": "Workers, businesses adapt to closed Boston tunnels",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/19/businesses_unfazed_by_delays",
-   "tier": null
-  },
-  {
-   "date": "2006-07-19",
-   "headline": "Tunnel-related costs near $500,000 mark",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/19/tunnel_related_costs_near_500000_mark",
-   "tier": null
-  },
-  {
-   "date": "2006-07-19",
-   "headline": "Family rebuffs lawyers, for now",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/19/family_rebuffs_lawyers_for_now_body_arrives_in_native_land",
-   "tier": null
-  },
-  {
-   "date": "2006-07-19",
-   "headline": "MBTA commuter rail struggles to meet demand",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/19/commuter_rail_struggles_to_meet_surge_in_ridership",
-   "tier": null
-  },
-  {
-   "date": "2006-07-19",
-   "headline": "A Tale of Two Projects",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/19/a_tale_of_2_projects",
-   "tier": null
-  },
-  {
-   "date": "2006-07-19",
-   "headline": "MBTA to the rescue",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/19/mbta_to_the_rescue",
-   "tier": null
-  },
-  {
    "date": "2006-07-20",
    "headline": "Reilly scraps Big Dig agreement",
    "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/20/reilly_says_he_ended_talks",
    "tier": 2
-  },
-  {
-   "date": "2006-07-20",
-   "headline": "Tourism damage control",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/20/tourism_damage_control",
-   "tier": null
-  },
-  {
-   "date": "2006-07-20",
-   "headline": "Online map services can't keep up",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/20/online_map_services_cant_keep_up_with_big_dig_detours",
-   "tier": null
-  },
-  {
-   "date": "2006-07-20",
-   "headline": "Drivers' frustration mounts along with traffic problems",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/20/traffic_tie_ups_have_drivers_snarling",
-   "tier": null
-  },
-  {
-   "date": "2006-07-20",
-   "headline": "Legislators consider holding hearings",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/20/legislators_consider_holding_public_hearings",
-   "tier": null
-  },
-  {
-   "date": "2006-07-20",
-   "headline": "A fatal lesson",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/20/a_fatal_lesson",
-   "tier": null
-  },
-  {
-   "date": "2006-07-20",
-   "headline": "The return of a governor",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/20/the_return_of_a_governor",
-   "tier": null
-  },
-  {
-   "date": "2006-07-20",
-   "headline": "Victim is buried in Costa Rica",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/20/emotional_farewell_to_tunnel_victim",
-   "tier": null
   },
   {
    "date": "2006-07-21",
@@ -1220,52 +1886,10 @@
    "tier": 2
   },
   {
-   "date": "2006-07-21",
-   "headline": "US attorney denies Reilly killed deal",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/21/us_attorney_denies_reilly_killed_deal",
-   "tier": null
-  },
-  {
-   "date": "2006-07-21",
-   "headline": "At home, in control",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/21/at_home_in_control",
-   "tier": null
-  },
-  {
-   "date": "2006-07-21",
-   "headline": "Under media glare, Romney shines",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/21/under_media_glare_romney_shines",
-   "tier": null
-  },
-  {
-   "date": "2006-07-21",
-   "headline": "Gabrieli is first to cite tunnel in TV ad",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/21/gabrieli_is_first_to_cite_tunnel_in_tv_ad",
-   "tier": null
-  },
-  {
-   "date": "2006-07-21",
-   "headline": "A ferry fine way to travel",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/21/commuters_discover_a_ferry_fine_way_to_travel",
-   "tier": null
-  },
-  {
-   "date": "2006-07-21",
-   "headline": "Par for the crony course",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/21/par_for_the_crony_course",
-   "tier": null
-  },
-  {
    "date": "2006-07-22",
    "headline": "Problems with bolts reported in 1994",
    "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/22/problems_with_bolts_reported_in_1994",
    "tier": 2
-  },
-  {
-   "date": "2006-07-22",
-   "headline": "Beyond the one tunnel",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/22/beyond_the_one_tunnel",
-   "tier": null
   },
   {
    "date": "2006-07-23",
@@ -1280,63 +1904,9 @@
    "tier": 3
   },
   {
-   "date": "2006-07-23",
-   "headline": "Massport rejects parts of Big Dig",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/23/massport_rejects_parts_of_big_dig",
-   "tier": null
-  },
-  {
-   "date": "2006-07-23",
-   "headline": "Ramp reopening uncertain",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/23/ramp_reopening_uncertain",
-   "tier": null
-  },
-  {
-   "date": "2006-07-23",
-   "headline": "Critics ask federal highway chief to recuse himself from Big Dig investigation",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/23/groups_ask_highway_chief_to_recuse_self",
-   "tier": null
-  },
-  {
-   "date": "2006-07-23",
-   "headline": "A usable past",
-   "url": "https://archive.boston.com/news/globe/ideas/articles/2006/07/23/a_usable_past",
-   "tier": null
-  },
-  {
-   "date": "2006-07-23",
-   "headline": "And the buck stops. . .where?",
-   "url": "https://archive.boston.com/news/globe/ideas/articles/2006/07/23/and_the_buck_stops__where",
-   "tier": null
-  },
-  {
-   "date": "2006-07-23",
-   "headline": "A stain on our psyche",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/23/a_stain_on_our_psyche",
-   "tier": null
-  },
-  {
-   "date": "2006-07-23",
-   "headline": "Drivers weave way around closures",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/23/drivers_weave_way_around_closures",
-   "tier": null
-  },
-  {
-   "date": "2006-07-23",
-   "headline": "A death foreshadowed?",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/23/a_death_foreshadowed",
-   "tier": null
-  },
-  {
    "date": "2006-07-24",
    "headline": "Big Dig's design firm deflects blame",
    "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/24/probes_may_test_bechtels_clout",
-   "tier": null
-  },
-  {
-   "date": "2006-07-24",
-   "headline": "Williams connector reopening is delayed",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/24/williams_connector_reopening_is_delayed",
    "tier": null
   },
   {
@@ -1352,58 +1922,10 @@
    "tier": null
   },
   {
-   "date": "2006-07-25",
-   "headline": "Three more loose bolts in tunnel",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/25/three_more_loose_bolts_in_tunnel",
-   "tier": null
-  },
-  {
-   "date": "2006-07-25",
-   "headline": "Amorello failed at Big Dig, letter says",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/25/amorello_failed_at_big_dig_letter_says",
-   "tier": null
-  },
-  {
-   "date": "2006-07-25",
-   "headline": "'In violation of your duty'",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/25/in_violation_of_your_duty",
-   "tier": null
-  },
-  {
    "date": "2006-07-26",
    "headline": "Safety memo foretold tunnel tragedy",
    "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/26/memo_warned_of_ceiling_collapse",
    "tier": 1
-  },
-  {
-   "date": "2006-07-26",
-   "headline": "Big Dig ceiling collapse may stall $81 million federal payment",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/26/ceiling_collapse_may_stall_81m_federal_payment",
-   "tier": null
-  },
-  {
-   "date": "2006-07-26",
-   "headline": "Despite concerns, most bolts in Interstate 90 connector tunnel may not have been retested",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/26/no_evidence_of_bolt_retests_for_much_of_tunnel_ceiling",
-   "tier": null
-  },
-  {
-   "date": "2006-07-26",
-   "headline": "Family plans lawsuit in tunnel tragedy",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/26/family_plans_lawsuit_in_tunnel_tragedy",
-   "tier": null
-  },
-  {
-   "date": "2006-07-26",
-   "headline": "Romney expected at event in Iowa",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/26/romney_expected_at_event_in_iowa",
-   "tier": null
-  },
-  {
-   "date": "2006-07-26",
-   "headline": "Stability of ramps' massive fans in question",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/26/stability_of_ramps_massive_fans_in_question",
-   "tier": null
   },
   {
    "date": "2006-07-27",
@@ -1412,106 +1934,16 @@
    "tier": 2
   },
   {
-   "date": "2006-07-27",
-   "headline": "US agency eyes blasting as reason for loose bolts",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/27/us_agency_eyes_blasting_as_reason_for_loose_bolts",
-   "tier": null
-  },
-  {
-   "date": "2006-07-27",
-   "headline": "State told investors safety tests 'ongoing'",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/27/state_told_investors_safety_tests_ongoing",
-   "tier": null
-  },
-  {
-   "date": "2006-07-27",
-   "headline": "Tunnel closings force FedEx, UPS, others to pick up packages earlier",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/27/fedex_outlets_move_up_last_daily_collection_time",
-   "tier": null
-  },
-  {
-   "date": "2006-07-27",
-   "headline": "Man dies on detour to Boston hospital",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/27/man_dies_on_detour_to_boston_hospital",
-   "tier": null
-  },
-  {
-   "date": "2006-07-27",
-   "headline": "Romney's hearing on Amorello to go forward",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/27/romneys_hearing_on_amorello_to_go_forward",
-   "tier": null
-  },
-  {
    "date": "2006-07-28",
    "headline": "Amorello options were left exhausted",
    "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/28/amorello_options_were_left_exhausted",
    "tier": 1
   },
   {
-   "date": "2006-07-28",
-   "headline": "A vacancy at the helm",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/28/a_vacancy_at_the_helm",
-   "tier": null
-  },
-  {
-   "date": "2006-07-28",
-   "headline": "Wording for state bonds to change",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/28/wording_for_state_bonds_to_change",
-   "tier": null
-  },
-  {
-   "date": "2006-07-28",
-   "headline": "Boston's emergency routes to be reviewed after death",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/28/bostons_emergency_routes_to_be_reviewed_after_death",
-   "tier": null
-  },
-  {
-   "date": "2006-07-28",
-   "headline": "Dissatisfied customer",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/28/dissatisfied_customer",
-   "tier": null
-  },
-  {
-   "date": "2006-07-28",
-   "headline": "After Amorello",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/28/after_amorello",
-   "tier": null
-  },
-  {
    "date": "2006-07-29",
    "headline": "US urges full review of Big Dig",
    "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/29/us_urges_full_review_of_big_dig",
    "tier": 2
-  },
-  {
-   "date": "2006-07-29",
-   "headline": "Firm can't find warning on deaths",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/29/firm_cant_find_warning_on_deaths",
-   "tier": null
-  },
-  {
-   "date": "2006-07-30",
-   "headline": "Governor vetoes $31m for Greenway",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/30/governor_vetoes_31m_for_greenway",
-   "tier": null
-  },
-  {
-   "date": "2006-07-30",
-   "headline": "Romney touts his Big Dig efforts",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/30/romney_touts_his_big_dig_efforts",
-   "tier": null
-  },
-  {
-   "date": "2006-07-30",
-   "headline": "O'Neill and the Big Dig -- all in the family",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/30/the_oneill_name_and_the_big_dig____all_in_the_family",
-   "tier": null
-  },
-  {
-   "date": "2006-07-30",
-   "headline": "Big Dig state of mind",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/07/30/big_dig_state_of_mind",
-   "tier": null
   },
   {
    "date": "2006-07-31",
@@ -1526,63 +1958,15 @@
    "tier": null
   },
   {
-   "date": "2006-08-02",
-   "headline": "Two ramps may open by Labor Day",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/08/02/two_ramps_may_open_by_labor_day",
-   "tier": null
-  },
-  {
    "date": "2006-08-03",
    "headline": "Big Dig firm calls warning a fake",
    "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/08/03/big_dig_firm_calls_warning_a_fake",
    "tier": null
   },
   {
-   "date": "2006-08-03",
-   "headline": "Tunnel collapse focuses attention on Kerasiote's tenure",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/08/03/the_real_builder_of_the_big_dig",
-   "tier": null
-  },
-  {
-   "date": "2006-08-04",
-   "headline": "Ex-Big Dig safety official admits he sent memo",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/08/04/ex_big_dig_safety_official_admits_he_sent_memo",
-   "tier": null
-  },
-  {
-   "date": "2006-08-04",
-   "headline": "A note from the editor",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/08/04/a_note_from_the_editor",
-   "tier": null
-  },
-  {
-   "date": "2006-08-04",
-   "headline": "Big Dig moves closer to reopening tunnel sections",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/08/04/big_dig_moves_closer_to_reopening_tunnel_sections",
-   "tier": null
-  },
-  {
-   "date": "2006-08-05",
-   "headline": "Greenway projects lose more ground",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/08/05/greenway_projects_lose_more_ground",
-   "tier": null
-  },
-  {
-   "date": "2006-08-05",
-   "headline": "Mass. readies in-depth review of Big Dig project",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/08/05/state_readying_big_dig_review",
-   "tier": null
-  },
-  {
    "date": "2006-08-08",
    "headline": "Two more Big Dig sites get repairs",
    "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/08/08/two_more_big_dig_sites_get_repairs",
-   "tier": null
-  },
-  {
-   "date": "2006-08-09",
-   "headline": "Connector ramp to Logan reopens",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/08/09/connector_ramp_to_logan_reopens",
    "tier": null
   },
   {
@@ -1595,30 +1979,6 @@
    "date": "2006-08-09",
    "headline": "Memo writer gets 2d lawyer",
    "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/08/09/memo_writer_gets_2d_lawyer",
-   "tier": null
-  },
-  {
-   "date": "2006-08-10",
-   "headline": "Big Dig firm warns tests might do damage",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/08/10/big_dig_firm_warns_tests_might_do_damage",
-   "tier": null
-  },
-  {
-   "date": "2006-08-10",
-   "headline": "Writer of Big Dig safety memo loses his job, lawyer says",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/08/10/officer_behind_big_dig_memo_loses_construction_job_lawyer_says",
-   "tier": null
-  },
-  {
-   "date": "2006-08-10",
-   "headline": "Big Dig cost increases are feared",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/08/10/big_dig_cost_increases_are_feared",
-   "tier": null
-  },
-  {
-   "date": "2006-08-10",
-   "headline": "Connections found in gubernatorial races",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/08/10/connections_found_in_gubernatorial_races",
    "tier": null
   },
   {
@@ -1643,12 +2003,6 @@
    "date": "2006-08-22",
    "headline": "Prober urges Big Dig lawsuit",
    "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/08/22/prober_urges_big_dig_lawsuit",
-   "tier": null
-  },
-  {
-   "date": "2006-08-23",
-   "headline": "Key ramp may stay shut past holiday",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/08/23/key_ramp_may_stay_shut_past_holiday",
    "tier": null
   },
   {
@@ -1682,12 +2036,6 @@
    "tier": null
   },
   {
-   "date": "2006-09-06",
-   "headline": "Traffic flows, but a truer test is to come",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/09/06/traffic_flows_mostly_but_truer_test_awaits",
-   "tier": null
-  },
-  {
    "date": "2006-09-27",
    "headline": "Romney: Sumner Tunnel's ceiling crumbling",
    "url": "https://archive.boston.com/news/local/articles/2006/09/27/sumner_tunnels_ceiling_crumbling_romney_says",
@@ -1697,6 +2045,42 @@
    "date": "2006-10-05",
    "headline": "Grand jury gets tunnel collapse",
    "url": "https://archive.boston.com/news/local/articles/2006/10/05/grand_jury_gets_tunnel_collapse",
+   "tier": null
+  },
+  {
+   "date": "2006-10-08",
+   "headline": "T adds rail trips to lighten the load",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/10/08/t_adds_rail_trips_to_lighten_the_load",
+   "tier": null
+  },
+  {
+   "date": "2006-10-10",
+   "headline": "Time for Greenway action",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/10/10/time_for_greenway_action",
+   "tier": null
+  },
+  {
+   "date": "2006-10-14",
+   "headline": "Tunnel bolts never inspected",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/10/14/tunnel_bolts_never_inspected",
+   "tier": null
+  },
+  {
+   "date": "2006-10-25",
+   "headline": "Official regrets reuse of firm",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/10/25/official_regrets_reuse_of_firm",
+   "tier": null
+  },
+  {
+   "date": "2006-10-26",
+   "headline": "Under fire, Big Dig firm never left",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/10/26/under_fire_big_dig_firm_never_left",
+   "tier": null
+  },
+  {
+   "date": "2006-10-27",
+   "headline": "Big Dig firm off ceiling repair job, but still needed, Romney says",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/10/27/big_dig_firm_off_ceiling_repair_job_but_still_needed_romney_says",
    "tier": null
   },
   {
@@ -1742,12 +2126,6 @@
    "tier": null
   },
   {
-   "date": "2006-11-28",
-   "headline": "Going out battling",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/11/28/going_out_battling",
-   "tier": null
-  },
-  {
    "date": "2006-12-10",
    "headline": "Reilly's big talk, Coakley's Big Dig dilemma",
    "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/12/10/reillys_big_talk_coakleys_big_dig_dilemma",
@@ -1766,10 +2144,70 @@
    "tier": null
   },
   {
+   "date": "2006-12-31",
+   "headline": "Big Disaster",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2006/12/31/big_disaster",
+   "tier": null
+  },
+  {
+   "date": "2007-01-28",
+   "headline": "Water leak snarls I-93 traffic for hours in Boston",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2007/01/28/water_leak_snarls_i_93_traffic_for_hours",
+   "tier": null
+  },
+  {
+   "date": "2007-01-31",
+   "headline": "In wage bill fight, Big Dig is a weapon",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2007/01/31/in_wage_bill_fight_big_dig_is_a_weapon",
+   "tier": null
+  },
+  {
+   "date": "2007-03-01",
+   "headline": "$6m more OK'd for Big Dig repairs",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2007/03/01/6m_more_okd_for_big_dig_repairs",
+   "tier": null
+  },
+  {
+   "date": "2007-03-02",
+   "headline": "Lawyer to probe Big Dig accident",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2007/03/02/lawyer_to_probe_big_dig_accident",
+   "tier": null
+  },
+  {
+   "date": "2007-03-23",
+   "headline": "Big Dig costs climb another $110 million",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2007/03/23/big_dig_costs_climb_another_110_million",
+   "tier": 3
+  },
+  {
+   "date": "2007-04-05",
+   "headline": "Big Dig officials to post warning signs on I-93 interchange",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2007/04/05/caution_signs_to_be_added_on_big_dig_ramps",
+   "tier": null
+  },
+  {
    "date": "2007-04-08",
    "headline": "The Big Tangle",
    "url": "https://archive.boston.com/news/local/massachusetts/articles/2007/04/08/the_big_tangle",
    "tier": 3
+  },
+  {
+   "date": "2007-04-11",
+   "headline": "Alien on the park",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2007/04/11/alien_on_the_park",
+   "tier": null
+  },
+  {
+   "date": "2007-04-12",
+   "headline": "Slowly, the Greenway advances",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2007/04/12/slowly_the_greenway_advances",
+   "tier": null
+  },
+  {
+   "date": "2007-04-13",
+   "headline": "Big Dig contractor strikes deal on tax evasion charge",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2007/04/13/big_dig_contractor_strikes_deal_on_tax_evasion_charge",
+   "tier": null
   },
   {
    "date": "2007-05-03",
@@ -1778,10 +2216,46 @@
    "tier": 2
   },
   {
+   "date": "2007-05-15",
+   "headline": "State would cap Big Dig payments, set budget",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2007/05/15/state_would_cap_big_dig_payments_set_budget",
+   "tier": null
+  },
+  {
+   "date": "2007-05-15",
+   "headline": "Big Dig to get $58.5m payment",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2007/05/15/big_dig_to_get_585m_payment",
+   "tier": null
+  },
+  {
+   "date": "2007-05-29",
+   "headline": "Green relief in East Boston",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2007/05/29/green_relief_in_east_boston",
+   "tier": null
+  },
+  {
    "date": "2007-06-02",
    "headline": "Final Big Dig section to open",
    "url": "https://archive.boston.com/news/traffic/bigdig/articles/2007/06/02/final_big_dig_section_to_open",
    "tier": 2
+  },
+  {
+   "date": "2007-06-24",
+   "headline": "Sides to talk settlement in tunnel death",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2007/06/24/sides_to_talk_settlement_in_tunnel_death",
+   "tier": null
+  },
+  {
+   "date": "2007-06-27",
+   "headline": "Lawyers eye huge Big Dig settlement",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2007/06/27/lawyers_eye_huge_big_dig_settlement",
+   "tier": null
+  },
+  {
+   "date": "2007-06-30",
+   "headline": "Secret talks stall in Big Dig suit",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2007/06/30/secret_talks_stall_in_big_dig_suit",
+   "tier": null
   },
   {
    "date": "2007-07-01",
@@ -1820,28 +2294,52 @@
    "tier": 3
   },
   {
-   "date": "2007-07-12",
-   "headline": "N.Y. glue maker denies role in tunnel collapse",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2007/07/12/ny_glue_maker_denies_role_in_tunnel_collapse",
-   "tier": null
-  },
-  {
-   "date": "2007-07-12",
-   "headline": "New chief shakes up Turnpike Authority",
-   "url": "https://archive.boston.com/news/local/massachusetts/articles/2007/07/12/new_chief_shakes_up_turnpike_authority",
-   "tier": null
-  },
-  {
-   "date": "2007-07-12",
-   "headline": "3 senators want Big Dig manager barred",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2007/07/12/3_senators_want_big_dig_manager_barred",
-   "tier": null
-  },
-  {
    "date": "2007-07-14",
    "headline": "Big Dig deal could hit $1b",
    "url": "https://archive.boston.com/news/traffic/bigdig/articles/2007/07/14/big_dig_deal_could_hit_1b",
    "tier": 2
+  },
+  {
+   "date": "2007-07-17",
+   "headline": "The road ahead for Mass. transportation policy",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2007/07/17/the_road_ahead_for_mass_transportation_policy",
+   "tier": null
+  },
+  {
+   "date": "2007-07-20",
+   "headline": "Firm will analyze leaks in Big Dig",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2007/07/20/firm_will_analyze_leaks_in_big_dig",
+   "tier": null
+  },
+  {
+   "date": "2007-07-24",
+   "headline": "Number of accidents in Big Dig tunnel spurs an investigation",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2007/07/24/number_of_accidents_in_big_dig_tunnel_spurs_an_investigation",
+   "tier": null
+  },
+  {
+   "date": "2007-07-27",
+   "headline": "Big Dig firm seen in $42m settlement",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2007/07/27/big_dig_firm_seen_in_42m_settlement",
+   "tier": null
+  },
+  {
+   "date": "2007-07-28",
+   "headline": "Big Dig payment for fraud at $50m",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2007/07/28/big_dig_payment_for_fraud_at_50m",
+   "tier": null
+  },
+  {
+   "date": "2007-07-31",
+   "headline": "Auditor pushes Big Dig to recoup funds",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2007/07/31/auditor_pushes_big_dig_to_recoup_funds",
+   "tier": null
+  },
+  {
+   "date": "2007-08-08",
+   "headline": "Ex-Big Dig executive to direct park operations",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2007/08/08/ex_big_dig_executive_to_direct_park_operations",
+   "tier": null
   },
   {
    "date": "2007-08-09",
@@ -1862,9 +2360,27 @@
    "tier": null
   },
   {
+   "date": "2007-08-15",
+   "headline": "Pike toll increase may get steeper",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2007/08/15/pike_toll_increase_may_get_steeper",
+   "tier": null
+  },
+  {
+   "date": "2007-08-16",
+   "headline": "Officials withhold critique of Big Dig tunnel leak report",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2007/08/16/officials_withold_critique_of_big_dig_tunnel_leak_report",
+   "tier": null
+  },
+  {
    "date": "2007-08-20",
    "headline": "Leaks still plague tunnel",
    "url": "https://archive.boston.com/news/traffic/bigdig/articles/2007/08/20/leaks_still_plague_tunnel",
+   "tier": null
+  },
+  {
+   "date": "2007-08-22",
+   "headline": "Turnpike OK's $2.3m more for Big Dig leaks",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2007/08/22/turnpike_oks_23m_more_for_big_dig_leaks",
    "tier": null
   },
   {
@@ -1877,6 +2393,30 @@
    "date": "2007-09-06",
    "headline": "Brothers stand by accused firm",
    "url": "https://archive.boston.com/news/traffic/bigdig/articles/2007/09/06/brothers_stand_by_accused_firm",
+   "tier": null
+  },
+  {
+   "date": "2007-09-13",
+   "headline": "New Chinatown park, first of 3 on Boston Greenway, is inaugurated",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2007/09/13/park_with_chinatown_flair_is_first_of_three_to_blossom_on_greenway",
+   "tier": null
+  },
+  {
+   "date": "2007-09-24",
+   "headline": "The bright side of the Big Dig",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2007/09/24/the_bright_side_of_the_big_dig",
+   "tier": null
+  },
+  {
+   "date": "2007-09-24",
+   "headline": "Hardening of the Greenway",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2007/09/24/hardening_of_the_greenway",
+   "tier": null
+  },
+  {
+   "date": "2007-09-29",
+   "headline": "Big Dig subcontractors accused of defrauding state with inflated truckload weight numbers",
+   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2007/09/29/big_dig_subcontractors_accused_of_defrauding_state",
    "tier": null
   },
   {
@@ -1913,12 +2453,6 @@
    "date": "2007-12-19",
    "headline": "Greenway madness",
    "url": "https://archive.boston.com/news/traffic/bigdig/articles/2007/12/19/greenway_madness",
-   "tier": null
-  },
-  {
-   "date": "2007-12-21",
-   "headline": "US attorney's office faulted on Big Dig",
-   "url": "https://archive.boston.com/news/traffic/bigdig/articles/2007/12/21/us_attorneys_office_faulted_on_big_dig",
    "tier": null
   },
   {

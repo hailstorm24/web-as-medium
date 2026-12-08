@@ -117,7 +117,7 @@ export const CONFIG = {
     url: 'data/headlines.json',
     // Crawl speed: the same as the traffic dots (dots.speedPxPerSec), set in js/main.js.
     // How often each headline comes up, by its tier in the CSV (1 = most influential).
-    // Headlines outside the top 100 have no tier.
+    // Untiered headlines (most of them) weigh 1.
     weights: { 1: 8, 2: 4, 3: 2, none: 1 },
     noRepeatWithin: 20, // a headline can't come back until this many others have shown
     holdMs: 7000, // with reduced motion: how long each headline stays before swapping

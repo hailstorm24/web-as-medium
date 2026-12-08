@@ -32,7 +32,7 @@ const headlines = rows.map((r) => ({
   date: r[col.date],
   headline: r[col.headline],
   url: r[col.url] || null,
-  tier: Number(r[col.tier]) || null, // 1-3 for the 100 picked as most influential, else null
+  tier: Number(r[col.tier]) || null, // 1-3 for the most influential, else null
 }));
 
 await writeFile(out, JSON.stringify({ source: 'The Boston Globe', headlines }, null, 1) + '\n');
