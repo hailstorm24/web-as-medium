@@ -59,3 +59,13 @@ export function bostonInstant(y, mo, d, h, mi, s = 0) {
   const offset = Date.UTC(p.y, p.mo - 1, p.d, p.h, p.mi, p.s) - guess; // Boston minus UTC
   return new Date(guess - offset);
 }
+
+// "3:12 am", Boston time.
+export function bostonTime(date) {
+  const { h, mi } = bostonParts(date);
+  return `${h % 12 || 12}:${String(mi).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`;
+}
+
+// "EST" in winter, "EDT" in summer.
+const ZONE = new Intl.DateTimeFormat('en-US', { timeZone: TZ, timeZoneName: 'short' });
+export const bostonZone = (date) => ZONE.formatToParts(date).find((p) => p.type === 'timeZoneName').value;

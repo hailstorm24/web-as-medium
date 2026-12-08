@@ -97,9 +97,31 @@ body {
 
 
 
+/* The time in Boston, under the headlines on the page's left edge; same style as their dates. */
+#now {
+    position: fixed;
+    top: 44px;
+    left: 28px;
+    z-index: 2;
+    font: 11px/1 system-ui, sans-serif;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+    transition: opacity 600ms ease;
+}
+
+#now[hidden] {
+    display: none;
+}
+
+body.chronology-open #now {
+    opacity: 0;
+}
+
 #status {
     position: fixed;
-    top: 48px; /* below the headlines */
+    top: 66px; /* below the headlines and the clock */
     left: 12px;
     margin: 0;
     font: 12px/1.4 system-ui, sans-serif;

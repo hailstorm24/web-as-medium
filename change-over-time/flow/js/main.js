@@ -1,7 +1,7 @@
 import { CONFIG } from './config.js';
 import { loadLive } from './load.js';
 import { createRenderer } from './render.js';
-import { createClock } from './clock.js';
+import { createClock, bostonTime, bostonZone } from './clock.js';
 import { createHourly } from './hourly.js';
 import { createDebtMeter } from './debt.js';
 import { createHeadlines } from './headlines.js';
@@ -31,6 +31,23 @@ if (params.has('headlines')) CONFIG.headlines.enabled = params.get('headlines') 
 
 // Boston time, shared by the colors and the traffic. ?time, ?date and ?timelapse set it.
 const clock = createClock(params);
+
+// The time in Boston, top left: the page's clock, so it agrees with the traffic and light
+// mode (and moves with ?time and ?timelapse, and stops while the chronology is open).
+if (CONFIG.clock?.enabled) {
+  const el = document.getElementById('now');
+  const tick = () => {
+    const now = clock.now();
+    const shown = `${bostonTime(now)} ${bostonZone(now)}`;
+    if (el.textContent !== shown) {
+      el.textContent = shown;
+      el.dateTime = now.toISOString();
+    }
+  };
+  tick();
+  setInterval(tick, 1000);
+  el.hidden = false;
+}
 
 // Light by day, dark by night, with a fade to black at sunrise and sunset (js/daylight.js).
 // Starts before anything else so the intro and the loading page are already in the right

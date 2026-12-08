@@ -123,6 +123,11 @@ export const CONFIG = {
     holdMs: 7000, // with reduced motion: how long each headline stays before swapping
   },
 
+  // The time in Boston, top left, under the headlines (EST or EDT, whichever is in effect).
+  clock: {
+    enabled: true,
+  },
+
   // The intro window (js/intro.js): opens every time the page loads. ?intro=0 in the URL skips it.
   intro: {
     enabled: true,

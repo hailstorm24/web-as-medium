@@ -7,13 +7,7 @@
 // URL switch: ?intro=0 skips it (handy while working on the page).
 
 import { text, paragraphs } from './text.js';
-import { bostonParts } from './clock.js';
-
-// "3:12 am"
-function bostonTime(date) {
-  const { h, mi } = bostonParts(date);
-  return `${h % 12 || 12}:${String(mi).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`;
-}
+import { bostonTime } from './clock.js';
 
 export function createIntro(dialog, clock, params) {
   // ---------- contents ----------
