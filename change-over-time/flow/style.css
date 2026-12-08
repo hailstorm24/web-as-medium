@@ -364,7 +364,7 @@ body {
     z-index: 2;
 }
 
-/* The key, bottom left (js/key.js). Opens upward from the glyph in the corner. */
+/* The key, bottom left (js/key.js). Always open. */
 #key {
     position: fixed;
     left: 28px;
@@ -378,8 +378,7 @@ body {
     color: var(--muted);
 }
 
-#key[hidden],
-#key .panel[hidden] {
+#key[hidden] {
     display: none;
 }
 
@@ -419,37 +418,6 @@ body {
     pointer-events: none;
 }
 
-/* The corner glyph: a toll mark around a dot, the map in miniature. */
-#key .glyph {
-    position: relative;
-    width: 22px;
-    height: 22px;
-    padding: 0;
-    border: 1.5px solid color-mix(in srgb, var(--muted) 70%, transparent);
-    border-radius: 50%;
-    background: color-mix(in srgb, var(--bg) 90%, transparent);
-    cursor: pointer;
-}
-
-#key .glyph::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    margin: auto;
-    width: 3px;
-    height: 3px;
-    background: var(--dot);
-}
-
-#key .glyph:hover,
-#key.open .glyph {
-    border-color: var(--toll);
-}
-
-#key .glyph:focus-visible {
-    outline: 1px solid var(--toll);
-    outline-offset: 2px;
-}
 
 /* For text only screen readers and keyboards meet. */
 .visually-hidden {

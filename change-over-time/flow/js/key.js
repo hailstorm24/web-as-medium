@@ -5,9 +5,9 @@
 // - The words: copy.js, under key.
 // - The samples use the map's own colors (CSS variables) and drawing code, at the map's real
 //   size and scale, so they always match it, by day and by night. They hold still, except the
-//   toll ring, which flashes once when its row is hovered or the key opens (not with reduced
-//   motion), since a ring is an event rather than a thing.
-// - It collapses to a small glyph in the corner. config.key.open sets whether it starts open.
+//   toll ring, which flashes once when the page loads and when its row is hovered (not with
+//   reduced motion), since a ring is an event rather than a thing.
+// - It's always open.
 //
 // Returns { redraw() }: call it after the colors change.
 
@@ -165,26 +165,7 @@ export function createKey(root, config, renderer) {
     return { entry, li, canvas, state: {} };
   });
 
-  // The glyph: shown alone when closed, and as the close button when open.
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.className = 'glyph';
-  button.setAttribute('aria-controls', panel.id);
-  root.append(panel, button);
-
-  let open = config.key.open !== false;
-  function setOpen(next) {
-    open = next;
-    root.classList.toggle('open', open);
-    panel.hidden = !open;
-    button.setAttribute('aria-expanded', String(open));
-    button.setAttribute('aria-label', text(open ? 'key.close' : 'key.open'));
-    if (open) {
-      draw();
-      for (const row of rows) if (row.entry.id === 'toll') flash(row);
-    }
-  }
-  button.addEventListener('click', () => setOpen(!open));
+  root.append(panel);
 
   function colorsNow() {
     const style = getComputedStyle(document.documentElement);
@@ -210,7 +191,6 @@ export function createKey(root, config, renderer) {
   }
 
   function draw() {
-    if (!open) return;
     const colors = colorsNow();
     for (const row of rows) drawRow(row, colors);
   }
@@ -238,6 +218,7 @@ export function createKey(root, config, renderer) {
   root.style.setProperty('--row-h', `${ROW_H}px`);
   root.style.setProperty('--sample-w', `${W}px`);
   root.style.setProperty('--sample-h', `${H}px`);
-  setOpen(open);
+  draw();
+  for (const row of rows) if (row.entry.id === 'toll') flash(row);
   return { redraw: draw };
 }

@@ -116,10 +116,9 @@ export const CONFIG = {
   // that are turned off (station without ?stations=1, road without ?lines=1) never show.
   key: {
     enabled: true,
-    open: true, // open when the page loads (the glyph in the corner opens and closes it)
     entries: [
       { id: 'dot', show: true },                     // one dot = dots.vehiclesPerDot vehicles a day
-      { id: 'density', show: true, volume: 150000 }, // a stretch of road this busy (vehicles/day)
+      { id: 'density', show: false, volume: 150000 }, // a stretch of road this busy (vehicles/day)
       { id: 'toll', show: true },                    // toll point, and the ring when a car pays
       { id: 'debt', show: true },                    // the debt meter's column
       { id: 'water', show: false },

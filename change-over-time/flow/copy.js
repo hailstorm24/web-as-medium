@@ -81,9 +81,6 @@ export const COPY = {
     title: null,
     // Screen reader: name for the key as a whole.
     label: null,
-    // Screen reader: the corner glyph that opens and closes it.
-    open: null,
-    close: null,
     entries: {
       // Beside one dot. {vehicles} -> 10,000 (dots.vehiclesPerDot in js/config.js).
       dot: null,
