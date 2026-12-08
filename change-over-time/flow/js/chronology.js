@@ -210,9 +210,11 @@ export function createChronology(root, items, config, { onClose } = {}) {
   document.addEventListener('keydown', (e) => {
     if (isOpen && e.key === 'Escape') close();
   });
-  // A click outside the column is a click on the dimmed map.
+  // A click outside the column is a click on the dimmed map. (composedPath is where the click
+  // was when it happened: the "…" removes itself on click, and a removed element is no
+  // longer inside the column.)
   root.addEventListener('click', (e) => {
-    if (!e.target.closest('.column')) close();
+    if (!e.composedPath().includes(column)) close();
   });
 
   // Which year is at the top of the screen.
