@@ -14,7 +14,14 @@ ES modules need a server (opening the file directly won't work):
 python3 -m http.server 8137
 ```
 
-then open http://localhost:8137
+then open http://localhost:8137 (VS Code's Live Server works too).
+
+Before committing, run the checks (scripts parse, text slots match `copy.js`, headlines are well
+formed, config names real things):
+
+```
+npm run check
+```
 
 ## Files
 
@@ -24,7 +31,11 @@ then open http://localhost:8137
   and never writes page text itself.
 - `js/load.js`: fetches MassDOT data and converts it to the format below. The only file that knows MassDOT field names.
 - `js/model.js`: lookups (`volumeAt`, `buildRuns`).
-- `js/clock.js`: the page's clock in Boston time (`?time`, `?date`, `?timelapse`), shared by colors and traffic.
+- `js/text.js`: reads the page's words from `copy.js` (`text('debt.unpaid')`); warns in the console
+  about slots the code asks for that `copy.js` doesn't have.
+- `js/clock.js`: the page's clock in Boston time (`?time`, `?date`, `?timelapse`), shared by light mode,
+  traffic and the debt meter. The chronology freezes it.
+- `js/daylight.js`: light mode by day, dark by night (see below). `js/sun.js`: the sun's height over Boston.
 - `js/hourly.js`: how busy each road is at the current hour.
 - `data/hourly.json`: hourly traffic curves from FHWA counts. Refresh with `node scripts/hourly.mjs [year]`.
 - `js/render.js`: canvas drawing and animation, including the toll rings.
@@ -114,39 +125,22 @@ APCA contrast with the polarity flipped. Water and roads keep their OKLab lightn
 The toll purple is the same day and night. Day dots are drawn 15% bigger to make up
 for the irradiation illusion. The comment above `:root[data-light="day"]` has the numbers.
 
-- `?light=day` / `?light=night`: pin a mode, to compare them
-- `?date=2026-12-07&time=16:10&timelapse=600`: watch a sunset a few seconds after loading
+To watch a sunset a few seconds after loading: `?date=2026-12-07&time=16:10&timelapse=600`.
 
-## Colors through the day (physics model, off)
+## URL switches
 
-The older model below (`sky`) is off while `daylight` is on.
+Times are Boston time.
 
-
-The colors follow the sun over Boston and are worked out from physics (`js/sky.js`):
-
-- **Light:** the sun's position over Boston gives the path through the air. A spectral model
-  (sun as a black body, Rayleigh scattering, haze, ozone) gives the color of direct sun and
-  skylight, and after sunset of the sunlit air above the earth's shadow. Brightness comes from
-  measured clear-sky and twilight illuminance. Colors are white-balanced to noon daylight.
-- **Surfaces:** land reflects 18% (gray), roads 8% (asphalt), water mirrors the sky (2%) plus
-  some greenish light from below. Daylight adds to the night colors in `style.css`, which
-  stand for the city's own lights.
-- **Dots, stations, text:** not lit by the sun. Each keeps the contrast with the land it has
-  at night, switching from lighter to darker than the land at mid-gray, without losing its hue.
-  Dots switch from amber to deep red (`DAY_DOT` in `js/sky.js`): red stands out from the
-  warm land far better than dark amber does at this size.
-
-Settings are under `sky` in `js/config.js`; the physical constants are at the top of each
-section in `js/sky.js`.
-
-Testing (times are Boston time):
-
-- `?sky=0`: off, fixed night colors
-- `?time=18:40`: pin the clock
-- `?date=2026-06-21`: another day (use it with `?time` or alone)
-- `?timelapse=60`: a whole day in 60 seconds (traffic follows along)
+- `?intro=0`: skip the intro (handy while working on the page)
+- `?light=day` / `?light=night`: pin light or dark mode
+- `?time=18:40`: pin the clock; `?date=2026-06-21`: another day (with `?time`, or alone)
+- `?timelapse=60`: a whole day in 60 seconds (traffic and light mode follow along)
 - `?hourly=0`: traffic off the clock, every road at its daily average
-- `?debug`: shows Boston time, the sun's height, the light level (lux) and the traffic factor
+- `?headlines=0`: no crawl (and so no chronology)
+- `?lines=1`: a line under each road, widened by traffic
+- `?stations=1`: count stations, with their numbers on hover
+- `?debug`: a status line with the data year and source, light mode, the sun's height, the
+  traffic factor, what each toll pays, the dot count and the frame rate
 
 ## Sources
 
@@ -155,16 +149,15 @@ Testing (times are Boston time):
   data.transportation.gov (2023: dataset `kv7k-jsg5`)
 - Background water: MassGIS, 1:25,000 USGS-MassDEP Hydrography (water bodies)
 
-All text on the page comes from `copy.js`. Map tiles (e.g. Esri's) can be swapped back in with `basemap.type: 'tiles'`
-in `js/config.js`, but those come with labels and need a credit line.
+All text on the page comes from `copy.js`.
 
 ## Adding more years
 
 The page shows one year: the newest MassDOT layer. Everything below the page is built for
 more: the data format keys traffic by year, `js/model.js` looks traffic up by year, and
 `renderer.setYear(year)` eases every road from one year's numbers to another's. To add years,
-merge them into `data.years` in `js/main.js` and call `setYear` from whatever picks the year
-(a scroll, a slider, buttons).
+call `renderer.addYear(year, yearData)` (the page already does this when MassDOT has a newer
+year than the saved copy) and `setYear` from whatever picks the year (a scroll, a slider, buttons).
 
 An earlier version did this: 1959–2024 with a scroll picker, past MassDOT years matched onto
 today's roads by location, and pre-Big Dig numbers from the 1978 planning study and 1985 FEIS.

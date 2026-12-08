@@ -12,8 +12,8 @@
 //   dates are enough. (Other looks, shaded bands, space only, and untiered headlines drawn
 //   as bars, are in commit 4fc08e2.)
 // - Size by tier (config.chronology.sizes): the most influential are biggest. Tier 3 looks
-//   like tier 2 (config.chronology.sameAs). Nothing is
-//   folded away: the length of 2006 is the point.
+//   like tier 2 (config.chronology.sameAs). Nothing is folded away: the length of 2006 is the
+//   point.
 // - Each headline links to its article, in a new tab, as in the crawl before.
 //
 // createChronology(root, items, config, { onClose }) -> { open(headline, crawlElement), close(), isOpen }

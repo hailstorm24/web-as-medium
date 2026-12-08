@@ -15,7 +15,7 @@
 //
 // Returns { mode, describe() }.
 
-import { sunAltitude } from './sky.js';
+import { sunAltitude } from './sun.js';
 
 export function startDaylight(config, params, clock, onChange) {
   const root = document.documentElement;

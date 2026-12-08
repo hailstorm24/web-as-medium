@@ -131,6 +131,9 @@ function words(entry, config) {
 }
 
 export function createKey(root, config, renderer) {
+  for (const e of config.key.entries) {
+    if (!SAMPLES[e.id]) console.warn(`key.entries: no sample called '${e.id}' (js/key.js has ${Object.keys(SAMPLES).join(', ')})`);
+  }
   const entries = config.key.entries.filter(
     (e) => e.show && SAMPLES[e.id] && (AVAILABLE[e.id]?.(config) ?? true),
   );

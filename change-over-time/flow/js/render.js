@@ -65,14 +65,7 @@ export function createRenderer({ waterCanvas, roadsCanvas, dotsCanvas, tip, data
       c.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
     }
     const view = fitMercator(config.bbox, width, height, 24);
-    if (config.basemap?.type === 'tiles') {
-      drawTiles(document.getElementById('basemap'), view, width, height, config.basemap.base, config.basemap.maxZoom);
-      if (config.basemap.labels) {
-        drawTiles(document.getElementById('labels'), view, width, height, config.basemap.labels, config.basemap.maxZoom);
-      }
-    } else if (basemap) {
-      drawWater(waterCanvas, view.project, basemap, width, height);
-    }
+    if (basemap) drawWater(waterCanvas, view.project, basemap, width, height);
     lastView = view;
     // Mercator: the whole world's width is view.scale px; at the map's middle latitude that's
     // 40,075 km x cos(latitude).
@@ -316,10 +309,10 @@ export function createRenderer({ waterCanvas, roadsCanvas, dotsCanvas, tip, data
     year = next;
   }
 
-  // Redraws the parts that don't redraw every frame, after the CSS colors change (js/sky.js).
+  // Redraws the parts that don't redraw every frame, after the CSS colors change (js/daylight.js).
   function recolor() {
     if (!scene) return;
-    if (basemap && lastView && config.basemap?.type !== 'tiles') {
+    if (basemap && lastView) {
       drawWater(waterCanvas, lastView.project, basemap, scene.width, scene.height);
     }
     drawStatic();
@@ -508,41 +501,4 @@ function drawWater(canvas, project, basemap, width, height) {
     }
     ctx.fill(path, 'evenodd');
   }
-}
-
-// Fills a container with map tiles lined up with the same projection.
-// Tiles are plain <img> elements, so the browser caches them.
-function drawTiles(container, { x0, y0, scale, ox, oy }, width, height, template, maxZoom = 16) {
-  // Tiles are 256px images; on high-density screens use one zoom level more so they stay sharp.
-  const dpr = window.devicePixelRatio || 1;
-  const z = Math.max(0, Math.min(maxZoom, Math.ceil(Math.log2((scale * dpr) / 256))));
-  const n = 2 ** z;
-  const size = scale / n; // on-screen size of one tile
-  const toTile = (sx, sy) => [
-    (x0 + (sx - ox) / scale + 0.5) * n,
-    (y0 + (sy - oy) / scale + 0.5) * n,
-  ];
-  const [tx0, ty0] = toTile(0, 0).map(Math.floor);
-  const [tx1, ty1] = toTile(width, height).map(Math.floor);
-
-  const imgs = [];
-  for (let ty = Math.max(0, ty0); ty <= Math.min(n - 1, ty1); ty++) {
-    for (let tx = tx0; tx <= tx1; tx++) {
-      const img = new Image();
-      img.alt = '';
-      img.src = template
-        .replace('{z}', z)
-        .replace('{x}', ((tx % n) + n) % n)
-        .replace('{y}', ty);
-      // +0.5px overlap hides hairline seams between tiles
-      Object.assign(img.style, {
-        left: `${ox + (tx / n - 0.5 - x0) * scale}px`,
-        top: `${oy + (ty / n - 0.5 - y0) * scale}px`,
-        width: `${size + 0.5}px`,
-        height: `${size + 0.5}px`,
-      });
-      imgs.push(img);
-    }
-  }
-  container.replaceChildren(...imgs);
 }

@@ -1,7 +1,6 @@
 import { CONFIG } from './config.js';
 import { loadLive } from './load.js';
 import { createRenderer } from './render.js';
-import { startSky } from './sky.js';
 import { createClock } from './clock.js';
 import { createHourly } from './hourly.js';
 import { createDebtMeter } from './debt.js';
@@ -21,7 +20,6 @@ if (todo.length) console.info(`copy.js: ${todo.length} slots not written yet:\n 
 
 const status = document.getElementById('status');
 const say = (text) => { status.textContent = text; status.hidden = false; };
-if (CONFIG.basemap?.attribution) document.getElementById('credit').innerHTML = CONFIG.basemap.attribution;
 
 // URL switches: ?lines=1 / ?stations=1 / ?hourly=1 / ?headlines=1 to show, =0 to hide.
 const params = new URLSearchParams(location.search);
@@ -39,16 +37,28 @@ const clock = createClock(params);
 // colors. The map and key join `redraw` once they exist.
 const redraw = [];
 const recolor = () => { for (const f of redraw) f(); };
-const daylight = CONFIG.daylight?.enabled && !CONFIG.sky?.enabled
-  ? startDaylight(CONFIG.daylight, params, clock, recolor)
-  : null;
+const daylight = CONFIG.daylight?.enabled ? startDaylight(CONFIG.daylight, params, clock, recolor) : null;
 
 // The intro, over the map every time the page loads. It doesn't wait for the map: the map
 // loads behind it.
 if (CONFIG.intro?.enabled) createIntro(document.getElementById('intro'), clock, params);
 
-// The map, once it's loaded (below). The chronology freezes it.
+// The map, once it's loaded (below).
 let renderer = null;
+
+// While the chronology is open everything else stops: the crawl, the clock (and with it the
+// debt meter and light mode) and the map, which also dims. What's behind it is made inert, so
+// keyboard focus can't wander into it. A map that finishes loading meanwhile starts frozen.
+let frozen = false;
+let crawl = null;
+const BEHIND = ['stage', 'debt', 'key', 'headlines'].map((id) => document.getElementById(id));
+function freeze(on) {
+  frozen = on;
+  document.body.classList.toggle('chronology-open', on);
+  for (const el of BEHIND) el.inert = on;
+  if (on) { crawl?.stop(); clock.freeze(); } else { crawl?.start(); clock.resume(); }
+  renderer?.setFrozen(on);
+}
 
 // Globe headlines across the top. Independent of the map, so they start right away.
 // They crawl at the same speed as the traffic dots. Clicking one opens the chronology:
@@ -57,12 +67,6 @@ if (CONFIG.headlines?.enabled) {
   fetch(CONFIG.headlines.url)
     .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`))))
     .then(({ headlines }) => {
-      let crawl = null;
-      const freeze = (on) => {
-        document.body.classList.toggle('chronology-open', on);
-        if (on) { crawl.stop(); clock.freeze(); } else { crawl.start(); clock.resume(); }
-        renderer?.setFrozen(on);
-      };
       const chronology = CONFIG.chronology?.enabled
         ? createChronology(document.getElementById('chronology'), headlines, CONFIG.chronology, {
           onClose: () => freeze(false),
@@ -163,18 +167,18 @@ try {
     clock,
     onToll: meter ? () => meter.pay() : null,
   });
+  renderer.setFrozen(frozen);
 
   // The key, bottom left: real samples of the map's marks.
   const key = CONFIG.key ? createKey(document.getElementById('key'), CONFIG, renderer) : null;
 
-  // Colors follow the sun over Boston (js/sky.js). ?sky=0 turns it off.
+  // Redrawn when light mode switches.
   redraw.push(renderer.recolor);
   if (key) redraw.push(key.redraw);
-  const sky = CONFIG.sky?.enabled ? startSky(CONFIG.sky, params, clock, recolor) : null;
 
-  // The page shows one year: the newest in data.years. The data format and renderer
-  // handle any number of years; to add a year picker, merge more years into
-  // data.years and call renderer.setYear(year) when the reader picks one.
+  // The page shows one year: the newest in data.years (or a newer one from MassDOT). The
+  // renderer handles any number: renderer.addYear(year, yearData) adds one, and
+  // renderer.setYear(year) eases the roads to it.
   const { years, stats } = renderer;
   let year = years[years.length - 1];
   renderer.setYear(year);
@@ -191,7 +195,7 @@ try {
         ? ` · ${hourly.dayType(clock.now())} interstate traffic ×${level.peak.toFixed(2)} commute way, ×${level.counter.toFixed(2)} other way`
         : '';
       const toll = meter ? ` · each toll pays $${meter.perToll().toFixed(2)} (${renderer.tollRate(stats.levels).toFixed(1)} tolls/s)` : '';
-      say(`${summary()}${sky ? ` · ${sky.describe()}` : ''}${daylight ? ` · ${daylight.describe()}` : ''}${traffic}${toll} · ${stats.dots.toLocaleString()} dots · ${stats.drawMs.toFixed(1)} ms/frame · ${stats.fps} fps`);
+      say(`${summary()}${daylight ? ` · ${daylight.describe()}` : ''}${traffic}${toll} · ${stats.dots.toLocaleString()} dots · ${stats.drawMs.toFixed(1)} ms/frame · ${stats.fps} fps`);
     }, 1000);
   }
 } catch (err) {

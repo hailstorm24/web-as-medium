@@ -8,11 +8,16 @@
 import { COPY } from '../copy.js';
 
 const lookup = (path) => path.reduce((node, key) => node?.[key], COPY);
+const warned = new Set();
 
 // id is dot-separated ('debt.unpaid'); pass an array when a key has dots or spaces in it.
 export function text(id, values = {}) {
   const path = Array.isArray(id) ? id : id.split('.');
   const s = lookup(path);
+  if (s === undefined && !warned.has(path.join('.'))) {
+    warned.add(path.join('.'));
+    console.warn(`copy.js has no slot ${path.join('.')} (a typo in the code, or a slot to add)`);
+  }
   if (s == null) {
     const live = Object.values(values);
     return `[YOUR TEXT: ${path.join('.')}${live.length ? ` · ${live.join(' · ')}` : ''}]`;

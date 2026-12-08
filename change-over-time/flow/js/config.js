@@ -25,23 +25,12 @@ export const CONFIG = {
   // Background: water drawn from MassGIS hydrography (data/basemap.json, rebuilt with
   // node scripts/build-basemap.mjs) on a plain land color. No text. Colors are --bg (land) and
   // --water in style.css. Set to null for a plain background.
-  //
-  // To use map tiles instead (they come with labels and need a credit line), e.g. Esri:
-  //   basemap: {
-  //     type: 'tiles',
-  //     base: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
-  //     labels: null, // or .../Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}
-  //     maxZoom: 16,
-  //     attribution: 'Map: Esri, HERE, Garmin, © OpenStreetMap contributors · Traffic: MassDOT',
-  //   },
   basemap: {
-    type: 'water',
     url: 'data/basemap.json',
-    attribution: null, // MassGIS and MassDOT data are public; sources are listed in the README
   },
 
   // Light mode by day, dark by night, on Boston's clock (js/daylight.js). The palettes are in
-  // style.css. Leave sky (below) off while this is on: they'd both set the colors.
+  // style.css.
   daylight: {
     enabled: true,
     lat: 42.36,
@@ -51,21 +40,12 @@ export const CONFIG = {
     checkMs: 250,       // how often to look at the sun
   },
 
-  // Colors follow the sun over Boston: night palette after dark, light by day, warm at
-  // sunrise and sunset. All the math is in js/sky.js. URL switches for testing:
-  // ?sky=0 (off), ?time=18:40, ?date=2026-06-21, ?timelapse=60 (one day in 60 s).
-  sky: {
-    enabled: false, // off for now: the page is grayscale (style.css)
-    lat: 42.36,
-    lon: -71.06,
-    updateMs: 60000,
-  },
 
   // Traffic follows the time of day (js/hourly.js): how a road's daily traffic spreads over
   // the hours, by road class, weekday or weekend and direction, from FHWA's TMAS counts at
   // Massachusetts' permanent count stations (data/hourly.json; rebuild with
   // node scripts/hourly.mjs). Dots heading toward `center` follow the morning-commute
-  // direction's curve. It uses the same clock as the colors (?time, ?date, ?timelapse).
+  // direction's curve. It uses the same clock as light mode (?time, ?date, ?timelapse).
   // ?hourly=0 in the URL turns it off: every road shows its daily average all day.
   traffic: {
     hourly: true,

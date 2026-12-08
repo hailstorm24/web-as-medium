@@ -1,4 +1,5 @@
-// The page's clock, in Boston time. Colors (js/sky.js) and traffic (js/hourly.js) both read it.
+// The page's clock, in Boston time. Light mode (js/daylight.js), traffic (js/hourly.js) and the
+// debt meter (js/debt.js) all read it.
 //
 // URL switches (Boston time):
 //   ?time=18:40        pin the clock to 6:40 pm today
@@ -58,9 +59,3 @@ export function bostonInstant(y, mo, d, h, mi, s = 0) {
   const offset = Date.UTC(p.y, p.mo - 1, p.d, p.h, p.mi, p.s) - guess; // Boston minus UTC
   return new Date(guess - offset);
 }
-
-const pad = (n) => String(n).padStart(2, '0');
-export const bostonClock = (date) => {
-  const p = bostonParts(date);
-  return `${p.y}-${pad(p.mo)}-${pad(p.d)} ${pad(p.h)}:${pad(p.mi)}`;
-};
