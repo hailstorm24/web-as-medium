@@ -639,8 +639,7 @@ body.chronology-open #headlines {
     display: none;
 }
 
-#intro .start,
-#about {
+#intro .start {
     border: 1px solid color-mix(in srgb, var(--muted) 60%, transparent);
     border-radius: 999px;
     background: color-mix(in srgb, var(--bg) 90%, transparent);
@@ -655,30 +654,8 @@ body.chronology-open #headlines {
 }
 
 #intro .start:hover,
-#intro .start:focus-visible,
-#about:hover,
-#about:focus-visible {
+#intro .start:focus-visible {
     border-color: var(--toll);
     outline: none;
 }
 
-/* Bottom left, beside the key's glyph. */
-#about {
-    position: fixed;
-    left: 60px;
-    bottom: 28px;
-    z-index: 1;
-    height: 22px;
-    padding: 0 10px;
-    color: var(--muted);
-    transition: opacity 600ms ease;
-}
-
-#about[hidden] {
-    display: none;
-}
-
-body.chronology-open #about {
-    opacity: 0;
-    pointer-events: none;
-}

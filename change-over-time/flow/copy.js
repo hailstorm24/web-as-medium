@@ -60,8 +60,7 @@ export const COPY = {
     },
   },
 
-  // The intro: a window over the map on someone's first visit (and whenever they press the
-  // button bottom left).
+  // The intro: a window over the map every time the page loads.
   intro: {
     // Heading. Set to '' for none.
     title: null,
@@ -72,8 +71,6 @@ export const COPY = {
     time: null,
     // The button that closes it.
     start: null,
-    // The button bottom left that opens it again.
-    reopen: null,
     // Screen reader: name for the window, used only if title is ''.
     label: null,
   },

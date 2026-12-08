@@ -34,10 +34,9 @@ if (params.has('headlines')) CONFIG.headlines.enabled = params.get('headlines') 
 // Boston time, shared by the colors and the traffic. ?time, ?date and ?timelapse set it.
 const clock = createClock(params);
 
-// The intro, over the map on a first visit. It doesn't wait for the map: the map loads behind it.
-if (CONFIG.intro?.enabled) {
-  createIntro(document.getElementById('intro'), document.getElementById('about'), CONFIG.intro, clock, params);
-}
+// The intro, over the map every time the page loads. It doesn't wait for the map: the map
+// loads behind it.
+if (CONFIG.intro?.enabled) createIntro(document.getElementById('intro'), clock, params);
 
 // The map, once it's loaded (below). The chronology freezes it.
 let renderer = null;
