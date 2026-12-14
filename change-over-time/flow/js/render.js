@@ -22,7 +22,7 @@
 //
 // Tolls (config.tolls): each toll point is snapped onto its road's line. When a drawn dot
 // passes one, a ring flashes there and fades at once, and onToll(gantry) is called (the
-// debt meter in js/debt.js listens).
+// debt meter in js/debt.js listens). Hovering one shows its name and flashes its ring once.
 import { buildRuns, pointAtMile, runVolumes, volumeAt, yearsOf } from './model.js';
 import { text, escapeHtml } from './text.js';
 
@@ -54,6 +54,7 @@ export function createRenderer({ waterCanvas, roadsCanvas, dotsCanvas, tip, data
   let lastView = null;
   let pxPerKm = 0; // map scale, for the key's samples (js/key.js)
   const css = () => getComputedStyle(document.documentElement);
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   function layout() {
     const width = roadsCanvas.clientWidth;
@@ -256,18 +257,36 @@ export function createRenderer({ waterCanvas, roadsCanvas, dotsCanvas, tip, data
     if (gantries.length) drawTolls(ctx, style.getPropertyValue('--toll').trim());
   }
 
+  // Hovering a toll point shows its name (config.tolls.gantries); hovering a count station
+  // (?stations=1) shows its numbers. A toll point under the cursor wins. Nothing while frozen.
+  let hovered = null; // the toll point under the cursor, so its ring flashes once on entering
   function showTip(event) {
-    if (!config.stations) return;
+    if (frozen || !scene) return hideTip();
     const rect = roadsCanvas.getBoundingClientRect();
     const mx = event.clientX - rect.left;
     const my = event.clientY - rect.top;
-    let best = null;
-    for (const s of scene.stations) {
-      const d = Math.hypot(s.xy[0] - mx, s.xy[1] - my);
-      if (d < 10 && (!best || d < best.d)) best = { d, s };
+    const near = (items, xy) => {
+      let best = null;
+      for (const item of items) {
+        const d = Math.hypot(xy(item)[0] - mx, xy(item)[1] - my);
+        if (d < 10 && (!best || d < best.d)) best = { d, item };
+      }
+      return best?.item ?? null;
+    };
+
+    const gantry = near(gantries, (g) => [g.x, g.y]);
+    if (gantry !== hovered) {
+      hovered = gantry;
+      if (gantry && !reduceMotion.matches) rings.push({ x: gantry.x, y: gantry.y, born: performance.now() });
     }
-    if (!best) { tip.hidden = true; return; }
-    const { s } = best;
+    if (gantry) {
+      const line = text('tip.toll', { name: gantry.name });
+      tip.innerHTML = `<strong>${escapeHtml(gantry.name)}</strong>${line ? `<br>${escapeHtml(line)}` : ''}`;
+      return placeTip(event, mx, my);
+    }
+
+    const s = config.stations ? near(scene.stations, (st) => st.xy) : null;
+    if (!s) return hideTip();
     const onRoad = s.road ? volumeAt(data, s.road, s.at, year) : null;
     const volume = onRoad != null
       ? `${escapeHtml(text('tip.volume', { volume: Math.round(onRoad).toLocaleString() }))} <span>(${year})</span>`
@@ -275,13 +294,22 @@ export function createRenderer({ waterCanvas, roadsCanvas, dotsCanvas, tip, data
     const name = escapeHtml(s.name || text('tip.unnamed'));
     const station = escapeHtml(text('tip.station', { id: s.id }));
     tip.innerHTML = `<strong>${name}</strong><br>${escapeHtml(s.town ?? '')} · ${station}<br>${volume}`;
-    // Below-right of the cursor, flipped to the other side where it would run off screen.
+    placeTip(event, mx, my);
+  }
+
+  // Below-right of the cursor, flipped to the other side where it would run off screen.
+  function placeTip(event, mx, my) {
     tip.hidden = false;
     const { width, height } = tip.getBoundingClientRect();
     const x = event.clientX + 12 + width > window.innerWidth ? mx - 12 - width : mx + 12;
     const y = event.clientY + 12 + height > window.innerHeight ? my - 12 - height : my + 12;
     tip.style.left = `${Math.max(0, x)}px`;
     tip.style.top = `${Math.max(0, y)}px`;
+  }
+
+  function hideTip() {
+    tip.hidden = true;
+    hovered = null;
   }
 
   // A year that arrives after the page has started (main.js checks MassDOT in the background).
@@ -319,11 +347,18 @@ export function createRenderer({ waterCanvas, roadsCanvas, dotsCanvas, tip, data
   }
 
   layout();
-  window.addEventListener('resize', layout);
+  // Lays out again whenever the map's area changes size: the window, or the header and crawl
+  // above it settling (the map starts below them, style.css #stage).
+  let laidOut = { w: roadsCanvas.clientWidth, h: roadsCanvas.clientHeight };
+  new ResizeObserver(() => {
+    const w = roadsCanvas.clientWidth;
+    const h = roadsCanvas.clientHeight;
+    if (w === laidOut.w && h === laidOut.h) return;
+    laidOut = { w, h };
+    layout();
+  }).observe(roadsCanvas);
   roadsCanvas.parentElement.addEventListener('mousemove', showTip);
-  roadsCanvas.parentElement.addEventListener('mouseleave', () => { tip.hidden = true; });
-
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  roadsCanvas.parentElement.addEventListener('mouseleave', hideTip);
   const stats = { dots: 0, drawMs: 0, fps: 0, levels: null };
   let frames = 0;
   let windowStart = performance.now();
@@ -335,7 +370,7 @@ export function createRenderer({ waterCanvas, roadsCanvas, dotsCanvas, tip, data
   function setFrozen(next) {
     if (next === frozen) return;
     frozen = next;
-    if (frozen) frozeAt = performance.now();
+    if (frozen) { frozeAt = performance.now(); hideTip(); }
     else frozenFor += performance.now() - frozeAt;
   }
 

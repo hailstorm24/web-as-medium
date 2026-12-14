@@ -67,6 +67,49 @@
     box-sizing: border-box;
 }
 
+/* --top: the height of the page's title (#masthead, set by js/main.js; 0 with no title).
+   The crawl, key, and the chronology's list all start below it. */
+:root {
+    --top: 0px;
+    --crawl-h: 0px; /* the crawl's height (0 when it's off), also set by js/main.js */
+}
+
+/* The header: the page's title top left, the ? top right. Above the crawl, over the map and
+   over the chronology alike. */
+#masthead {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 4; /* above the chronology, which scrolls under it */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 8px 28px 4px;
+    background: var(--bg);
+}
+
+#masthead .title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: normal;
+    line-height: 1.2;
+}
+
+#masthead .title[hidden] {
+    display: none;
+}
+
+/* With no title, the ? still sits on the right. */
+#masthead #help {
+    margin-left: auto;
+}
+
+#masthead[hidden] {
+    display: none;
+}
+
 html,
 body {
     margin: 0;
@@ -76,9 +119,13 @@ body {
     font-family: "miller-display", Georgia, serif;
 }
 
+/* The map starts below the header and the crawl, and fades in over its top --map-fade px
+   rather than starting at a hard edge. */
 #stage {
+    --map-fade: 36px;
     position: fixed;
-    inset: 0;
+    inset: calc(var(--top) + var(--crawl-h)) 0 0 0;
+    mask-image: linear-gradient(transparent, #000 var(--map-fade));
 }
 
 #stage canvas {
@@ -112,8 +159,17 @@ body {
 }
 
 
+/* The place, small above the time, in the same small capitals as "PM EST". */
+#now .place {
+    margin-bottom: 7px;
+    font: 18px/1 system-ui, sans-serif;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
 #now .time {
-    font-size: 34px;
+    font-size: 50px;
     line-height: 1;
     font-variant-numeric: tabular-nums;
     color: var(--ink);
@@ -121,7 +177,7 @@ body {
 
 #now .suffix {
     margin-left: 8px;
-    font: 12px/1 system-ui, sans-serif;
+    font: 15px/1 system-ui, sans-serif;
     letter-spacing: 0.04em;
     text-transform: uppercase;
     color: var(--muted);
@@ -131,9 +187,39 @@ body.chronology-open #now {
     opacity: 0;
 }
 
+/* Opens the intro again (js/intro.js): in the header, top right. */
+#help {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 1px solid color-mix(in srgb, var(--muted) 60%, transparent);
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--bg) 90%, transparent);
+    color: var(--ink);
+    font: 15px/1 "miller-display", Georgia, serif;
+    cursor: pointer;
+    transition: opacity 600ms ease, border-color 150ms ease;
+}
+
+#help[hidden] {
+    display: none;
+}
+
+#help:hover,
+#help:focus-visible {
+    border-color: var(--toll);
+    outline: none;
+}
+
+body.chronology-open #help {
+    opacity: 0;
+    pointer-events: none;
+}
+
 #status {
     position: fixed;
-    top: 48px; /* below the headlines; the key has the left */
+    top: calc(var(--top) + 48px); /* below the headlines; the key has the left */
     right: 12px;
     text-align: right;
     margin: 0;
@@ -146,20 +232,23 @@ body.chronology-open #now {
     padding: 6px 9px;
     font-size: 13px;
     line-height: 1.4;
-    background: rgba(20, 19, 15, 0.92);
-    border: 1px solid rgba(239, 233, 220, 0.2);
+    /* Follows light mode, like the intro and the ? button: page colors, a faint border. */
+    color: var(--ink);
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    border: 1px solid color-mix(in srgb, var(--muted) 50%, transparent);
+    border-radius: 3px;
     pointer-events: none;
     white-space: nowrap;
 }
 
 #tip span {
-    color: rgba(239, 233, 220, 0.6); /* fixed: the tip is always dark, --muted flips by day */
+    color: var(--muted);
 }
 
 /* Globe headlines crawling across the top (js/headlines.js). */
 #headlines {
     position: fixed;
-    top: 0;
+    top: var(--top);
     left: 0;
     right: 0;
     z-index: 2;
@@ -275,15 +364,38 @@ body.chronology-open #now {
     color: var(--muted);
 }
 
-/* The < (and the column) toggle the estimate bars (js/debt.js). */
+/* The chevron (and the column) toggle the estimate bars (js/debt.js). It points left while
+   they're closed and turns to point right while they're open. --arrow is its drawn size; the
+   button around it is a bigger target. */
 #debt .open {
-    font: inherit;
+    --arrow: 18px;
+    display: inline-grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    margin: -10px -8px -10px 0; /* the bigger target doesn't push the line apart */
+    padding: 0;
     color: var(--ink);
     background: none;
     border: none;
-    padding: 0 0 0 4px;
     cursor: pointer;
     pointer-events: auto;
+    vertical-align: middle;
+}
+
+#debt .open svg {
+    width: var(--arrow);
+    height: var(--arrow);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 250ms ease;
+}
+
+#debt.open .open svg {
+    transform: rotate(180deg);
 }
 
 #debt .open:hover {
@@ -391,12 +503,12 @@ body.chronology-open #now {
     z-index: 2;
 }
 
-/* The key, top left under the headlines (js/key.js). Always open. Every sample's left edge is
-   on the page's 28px edge; the labels line up after the widest. */
+/* The key, top left under the headlines (js/key.js). Always open. The samples are centered
+   on one vertical line, in a column starting at the page's 28px edge; the labels line up after it. */
 #key {
     position: fixed;
     left: 28px;
-    top: 52px;
+    top: calc(var(--top) + 52px);
     z-index: 1;
     display: flex;
     flex-direction: column;
@@ -511,7 +623,7 @@ body.chronology-open #headlines {
    scroll up to where the crawl was. */
 #chronology .column {
     width: max-content; /* as wide as the longest headline: headlines never wrap */
-    padding: 9px 28px 70vh;
+    padding: calc(var(--top) + 9px) 28px 70vh; /* the first headlines start under the title */
 }
 
 /* One section per year. */
@@ -606,6 +718,16 @@ body.chronology-open #headlines {
 
 #intro p {
     margin: 0 0 12px;
+}
+
+/* How to use the page: smaller and quieter than the body. */
+#intro .instructions p {
+    font-size: 14px;
+    color: color-mix(in srgb, var(--ink) 70%, var(--bg)); /* --muted is too faint to read at this size */
+}
+
+#intro .instructions:empty {
+    display: none;
 }
 
 #intro .time {

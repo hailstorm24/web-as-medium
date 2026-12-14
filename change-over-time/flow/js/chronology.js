@@ -15,6 +15,8 @@
 //   like tier 2 (config.chronology.sameAs). Nothing is folded away: the length of 2006 is the
 //   point.
 // - Each headline links to its article, in a new tab, as in the crawl before.
+// - The page's header (#masthead, main.js) stays at the top over the list too; the list scrolls
+//   under it, and the picked headline lands just below it.
 //
 // createChronology(root, items, config, { onClose }) -> { open(headline, crawlElement), close(), isOpen }
 // It also sends a 'chronology' event on document ({ detail: { open, year } }) when it opens,
@@ -52,6 +54,10 @@ export function createChronology(root, items, config, { onClose } = {}) {
   const column = document.createElement('div');
   column.className = 'column';
   root.replaceChildren(closeButton, column);
+
+  // The bottom of the page's title over the list (0 if there's none).
+  const masthead = document.getElementById('masthead');
+  const topEdge = () => (masthead && !masthead.hidden ? masthead.getBoundingClientRect().bottom : 0);
 
   // ---------- build ----------
 
@@ -120,7 +126,7 @@ export function createChronology(root, items, config, { onClose } = {}) {
     root.hidden = false;
     root.classList.remove('closing');
 
-    // Scroll so the picked headline sits where it was in the crawl.
+    // Scroll so the picked headline sits where it was in the crawl (just under the title).
     const link = li.querySelector('.headline');
     const from = crawlEl.getBoundingClientRect();
     root.scrollTop += link.getBoundingClientRect().top - from.top;
@@ -129,7 +135,8 @@ export function createChronology(root, items, config, { onClose } = {}) {
     picked = crawlEl;
     crawlEl.style.visibility = 'hidden';
     link.focus({ preventScroll: true });
-    announce(yearOf(h));
+    topYear = yearOf(h);
+    announce(topYear);
 
     if (reduceMotion.matches) return;
 
@@ -181,11 +188,12 @@ export function createChronology(root, items, config, { onClose } = {}) {
     if (!e.target.closest('.headline, button')) close();
   });
 
-  // Which year is at the top of the screen.
+  // Which year is at the top of the screen (just under the title).
   let topYear = null;
   root.addEventListener('scroll', () => {
+    const top = topEdge();
     for (const [year, section] of sections) {
-      if (section.getBoundingClientRect().bottom > 0) {
+      if (section.getBoundingClientRect().bottom > top) {
         if (year !== topYear) { topYear = year; announce(year); }
         break;
       }

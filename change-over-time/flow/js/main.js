@@ -15,6 +15,15 @@ import { createIntro } from './intro.js';
 // fails, or with ?debug.
 document.title = text('page.title');
 document.getElementById('headlines').setAttribute('aria-label', text('headlines.label'));
+
+// The header: the page's title top left (copy.js page.heading; '' for none) and the ? top right
+// (added with the intro, below). Everything anchored to the top sits below it, via --top
+// (style.css).
+const masthead = document.getElementById('masthead');
+const heading = masthead.querySelector('.title');
+heading.textContent = text('page.heading');
+heading.hidden = !heading.textContent;
+
 const todo = unwritten();
 if (todo.length) console.info(`copy.js: ${todo.length} slots not written yet:\n  ${todo.join('\n  ')}`);
 
@@ -34,10 +43,11 @@ const clock = createClock(params);
 
 // The time in Boston, bottom left: the page's clock, so it agrees with the traffic and light
 // mode (and moves with ?time and ?timelapse, and stops while the chronology is open).
-// "9:50:12" big, then "PM EST" small on the same line.
+// The place (copy.js clock.place) small above, then "9:50:12" big and "PM EST" small on one line.
 if (CONFIG.clock?.enabled) {
   const root = document.getElementById('now');
-  root.innerHTML = '<time class="time"><span class="hms"></span><span class="suffix"></span></time>';
+  root.innerHTML = '<div class="place"></div><time class="time"><span class="hms"></span><span class="suffix"></span></time>';
+  root.querySelector('.place').textContent = text('clock.place');
   const [time, hms, suffix] = ['.time', '.hms', '.suffix'].map((s) => root.querySelector(s));
   let last = '';
   const tick = () => {
@@ -64,7 +74,24 @@ const daylight = CONFIG.daylight?.enabled ? startDaylight(CONFIG.daylight, param
 
 // The intro, over the map every time the page loads. It doesn't wait for the map: the map
 // loads behind it.
-if (CONFIG.intro?.enabled) createIntro(document.getElementById('intro'), clock, params);
+// The ? button, top right, opens it again.
+if (CONFIG.intro?.enabled) createIntro(document.getElementById('intro'), clock, params, document.getElementById('help'));
+
+// The header shows if it has a title or a ? in it.
+masthead.hidden = heading.hidden && document.getElementById('help').hidden;
+
+// --top (the header's height) and --crawl-h (the crawl's) place everything under them, the map
+// included (style.css). Kept up to date as they change size: the web font loading, the crawl
+// appearing once its headlines load, the window resizing.
+{
+  const crawlEl = document.getElementById('headlines');
+  const root = document.documentElement.style;
+  new ResizeObserver(() => {
+    root.setProperty('--top', `${masthead.offsetHeight}px`); // 0 while hidden
+    root.setProperty('--crawl-h', `${crawlEl.offsetHeight}px`);
+  }).observe(masthead);
+  new ResizeObserver(() => root.setProperty('--crawl-h', `${crawlEl.offsetHeight}px`)).observe(crawlEl);
+}
 
 // The map, once it's loaded (below).
 let renderer = null;
@@ -74,7 +101,7 @@ let renderer = null;
 // keyboard focus can't wander into it. A map that finishes loading meanwhile starts frozen.
 let frozen = false;
 let crawl = null;
-const BEHIND = ['stage', 'debt', 'key', 'headlines'].map((id) => document.getElementById(id));
+const BEHIND = ['stage', 'debt', 'key', 'headlines', 'help'].map((id) => document.getElementById(id));
 function freeze(on) {
   frozen = on;
   document.body.classList.toggle('chronology-open', on);

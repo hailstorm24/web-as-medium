@@ -18,6 +18,9 @@ export const COPY = {
   page: {
     // Browser tab.
     title: 'big dig',
+    // The title at the top of the page, above the headlines. It stays when the list of
+    // headlines is open. Set to '' for none.
+    heading: "Big Dig Headlines",
   },
 
   headlines: {
@@ -56,13 +59,24 @@ export const COPY = {
       "In 1982, planning began on what would become the second most expensive public construction project in U.S history: Boston's Central Artery/Tunnel Project, more commonly known as the 'Big Dig'",
       "The proposal included moving the central artery underground and creating the greenway in its place, connecting I-90 to Logan airport via tunnel, constructing a bridge across the Charles River, and supporting public transit, with an estimated timeline of seven years and budget of $2.56 billion dollars. Instead, construction spanned sixteen years from 1991 to 2007 and cost the city $14.8 billion, fivefold the original quote.",
     ],
+    // Under the body, smaller: how to use the page (clicking a headline, the arrow by the debt,
+    // hovering a toll zone). One string or a list, like body.
+    instructions: "Explore the reminants of the big dig today: follow live Boston traffic patterns, visualize the city continue to pay off debt accrued, or click through key Boston Globe headlines.",
     // A line with the time in Boston, live. {time} -> 3:12 PM, {date} -> December 7, 2026.
     // Set to '' to leave it out.
     time: '',
     // The button that closes it. It takes {date} and {time} too, live.
-    start: "{date} {time} - Explore Boston, Massachusetts",
+    start: "Discover",
     // Screen reader: name for the window, used only if title is ''.
-    label: null,
+    label: "Overview",
+    // The ? button top right that opens this again: read aloud, and shown on hover.
+    reopen: null,
+  },
+
+  // The clock, bottom left.
+  clock: {
+    // Small, above the time.
+    place: "Boston, MA",
   },
 
   // The key, top left. Which entries show is set in js/config.js (key.entries).
@@ -73,7 +87,7 @@ export const COPY = {
     label: "map key",
     entries: {
       // Beside one dot. {vehicles} -> 10,000 (dots.vehiclesPerDot in js/config.js).
-      dot: " {vehicles} vehicles",
+      dot: " traffic volume",
       // Beside a stretch of road full of dots. {volume} -> 150,000 (set in js/config.js).
       // It shows the daily average: the map thins it at night and thickens it at rush hour.
       density: null,
@@ -96,11 +110,16 @@ export const COPY = {
     label: "big dig headlines",
     // Screen reader / keyboard: a button that closes the chronology and goes back to the map.
     // Not shown (Esc or clicking the dimmed map does the same).
-    close: null,
+    close: "Return to Map",
   },
 
-  // Tooltip on hovering a count station (only when stations are turned on: ?stations=1).
+  // Tooltips on the map.
   tip: {
+    // Hovering a toll zone: the zone's name shows (from js/config.js), then this line under it.
+    // {name} -> Allston. '' for just the name.
+    toll: '',
+
+    // The rest are for hovering a count station (only when stations are turned on: ?stations=1).
     // In place of the name when a station has none. Was: "Station"
     unnamed: null,
     // Second line, after the town. {id} -> 8104. Was: "station {id}"

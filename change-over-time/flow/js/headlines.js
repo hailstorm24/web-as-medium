@@ -4,7 +4,7 @@
 // of the draw). Hovering pauses the crawl and picks out the headline under the pointer;
 // clicking one calls onPick(headline, element), which opens the chronology (js/chronology.js),
 // where the links to the articles are. With reduced motion, headlines swap in place instead
-// of moving.
+// of moving. On load the crawl is already underway, at a random point.
 //
 // Returns { stop(), start() }: the chronology stops the crawl while it's open.
 // Data: data/headlines.json (built by scripts/headlines.mjs from ../data/big-dig-globe-headlines-all.csv).
@@ -69,13 +69,17 @@ export function createHeadlines(root, items, { pxPerSec = 60, holdMs = 7000, wei
   }
 
   // Keep the track at least two screens wide; drop items once they've scrolled off the left.
-  let x = root.clientWidth;
+  // It starts already full, as if it had been running: from a random point partway through
+  // the first headline, not from an empty screen.
+  let x = 0;
   let paused = false;
   let prev = performance.now();
   const fill = () => {
     while (x + track.scrollWidth < root.clientWidth * 2) track.append(make(next()));
   };
   fill();
+  x = -Math.random() * (track.firstElementChild?.offsetWidth ?? 0);
+  track.style.transform = `translateX(${x}px)`;
 
   root.addEventListener('mouseenter', () => { paused = true; });
   root.addEventListener('mouseleave', () => { paused = false; });

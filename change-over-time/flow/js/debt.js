@@ -74,7 +74,7 @@ export function createDebtMeter(root, debt, clock, tolls) {
     return tollsPerDay;
   }
 
-  // On screen: the amount, "still unpaid", and the < that opens the estimate bars. The
+  // On screen: the amount, "still unpaid", and the chevron that opens the estimate bars. The
   // fuller meaning is in the label (and the column's tooltip).
   const meaning = text('debt.meaning', { payoffYear: debt.payoffYear });
   root.setAttribute('aria-label', meaning);
@@ -84,7 +84,7 @@ export function createDebtMeter(root, debt, clock, tolls) {
     </div>
     <div class="readout">
       <div class="amount"><span class="dollars"></span><span class="cents"></span></div>
-      <div class="unpaid"><span class="words"></span> <button type="button" class="open" hidden>&lt;</button></div>
+      <div class="unpaid"><span class="words"></span> <button type="button" class="open" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><polyline points="10.5 2.5 5 8 10.5 13.5"/></svg></button></div>
     </div>`;
   root.querySelector('.tube').title = meaning;
   root.querySelector('.unpaid .words').textContent = text('debt.unpaid');
@@ -135,7 +135,7 @@ export function createDebtMeter(root, debt, clock, tolls) {
 
 // What the Big Dig was supposed to cost (config.debt.estimates): one hollow bar per official
 // estimate, in date order, running leftward from the column, so the newest (2012's final
-// budget) sits right next to it. The < under the amount opens and closes them (so does
+// budget) sits right next to it. The chevron under the amount opens and closes them (so does
 // clicking the column), and hovering a bar names it. The estimate in effect at the page's date is outlined in the
 // toll color; later ones are faint. The bars have their own scale (the biggest estimate is
 // the column's full height), not the column's.
@@ -167,7 +167,8 @@ function createEstimates(root, list, clock) {
   // #debt is row-reverse: tube, bars, readout puts the bars between them, against the tube.
   root.insertBefore(bars, root.querySelector('.readout'));
 
-  // The < after "still unpaid" is the toggle (it turns to > while open); the column and the
+  // The chevron after "still unpaid" is the toggle (it points < while closed, > while open:
+  // style.css turns it); the column and the
   // bars also toggle on click, as a bigger target.
   const button = root.querySelector('.open');
   const label = () => text(open ? 'debt.close' : 'debt.open');
@@ -195,7 +196,6 @@ function createEstimates(root, list, clock) {
     open = !open;
     root.classList.toggle('open', open);
     bars.hidden = !open;
-    button.textContent = open ? '>' : '<';
     button.setAttribute('aria-expanded', open);
     button.setAttribute('aria-label', label());
     mark(true);

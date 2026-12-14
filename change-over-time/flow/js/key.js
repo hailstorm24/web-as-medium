@@ -40,8 +40,8 @@ const AVAILABLE = {
   debt: (c) => c.debt?.enabled && c.tolls?.enabled,
 };
 
-// How wide each drawing is, in px (ring flashes and the like excepted), so its left edge can sit
-// on the key's left edge.
+// How wide each drawing is, in px (ring flashes and the like excepted), so the samples can
+// share one center line and the labels can start after the widest.
 const WIDTH = {
   dot: (config) => config.dots.sizePx,
   density: () => W,
@@ -169,16 +169,17 @@ export function createKey(root, config, renderer) {
   const list = document.createElement('ul');
   panel.append(list);
 
-  // Labels line up after the widest sample.
-  const widths = entries.map((e) => WIDTH[e.id](config));
-  root.style.setProperty('--marks-w', `${Math.ceil(Math.max(...widths))}px`);
+  // The samples share one vertical center line, in a column as wide as the widest; the labels
+  // line up after it.
+  const marksW = Math.ceil(Math.max(...entries.map((e) => WIDTH[e.id](config))));
+  root.style.setProperty('--marks-w', `${marksW}px`);
 
-  const rows = entries.map((entry, i) => {
+  const rows = entries.map((entry) => {
     const li = document.createElement('li');
     const canvas = document.createElement('canvas');
     canvas.setAttribute('aria-hidden', 'true');
-    // Centered on its drawing, so the drawing's left edge is the key's left edge.
-    canvas.style.left = `${widths[i] / 2 - W / 2}px`;
+    // The drawing is at the canvas's center; that goes on the column's center line.
+    canvas.style.left = `${marksW / 2 - W / 2}px`;
     const label = document.createElement('span');
     label.textContent = words(entry, config);
     li.append(canvas, label);
@@ -232,8 +233,9 @@ export function createKey(root, config, renderer) {
     if (row.entry.id === 'toll') row.li.addEventListener('mouseenter', () => flash(row));
   }
 
-  // The map's scale changes with the window; the renderer re-lays out first (it listened first).
-  window.addEventListener('resize', draw);
+  // The map's scale changes with its size. The renderer re-lays out first: its observer on the
+  // same canvas was made first, so it's called first.
+  new ResizeObserver(draw).observe(document.getElementById('roads'));
 
   root.hidden = false;
   root.style.setProperty('--row-h', `${ROW_H}px`);

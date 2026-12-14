@@ -1,5 +1,5 @@
 // The intro: a window over the live map explaining the piece, in the author's words (copy.js,
-// under intro). It opens every time the page loads. Once closed, it's gone until the next load.
+// under intro). It opens every time the page loads, and the ? button (top right) opens it again.
 //
 // It can carry the time in Boston, live: {time} and {date} in copy.js intro.time and
 // intro.start, e.g. "3:12 PM" and "December 7, 2026". It's
@@ -10,7 +10,7 @@
 import { text, paragraphs } from './text.js';
 import { bostonTime, bostonDate } from './clock.js';
 
-export function createIntro(dialog, clock, params) {
+export function createIntro(dialog, clock, params, helpButton) {
   // ---------- contents ----------
 
   const title = text('intro.title');
@@ -20,6 +20,14 @@ export function createIntro(dialog, clock, params) {
     const el = document.createElement('p');
     el.textContent = p;
     body.append(el);
+  }
+  // How to use the page (copy.js intro.instructions), set smaller under the body.
+  const instructions = document.createElement('div');
+  instructions.className = 'instructions';
+  for (const p of paragraphs('intro.instructions')) {
+    const el = document.createElement('p');
+    el.textContent = p;
+    instructions.append(el);
   }
   const time = document.createElement('p');
   time.className = 'time';
@@ -47,7 +55,7 @@ export function createIntro(dialog, clock, params) {
   } else {
     dialog.setAttribute('aria-label', text('intro.label'));
   }
-  dialog.append(body, time, close);
+  dialog.append(body, instructions, time, close);
 
   // ---------- open and close ----------
 
@@ -64,6 +72,13 @@ export function createIntro(dialog, clock, params) {
   dialog.addEventListener('click', (e) => {
     if (e.target === dialog) dialog.close();
   });
+
+  if (helpButton) {
+    helpButton.setAttribute('aria-label', text('intro.reopen'));
+    helpButton.title = text('intro.reopen');
+    helpButton.addEventListener('click', open);
+    helpButton.hidden = false;
+  }
 
   if (params.get('intro') !== '0') open();
 
