@@ -16,10 +16,10 @@
 
 export const COPY = {
   page: {
-    // Browser tab.
-    title: 'big dig',
-    // The title at the top of the page, above the headlines. It stays when the list of
-    // headlines is open. Set to '' for none.
+    // The project's title: in the browser tab, and as the intro's heading. Was (tab): "big dig"
+    project: "The Big Dig",
+    // The header title, top left, with the headlines crawling beside it. It stays when the
+    // list of headlines is open. Set to '' for none.
     heading: "Big Dig Headlines",
   },
 
@@ -51,8 +51,7 @@ export const COPY = {
 
   // The intro: a window over the map every time the page loads.
   intro: {
-    // Heading. Set to '' for none.
-    title: '',
+    // Its heading is the project's title (page.project, above).
     // The body. One string for one paragraph, or a list for several:
     //   body: ['First paragraph.', 'Second paragraph.'],
     body: [
@@ -67,10 +66,10 @@ export const COPY = {
     time: '',
     // The button that closes it. It takes {date} and {time} too, live.
     start: "Discover",
-    // Screen reader: name for the window, used only if title is ''.
+    // Screen reader: name for the window, used only if there's no project title.
     label: "Overview",
     // The ? button top right that opens this again: read aloud, and shown on hover.
-    reopen: null,
+    reopen: "Overview",
   },
 
   // The clock, bottom left.

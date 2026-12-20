@@ -67,15 +67,15 @@
     box-sizing: border-box;
 }
 
-/* --top: the height of the page's title (#masthead, set by js/main.js; 0 with no title).
-   The crawl, key, and the chronology's list all start below it. */
+/* --top: the height of the header row (#masthead: the title and the crawl, set by js/main.js;
+   0 with no header). The key and the chronology's list start below it. */
 :root {
     --top: 0px;
-    --crawl-h: 0px; /* the crawl's height (0 when it's off), also set by js/main.js */
 }
 
-/* The header: the page's title top left, the ? top right. Above the crawl, over the map and
-   over the chronology alike. */
+/* The header, one row across the top: the title on the left, the crawl of headlines beside it,
+   the ? on the right. Over the map (which runs under it, to the top of the screen) and over the
+   chronology alike. */
 #masthead {
     position: fixed;
     top: 0;
@@ -84,15 +84,24 @@
     z-index: 4; /* above the chronology, which scrolls under it */
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 8px 28px 4px;
-    background: var(--bg);
+    gap: 24px;
+    padding: 8px 28px 10px;
+    /* The map shows through, fading in below the words. */
+    background: linear-gradient(var(--bg) 40%, color-mix(in srgb, var(--bg) 70%, transparent) 75%, transparent);
+    transition: background 300ms ease;
+}
+
+/* Over the chronology the list runs through the header row, beside the title (it never passes
+   under it): the picked headline stays where the crawl was. */
+body.chronology-open #masthead {
+    background: transparent;
 }
 
 #masthead .title {
+    flex: none;
     margin: 0;
     font-size: 15px;
+    white-space: nowrap;
     font-weight: normal;
     line-height: 1.2;
 }
@@ -119,13 +128,10 @@ body {
     font-family: "miller-display", Georgia, serif;
 }
 
-/* The map starts below the header and the crawl, and fades in over its top --map-fade px
-   rather than starting at a hard edge. */
+/* The map fills the whole screen, under the header too. */
 #stage {
-    --map-fade: 36px;
     position: fixed;
-    inset: calc(var(--top) + var(--crawl-h)) 0 0 0;
-    mask-image: linear-gradient(transparent, #000 var(--map-fade));
+    inset: 0;
 }
 
 #stage canvas {
@@ -149,7 +155,7 @@ body {
 #now {
     position: fixed;
     left: 28px;
-    bottom: 28px;
+    bottom: 40px; /* level with the debt meter */
     z-index: 1;
     transition: opacity 600ms ease;
 }
@@ -219,7 +225,7 @@ body.chronology-open #help {
 
 #status {
     position: fixed;
-    top: calc(var(--top) + 48px); /* below the headlines; the key has the left */
+    top: calc(var(--top) + 12px); /* below the header; the key has the left */
     right: 12px;
     text-align: right;
     margin: 0;
@@ -245,16 +251,12 @@ body.chronology-open #help {
     color: var(--muted);
 }
 
-/* Globe headlines crawling across the top (js/headlines.js). */
+/* Globe headlines crawling across the top, in the header row between the title and the ?
+   (js/headlines.js). */
 #headlines {
-    position: fixed;
-    top: var(--top);
-    left: 0;
-    right: 0;
-    z-index: 2;
+    flex: 1;
+    min-width: 0;
     overflow: hidden;
-    padding: 9px 0 10px;
-    background: linear-gradient(color-mix(in srgb, var(--bg) 92%, transparent), transparent);
     white-space: nowrap;
     font-size: 17px;
     line-height: 1.2;
@@ -314,12 +316,12 @@ body.chronology-open #help {
     --glow: 0;
     position: fixed;
     right: 28px;
-    bottom: 28px;
+    bottom: 40px; /* the estimate bars' years hang below the meter, in this margin */
     display: flex;
     flex-direction: row-reverse;
     align-items: flex-end;
     text-align: right;
-    gap: 14px;
+    gap: 18px;
     pointer-events: none;
 }
 
@@ -329,10 +331,10 @@ body.chronology-open #help {
 
 #debt .tube {
     position: relative;
-    width: 8px;
-    height: min(36vh, 320px);
+    width: 12px;
+    height: min(50vh, 460px);
     border: 1px solid color-mix(in srgb, var(--muted) 60%, transparent);
-    border-radius: 4px;
+    border-radius: 6px;
 }
 
 #debt .fill {
@@ -340,7 +342,7 @@ body.chronology-open #help {
     left: 1px;
     right: 1px;
     bottom: 1px;
-    border-radius: 3px;
+    border-radius: 5px;
     background: var(--toll);
     opacity: calc(0.55 + 0.45 * var(--glow));
     box-shadow: 0 0 calc(12px * var(--glow)) var(--toll);
@@ -348,19 +350,19 @@ body.chronology-open #help {
 }
 
 #debt .amount {
-    font-size: 22px;
+    font-size: 34px;
     line-height: 1.1;
     font-variant-numeric: tabular-nums;
 }
 
 #debt .cents {
     color: var(--muted);
-    font-size: 15px;
+    font-size: 22px;
 }
 
 #debt .unpaid {
-    margin-top: 3px;
-    font: 11px/1.3 system-ui, sans-serif;
+    margin-top: 5px;
+    font: 14px/1.3 system-ui, sans-serif;
     color: var(--muted);
 }
 
@@ -368,11 +370,11 @@ body.chronology-open #help {
    they're closed and turns to point right while they're open. --arrow is its drawn size; the
    button around it is a bigger target. */
 #debt .open {
-    --arrow: 18px;
+    --arrow: 24px;
     display: inline-grid;
     place-items: center;
-    width: 30px;
-    height: 30px;
+    width: 38px;
+    height: 38px;
     margin: -10px -8px -10px 0; /* the bigger target doesn't push the line apart */
     padding: 0;
     color: var(--ink);
@@ -417,9 +419,9 @@ body.chronology-open #help {
 #debt .estimates {
     display: flex;
     align-items: flex-end;
-    gap: 3px;
-    height: min(36vh, 320px);
-    margin-right: -11px; /* #debt's 14px gap, down to the bars' own 3px */
+    gap: 4px;
+    height: min(50vh, 460px);
+    margin-right: -14px; /* #debt's 18px gap, down to the bars' own 4px */
     pointer-events: auto;
     cursor: pointer;
 }
@@ -431,9 +433,9 @@ body.chronology-open #help {
 #debt .bar {
     position: relative;
     box-sizing: border-box;
-    width: 8px;
+    width: 12px;
     border: 1px solid color-mix(in srgb, var(--muted) 60%, transparent);
-    border-radius: 4px;
+    border-radius: 6px;
     transform-origin: bottom;
     animation: bar-grow 600ms cubic-bezier(0.3, 0.7, 0.2, 1) both;
     transition: border-color 300ms, opacity 300ms;
@@ -466,13 +468,13 @@ body.chronology-open #help {
     border-color: var(--toll);
 }
 
-/* Each bar's year underneath, read bottom to top like a spine (8px bars don't leave room for
+/* Each bar's year underneath, read bottom to top like a spine (12px bars don't leave room for
    it flat). It hangs into the margin below the meter, so the bars don't move. */
 #debt .bar .year {
     position: absolute;
-    top: calc(100% + 3px);
+    top: calc(100% + 4px);
     left: 50%;
-    font: 9px/1 system-ui, sans-serif;
+    font: 11px/1 system-ui, sans-serif; /* small enough to hang in the 28px below the meter */
     font-variant-numeric: tabular-nums;
     color: var(--muted);
     writing-mode: vertical-rl;
@@ -498,7 +500,7 @@ body.chronology-open #help {
     border-radius: 3px;
     background: rgba(17, 17, 17, 0.92);
     color: #ececec;
-    font: 11px/1.2 system-ui, sans-serif;
+    font: 13px/1.2 system-ui, sans-serif;
     white-space: nowrap;
     z-index: 2;
 }
@@ -508,7 +510,7 @@ body.chronology-open #help {
 #key {
     position: fixed;
     left: 28px;
-    top: calc(var(--top) + 52px);
+    top: calc(var(--top) + 14px);
     z-index: 1;
     display: flex;
     flex-direction: column;
@@ -623,7 +625,9 @@ body.chronology-open #headlines {
    scroll up to where the crawl was. */
 #chronology .column {
     width: max-content; /* as wide as the longest headline: headlines never wrap */
-    padding: calc(var(--top) + 9px) 28px 70vh; /* the first headlines start under the title */
+    /* The headlines' column starts where the crawl did (--column-left, js/chronology.js). The
+       first rows can sit in the header row, so any headline can stay at the crawl's height. */
+    padding: var(--column-top, 8px) 28px 70vh var(--column-left, 28px);
 }
 
 /* One section per year. */
@@ -680,9 +684,29 @@ body.chronology-open #headlines {
     outline-offset: 2px;
 }
 
-/* Same date style as the crawl. */
+/* The headline clicked in the crawl: marked, as if highlighted with a pen, until the list
+   closes. The mark fades in once it has landed. */
+#chronology li.picked .words {
+    background: color-mix(in srgb, var(--toll) 22%, transparent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--toll) 22%, transparent);
+    border-radius: 1px;
+    animation: picked-in 500ms ease 600ms backwards;
+}
+
+@keyframes picked-in {
+    from { background: transparent; box-shadow: 0 0 0 4px transparent; }
+}
+
+/* Same date style as the crawl, in a column (--date-w, js/chronology.js) so the headlines
+   after the dates all start on one line. */
 #chronology time {
-    margin-right: 10px;
+    display: inline-block;
+    min-width: var(--date-w, 0);
+    text-align: right; /* so every date ends the same distance from its headline */
+    margin-right: 14px;
+}
+
+#chronology time {
     font: 11px/1 system-ui, sans-serif;
     letter-spacing: 0.04em;
     text-transform: uppercase;
@@ -692,9 +716,11 @@ body.chronology-open #headlines {
 
 
 
-/* The intro (js/intro.js): a window over the live map. */
+/* The intro (js/intro.js): a window over the live map. It scrolls if it is taller than the screen. */
 #intro {
     max-width: min(520px, calc(100vw - 48px));
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
     padding: 28px 32px 24px;
     border: 1px solid color-mix(in srgb, var(--muted) 50%, transparent);
     border-radius: 4px;
@@ -759,3 +785,51 @@ body.chronology-open #headlines {
     outline: none;
 }
 
+/* Phones: the crawl gets its own line under the title (beside it, it would only have room for
+   a word or two), and the clock moves up above the debt meter's readout so they don't collide. */
+@media (max-width: 600px) {
+    #masthead {
+        flex-wrap: wrap;
+        row-gap: 6px;
+        padding: 8px 16px 10px;
+    }
+
+    #headlines {
+        order: 3;
+        flex-basis: 100%;
+    }
+
+    #now {
+        left: 16px;
+        bottom: 108px;
+    }
+
+    #now .time {
+        font-size: 40px;
+    }
+
+    #debt {
+        right: 16px;
+    }
+
+    #debt .amount {
+        font-size: 26px;
+    }
+
+    #debt .cents {
+        font-size: 17px;
+    }
+
+    #key {
+        left: 16px;
+    }
+
+    #chronology .column {
+        padding-right: 16px;
+    }
+
+    /* The title has its own line here: cover that line, the crawl's line is open. */
+    body.chronology-open #masthead {
+        background: linear-gradient(var(--bg) 34px, transparent 34px);
+    }
+}

@@ -11,7 +11,7 @@ const STATION_FIELDS = ['STATION_NUMBER', 'ROUTE_STREET', 'TOWN', 'STA_TYPE'];
 
 export async function loadLive(config = CONFIG, signal) {
   const { year, layerUrl } = await findLatestYear(config.services.traffic, signal);
-  const area = bboxParams(config.bbox);
+  const area = bboxParams(config.extent ?? config.bbox);
 
   const [roadFeatures, stationFeatures] = await Promise.all([
     queryAll(layerUrl, {
@@ -142,7 +142,7 @@ export function toCanonical({ year, roadFeatures, stationFeatures, config, sourc
   return {
     meta: {
       version: 1,
-      bbox: config.bbox,
+      bbox: config.extent ?? config.bbox,
       units: { volume: 'vehicles/day, both directions (AADT)', measure: 'miles along route' },
       generated: new Date().toISOString(),
     },

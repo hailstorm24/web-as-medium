@@ -65,7 +65,7 @@ export function createRenderer({ waterCanvas, roadsCanvas, dotsCanvas, tip, data
       c.height = Math.round(height * dpr);
       c.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
     }
-    const view = fitMercator(config.bbox, width, height, 24);
+    const view = fitMercator(config.bbox, width, height, 24, config.extent);
     if (basemap) drawWater(waterCanvas, view.project, basemap, width, height);
     lastView = view;
     // Mercator: the whole world's width is view.scale px; at the map's middle latitude that's
@@ -499,18 +499,35 @@ function edgeAt(cum, s) {
   return lo;
 }
 
-// Web Mercator, scaled to fit the bbox inside width x height.
+// Web Mercator, scaled to fit the bbox inside width x height and centered on it.
+// With an extent (the area there's data for, around the bbox), the map then fills the whole
+// screen: if the extent wouldn't reach every edge at that scale, it zooms in until it does,
+// and it slides off-center as needed rather than show an edge of the data.
 // Mercator x and y run from -0.5 to 0.5 across the world (north is negative y).
-function fitMercator([w, s, e, n], width, height, pad) {
+function fitMercator([w, s, e, n], width, height, pad, extent) {
   const merc = ([lng, lat]) => {
     const r = (lat * Math.PI) / 180;
     return [lng / 360, -Math.log(Math.tan(Math.PI / 4 + r / 2)) / (2 * Math.PI)];
   };
   const [x0, y0] = merc([w, n]);
   const [x1, y1] = merc([e, s]);
-  const scale = Math.min((width - 2 * pad) / (x1 - x0), (height - 2 * pad) / (y1 - y0));
-  const ox = (width - scale * (x1 - x0)) / 2;
-  const oy = (height - scale * (y1 - y0)) / 2;
+  let scale = Math.min((width - 2 * pad) / (x1 - x0), (height - 2 * pad) / (y1 - y0));
+  let ox = (width - scale * (x1 - x0)) / 2;
+  let oy = (height - scale * (y1 - y0)) / 2;
+  if (extent) {
+    const [ex0, ey0] = merc([extent[0], extent[3]]);
+    const [ex1, ey1] = merc([extent[2], extent[1]]);
+    const cover = Math.max(width / (ex1 - ex0), height / (ey1 - ey0));
+    if (cover > scale) {
+      scale = cover;
+      ox = (width - scale * (x1 - x0)) / 2;
+      oy = (height - scale * (y1 - y0)) / 2;
+    }
+    // Screen = ox + (x - x0) * scale. Keep the extent's edges at or past the screen's.
+    const clamp = (o, lo, hi) => Math.min(Math.max(o, lo), hi);
+    ox = clamp(ox, width - (ex1 - x0) * scale, -(ex0 - x0) * scale);
+    oy = clamp(oy, height - (ey1 - y0) * scale, -(ey0 - y0) * scale);
+  }
   const project = (lngLat) => {
     const [x, y] = merc(lngLat);
     return [ox + (x - x0) * scale, oy + (y - y0) * scale];

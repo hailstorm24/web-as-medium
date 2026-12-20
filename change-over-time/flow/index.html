@@ -4,21 +4,21 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>big dig</title> <!-- shown until js/main.js sets it from copy.js -->
+    <title></title> <!-- shown until js/main.js sets it from copy.js -->
     <link rel="stylesheet" href="https://use.typekit.net/nak6tdv.css">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <!-- The header: the page's title top left, the ? (opens the intro again, js/intro.js) top
-         right. Above the crawl, and it stays over the chronology too (js/main.js). -->
+    <!-- The header, one row across the top: the page's title on the left, the crawl of headlines
+         beside it, the ? (opens the intro again, js/intro.js) on the right. It stays over the
+         chronology too (js/main.js), minus the crawl. -->
     <header id="masthead" hidden>
         <h1 class="title"></h1>
+        <!-- Boston Globe Big Dig headlines, crawling in random order (js/headlines.js). -->
+        <nav id="headlines" hidden></nav>
         <button id="help" type="button" hidden>?</button>
     </header>
-
-    <!-- Boston Globe Big Dig headlines, crawling in random order (js/headlines.js). -->
-    <nav id="headlines" hidden></nav>
 
     <!-- The time in Boston, bottom left (js/main.js). -->
     <div id="now" hidden></div>

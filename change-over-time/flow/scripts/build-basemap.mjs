@@ -15,9 +15,9 @@ const MIN_AREA_M2 = 5000;          // skip ponds smaller than half a hectare (sa
 const SIMPLIFY_DEG = 0.00005;      // about 5 m: invisible at this zoom, much smaller file
 
 // Clip a little outside the map rectangle so edges never show on wide screens.
-const [w, s, e, n] = CONFIG.bbox;
-const padX = (e - w) * 0.25;
-const padY = (n - s) * 0.25;
+const [w, s, e, n] = CONFIG.extent ?? CONFIG.bbox;
+const padX = (e - w) * 0.05;
+const padY = (n - s) * 0.05;
 const clip = [w - padX, s - padY, e + padX, n + padY];
 
 const features = [];

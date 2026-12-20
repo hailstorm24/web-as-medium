@@ -1,7 +1,13 @@
 // Everything you'd want to tweak lives here.
 export const CONFIG = {
-  // Map rectangle: [west, south, east, north] in lng/lat. Roughly inside Route 128.
+  // Map rectangle: [west, south, east, north] in lng/lat. Roughly inside Route 128. This much
+  // is always on screen, as big as it fits.
   bbox: [-71.27, 42.22, -70.95, 42.45],
+  // The area the data covers (roads, stations, water): more of greater Boston around bbox,
+  // so the map fills the whole screen, wide or tall. If even this can't fill a screen, the map
+  // zooms in until it does (cropping bbox a little). Changing it needs a new snapshot and
+  // basemap: node scripts/snapshot.mjs, node scripts/build-basemap.mjs.
+  extent: [-71.42, 42.10, -70.80, 42.57],
 
   // Federal functional class: 1 = interstate, 2 = freeway/expressway, 3 = principal arterial.
   roadClasses: [1, 2, 3],
@@ -167,29 +173,28 @@ export const CONFIG = {
       2036: 521.624e6 / 4, 2037: 521.624e6 / 4, 2038: 521.624e6 / 4, 2039: 521.624e6 / 4,
     },
     // What the whole project was supposed to cost: the official estimates, by issue date
-    // ([year, month]), shown as bars beside the meter once a reader clicks it. `real`
-    // restates each in 1982 dollars (null where the source doesn't); not drawn for now. Estimates before 1994
-    // were priced at a fixed past price level with no future inflation, so the 1982-dollar
-    // series is the fair comparison. National Academies, Completing the "Big Dig" (2003),
-    // Figure 2.2, and the final CA/T Finance Plan budget (2012); rows in big-dig-costs.csv.
+    // ([year, month]), shown as bars beside the meter once a reader clicks it. National
+    // Academies, Completing the "Big Dig" (2003), Figure 2.2, and the final CA/T Finance Plan
+    // budget (2012); rows in big-dig-costs.csv, which also has each one restated in 1982
+    // dollars.
     // `name` is the bar's label in the source (EIS = Environmental Impact Statement,
     // ICE = FHWA Interstate Cost Estimate, CSU = Cost and Schedule Update, NCRC = the
     // Charles River crossing; APF isn't spelled out there). The bars' tooltip is copy.js
     // debt.estimate.
     estimates: [
-      { date: [1985, 8], name: '1985 EIS', cost: 2.564e9, real: 2.564e9 },
-      { date: [1986, 10], name: '1987 ICE', cost: 3.175e9, real: null },
-      { date: [1988, 9], name: '1989 ICE', cost: 4.436e9, real: 3.409e9 },
-      { date: [1990, 8], name: '1991 ICE', cost: 5.193e9, real: 3.708e9 },
-      { date: [1992, 3], name: '1991 APF', cost: 5.780e9, real: 3.963e9 },
-      { date: [1993, 9], name: '1992 APF', cost: 6.443e9, real: 4.317e9 },
-      { date: [1993, 11], name: '1992 APF w/ NCRC', cost: 7.740e9, real: 5.187e9 },
-      { date: [1995, 5], name: '1994 CSU6', cost: 10.468e9, real: 5.597e9 },
-      { date: [1997, 6], name: '1997 rebaseline', cost: 10.841e9, real: 5.810e9 },
-      { date: [2000, 7], name: '2000 CSU7', cost: 14.075e9, real: 7.658e9 },
-      { date: [2001, 8], name: '2001 CSU8', cost: 14.475e9, real: 7.886e9 },
-      { date: [2002, 4], name: '2002 CSU9', cost: 14.625e9, real: 8.000e9 },
-      { date: [2012, 6], name: 'final budget', cost: 14.798e9, real: null },
+      { date: [1985, 8], name: '1985 EIS', cost: 2.564e9 },
+      { date: [1986, 10], name: '1987 ICE', cost: 3.175e9 },
+      { date: [1988, 9], name: '1989 ICE', cost: 4.436e9 },
+      { date: [1990, 8], name: '1991 ICE', cost: 5.193e9 },
+      { date: [1992, 3], name: '1991 APF', cost: 5.780e9 },
+      { date: [1993, 9], name: '1992 APF', cost: 6.443e9 },
+      { date: [1993, 11], name: '1992 APF w/ NCRC', cost: 7.740e9 },
+      { date: [1995, 5], name: '1994 CSU6', cost: 10.468e9 },
+      { date: [1997, 6], name: '1997 rebaseline', cost: 10.841e9 },
+      { date: [2000, 7], name: '2000 CSU7', cost: 14.075e9 },
+      { date: [2001, 8], name: '2001 CSU8', cost: 14.475e9 },
+      { date: [2002, 4], name: '2002 CSU9', cost: 14.625e9 },
+      { date: [2012, 6], name: 'final budget', cost: 14.798e9 },
     ],
   },
 

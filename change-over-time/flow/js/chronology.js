@@ -2,9 +2,10 @@
 //
 // The story: the crawl is the Big Dig as background noise, headlines picked at random. Clicking
 // one pulls it out of the noise: the crawl stops, the map dims and freezes (main.js), the
-// headline slides left along the crawl's line to the list's left edge, and the rest of the
-// list unrolls downward from it. Earlier headlines are above it, later ones below. Esc, or a
-// click anywhere that isn't a headline, closes it.
+// headline, date and all, slides left along the crawl's line (never down) into its row, and the
+// rest of the list unrolls downward from it. The list starts where the crawl does: the header's
+// title keeps the left margin, with space under it. Earlier headlines are above
+// it, later ones below. Esc, or a click anywhere that isn't a headline, closes it.
 //
 // - One section per year, from the first headline's year to the last, with a thin rule between
 //   them. Empty years are included (as a few px between rules): the gaps in coverage are part
@@ -14,14 +15,13 @@
 // - Size by tier (config.chronology.sizes): the most influential are biggest. Tier 3 looks
 //   like tier 2 (config.chronology.sameAs). Nothing is folded away: the length of 2006 is the
 //   point.
+// - Dates sit in a column as wide as the widest date, so every headline starts on one line.
+// - The headline that was clicked stays highlighted until the list closes.
 // - Each headline links to its article, in a new tab, as in the crawl before.
-// - The page's header (#masthead, main.js) stays at the top over the list too; the list scrolls
-//   under it, and the picked headline lands just below it.
+// - The page's header title (#masthead, main.js) stays at the top over the list too; the list
+//   scrolls under it, and the picked headline stays in its row, where the crawl was.
 //
 // createChronology(root, items, config, { onClose }) -> { open(headline, crawlElement), close(), isOpen }
-// It also sends a 'chronology' event on document ({ detail: { open, year } }) when it opens,
-// closes, or the year at the top of the screen changes: for anything that wants to follow
-// along (the map could, later).
 
 import { text } from './text.js';
 import { formatDate } from './headlines.js';
@@ -55,10 +55,6 @@ export function createChronology(root, items, config, { onClose } = {}) {
   column.className = 'column';
   root.replaceChildren(closeButton, column);
 
-  // The bottom of the page's title over the list (0 if there's none).
-  const masthead = document.getElementById('masthead');
-  const topEdge = () => (masthead && !masthead.hidden ? masthead.getBoundingClientRect().bottom : 0);
-
   // ---------- build ----------
 
   function row(h) {
@@ -76,14 +72,21 @@ export function createChronology(root, items, config, { onClose } = {}) {
     const date = document.createElement('time');
     date.dateTime = h.date;
     date.textContent = formatDate(h.date);
-    el.append(date, ` ${h.headline}`);
+    // On screen the date's margin is the gap (a space would grow with the tier's size); the
+    // hidden space keeps "Jul 19, 2006 Romney..." apart for screen readers.
+    const gap = document.createElement('span');
+    gap.className = 'visually-hidden';
+    gap.textContent = ' ';
+    const words = document.createElement('span');
+    words.className = 'words';
+    words.textContent = h.headline;
+    el.append(date, gap, words);
     li.append(el);
     return li;
   }
 
   const first = yearOf(sorted[0]);
   const last = yearOf(sorted[sorted.length - 1]);
-  const sections = new Map(); // year -> section
   for (let year = first; year <= last; year++) {
     const section = document.createElement('section');
     section.className = 'year';
@@ -96,7 +99,6 @@ export function createChronology(root, items, config, { onClose } = {}) {
     if (!these.length) section.classList.add('empty');
     else section.append(list(these));
     column.append(section);
-    sections.set(year, section);
   }
 
   // A year's headlines.
@@ -114,9 +116,17 @@ export function createChronology(root, items, config, { onClose } = {}) {
 
   let isOpen = false;
   let picked = null; // the crawl element that was clicked
+  let pickedRow = null; // its row in the list, highlighted while the list is open
 
-  function announce(year = null) {
-    document.dispatchEvent(new CustomEvent('chronology', { detail: { open: isOpen, year } }));
+  // Every date gets the width of the widest one, so all the headlines start on one line.
+  // Measured the first time the list is on screen (it can't be measured while hidden).
+  let measured = false;
+  function alignDates() {
+    if (measured) return;
+    measured = true;
+    let widest = 0;
+    for (const t of column.querySelectorAll('time')) widest = Math.max(widest, t.getBoundingClientRect().width);
+    root.style.setProperty('--date-w', `${Math.ceil(widest)}px`);
   }
 
   function open(h, crawlEl) {
@@ -125,8 +135,19 @@ export function createChronology(root, items, config, { onClose } = {}) {
     const li = rowOf.get(h);
     root.hidden = false;
     root.classList.remove('closing');
+    alignDates();
+    pickedRow = li;
+    li.classList.add('picked');
 
-    // Scroll so the picked headline sits where it was in the crawl (just under the title).
+    // The header's title keeps the left margin to itself, with empty space under it: the list
+    // (dates, then headlines) starts where the crawl does, just right of the title.
+    const crawlBox = document.getElementById('headlines').getBoundingClientRect();
+    const pageEdge = parseFloat(getComputedStyle(column).paddingRight); // the page's side margin
+    root.style.setProperty('--column-left', `${Math.max(pageEdge, crawlBox.left)}px`);
+    // The list starts at the crawl's height, so even the first headline can stay level with it.
+    root.style.setProperty('--column-top', `${crawlBox.top}px`);
+
+    // Scroll so the picked headline is at the crawl's height: it moves sideways, never down.
     const link = li.querySelector('.headline');
     const from = crawlEl.getBoundingClientRect();
     root.scrollTop += link.getBoundingClientRect().top - from.top;
@@ -135,16 +156,17 @@ export function createChronology(root, items, config, { onClose } = {}) {
     picked = crawlEl;
     crawlEl.style.visibility = 'hidden';
     link.focus({ preventScroll: true });
-    topYear = yearOf(h);
-    announce(topYear);
 
     if (reduceMotion.matches) return;
 
-    // Slide: from the crawl's spot and size to the list's left edge.
+    // Slide: the whole crawl item, date and headline together, from its spot and size in the
+    // crawl to its row in the list, where its date starts (the list's dates are right-aligned,
+    // so a short date starts a little in from the column's edge).
     const scale = from.height / to.height;
+    const dateAt = to.left + (link.querySelector('time').getBoundingClientRect().left - to.left) * scale;
     link.animate(
       [
-        { transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${scale})` },
+        { transform: `translate(${from.left - dateAt}px, ${from.top - to.top}px) scale(${scale})` },
         { transform: 'none' },
       ],
       { duration: config.slideMs, easing: 'cubic-bezier(0.3, 0.7, 0.2, 1)' },
@@ -167,6 +189,8 @@ export function createChronology(root, items, config, { onClose } = {}) {
     const done = () => {
       root.hidden = true;
       root.classList.remove('closing');
+      pickedRow?.classList.remove('picked');
+      pickedRow = null;
       if (picked) {
         picked.style.visibility = '';
         picked.focus({ preventScroll: true });
@@ -175,7 +199,6 @@ export function createChronology(root, items, config, { onClose } = {}) {
     };
     if (reduceMotion.matches) done();
     else setTimeout(done, config.closeMs);
-    announce();
     onClose?.();
   }
 
@@ -187,18 +210,6 @@ export function createChronology(root, items, config, { onClose } = {}) {
   root.addEventListener('click', (e) => {
     if (!e.target.closest('.headline, button')) close();
   });
-
-  // Which year is at the top of the screen (just under the title).
-  let topYear = null;
-  root.addEventListener('scroll', () => {
-    const top = topEdge();
-    for (const [year, section] of sections) {
-      if (section.getBoundingClientRect().bottom > top) {
-        if (year !== topYear) { topYear = year; announce(year); }
-        break;
-      }
-    }
-  }, { passive: true });
 
   return { open, close, get isOpen() { return isOpen; } };
 }

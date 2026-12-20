@@ -13,12 +13,12 @@ import { createIntro } from './intro.js';
 
 // Every word on the page comes from copy.js (via text()). #status only appears if loading
 // fails, or with ?debug.
-document.title = text('page.title');
+document.title = text('page.project');
 document.getElementById('headlines').setAttribute('aria-label', text('headlines.label'));
 
-// The header: the page's title top left (copy.js page.heading; '' for none) and the ? top right
-// (added with the intro, below). Everything anchored to the top sits below it, via --top
-// (style.css).
+// The header, one row: the page's title top left (copy.js page.heading; '' for none), the crawl
+// beside it, and the ? top right (added with the intro, below). Everything anchored to the top
+// sits below it, via --top (style.css).
 const masthead = document.getElementById('masthead');
 const heading = masthead.querySelector('.title');
 heading.textContent = text('page.heading');
@@ -77,21 +77,18 @@ const daylight = CONFIG.daylight?.enabled ? startDaylight(CONFIG.daylight, param
 // The ? button, top right, opens it again.
 if (CONFIG.intro?.enabled) createIntro(document.getElementById('intro'), clock, params, document.getElementById('help'));
 
-// The header shows if it has a title or a ? in it.
-masthead.hidden = heading.hidden && document.getElementById('help').hidden;
+// The header shows if it has a title, the crawl or a ? in it.
+const updateMasthead = () => {
+  masthead.hidden = heading.hidden && document.getElementById('help').hidden && document.getElementById('headlines').hidden;
+};
+updateMasthead();
 
-// --top (the header's height) and --crawl-h (the crawl's) place everything under them, the map
-// included (style.css). Kept up to date as they change size: the web font loading, the crawl
-// appearing once its headlines load, the window resizing.
-{
-  const crawlEl = document.getElementById('headlines');
-  const root = document.documentElement.style;
-  new ResizeObserver(() => {
-    root.setProperty('--top', `${masthead.offsetHeight}px`); // 0 while hidden
-    root.setProperty('--crawl-h', `${crawlEl.offsetHeight}px`);
-  }).observe(masthead);
-  new ResizeObserver(() => root.setProperty('--crawl-h', `${crawlEl.offsetHeight}px`)).observe(crawlEl);
-}
+// --top (the header's height) places everything under it (style.css). Kept up to date as it
+// changes size: the web font loading, the crawl appearing once its headlines load, the window
+// resizing.
+new ResizeObserver(() => {
+  document.documentElement.style.setProperty('--top', `${masthead.offsetHeight}px`); // 0 while hidden
+}).observe(masthead);
 
 // The map, once it's loaded (below).
 let renderer = null;
@@ -127,6 +124,7 @@ if (CONFIG.headlines?.enabled) {
         pxPerSec: CONFIG.dots.speedPxPerSec,
         onPick: chronology ? (h, el) => { freeze(true); chronology.open(h, el); } : null,
       });
+      updateMasthead();
     })
     .catch((err) => console.warn('Headlines failed to load:', err));
 }

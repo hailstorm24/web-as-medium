@@ -13,7 +13,7 @@ import { bostonTime, bostonDate } from './clock.js';
 export function createIntro(dialog, clock, params, helpButton) {
   // ---------- contents ----------
 
-  const title = text('intro.title');
+  const title = text('page.project'); // the intro's heading is the project's title
   const body = document.createElement('div');
   body.className = 'body';
   for (const p of paragraphs('intro.body')) {
