@@ -106,7 +106,7 @@ function updateCrate() {
 // an empty ring leaves it where it is, until an album is added. the about view and a person's view stay
 function setRing(ranks) {
     if (currentRank !== null && ranks.length && !ranks.includes(currentRank)) {
-        showAlbum(ranks.find(rank => rank > currentRank) ?? ranks[0]);
+        showAlbum(ranks.find(rank => rank > currentRank) ?? ranks[0], false);
     }
     drawCovers(ranks);
     updateCrate();

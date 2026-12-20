@@ -5,9 +5,11 @@ let currentPerson = null;  // whose view the side panel is showing instead of th
 let hoveredPerson = null;  // whose chord the mouse is on, if anyone's
 let hoveredRank = null;  // which album's cover (or row in a person's view) the mouse is on, if any
 let showingAllAlbums = false;  // does a person's view list every album they're on, not just the ones on the ring?
+let backStack = [];  // every view the back arrow can return to, most recent last: { rank } or { person }
 
 const page = document.querySelector(".page");
 const sidePanel = document.querySelector(".side-panel");
+const backButton = document.querySelector(".back-button");
 
 // load the data, then draw the ring and start on the about view
 fetch("albums.json")
@@ -241,8 +243,14 @@ function tileName(tile) {
     return tile.querySelector(".credit-name").textContent;
 }
 
-// selects this person and switches the side panel to them
+// selects this person and switches the side panel to them.
+// coming from an album, the back arrow returns to it. currentRank is cleared so nothing
+// treats the person's view as an album's (like setRing moving the panel along the ring)
 function selectPerson(name) {
+    if (name !== currentPerson) {
+        rememberView();
+    }
+    currentRank = null;
     currentPerson = name;
     showPerson(name);
     showSelection();
@@ -292,6 +300,37 @@ sidePanel.addEventListener("mouseleave", () => {
     previewAlbum(null);
 });
 
+// the back arrow in the panel's top left corner, shown only when there's a view to go back to.
+// it stays put in index.html, so it's in the same place in every view
+function updateBackButton() {
+    backButton.hidden = backStack.length === 0;
+}
+
+// add the view being left to the back arrow's list, before switching to a new one.
+// the about view isn't added: going there empties the list instead
+function rememberView() {
+    if (currentPerson !== null) {
+        backStack.push({ person: currentPerson });
+    } else if (currentRank !== null) {
+        backStack.push({ rank: currentRank });
+    }
+}
+
+// one step back through the list. the view being left is forgotten first, so showAlbum and
+// selectPerson don't add it to the list again. an album that has left the ring since is shown anyway
+function goBack() {
+    const target = backStack.pop();
+    currentRank = null;
+    currentPerson = null;
+    if (target.person) {
+        selectPerson(target.person);
+    } else {
+        showAlbum(target.rank);
+    }
+}
+
+backButton.addEventListener("click", goBack);
+
 // where an album can be listened to. color fills the listen button on hover,
 // and icon is what goes inside its svg, drawn on a 24 x 24 grid
 const listenServices = {
@@ -329,7 +368,12 @@ function listenButton(album) {
 }
 
 // fill the side panel with one album's details + its similar albums
-function showAlbum(rank) {
+// addStep: whether the back arrow can return to the view being left. false when the album
+// is only standing in for the one before it, like when setRing moves the panel along the ring
+function showAlbum(rank, addStep = true) {
+    if (addStep && rank !== currentRank) {
+        rememberView();
+    }
     currentRank = rank;
     currentPerson = null;
     const album = getAlbum(rank);
@@ -347,6 +391,7 @@ function showAlbum(rank) {
         </div>
         ${creditsList(album)}
     `;
+    updateBackButton();
     showSelection();
 
     // once the cover has loaded, color the main panel from the artwork
@@ -362,6 +407,7 @@ function isAboutView() {
 }
 
 function showAbout() {
+    backStack = [];
     currentRank = null;
     currentPerson = null;
     setRootColor("--frame-color", null);
@@ -386,6 +432,7 @@ function showAbout() {
         </div>
     `;
     sidePanel.scrollTop = 0;
+    updateBackButton();
     showSelection();
 }
 
@@ -437,6 +484,7 @@ function showPerson(name) {
         </div>
         <ul class="person-albums">${entries.map(personAlbumRow).join("")}</ul>
     `;
+    updateBackButton();
     sidePanel.scrollTop = 0;
     loadCovers();
 }

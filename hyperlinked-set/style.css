@@ -107,6 +107,9 @@ body {
     color: white;
     font-family: sans-serif;
     padding: var(--padding);
+    /* room above for the back arrow (12px down, 32px tall), kept even when it's hidden,
+       so nothing shifts when it appears */
+    padding-top: calc(12px + 32px + 12px);
     /* cover + title on top, tags below */
     display: flex;
     flex-direction: column;
@@ -767,5 +770,57 @@ body {
 
     .crate-closed .crate-toggle svg {
         rotate: 180deg;
+    }
+}
+
+/* the back arrow: pinned to the side panel's top left corner, the way the ? button is pinned to
+   the main panel's, so it's in the same place in every view. a circle like the crate button, with
+   the same arrow pointing left. before the crate in index.html, so the open crate covers it */
+.back-button {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: start;
+    align-self: start;
+    translate: 12px 12px;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    box-sizing: border-box;
+    background-color: black;
+    border: 2px solid white;
+    border-radius: 50%;
+    color: white;
+    cursor: pointer;
+    transition: background-color .15s, color .15s;
+}
+
+/* display: grid above would otherwise override hidden */
+.back-button[hidden] {
+    display: none;
+}
+
+.back-button:hover,
+.back-button:focus-visible {
+    background-color: white;
+    color: black;
+}
+
+.back-button svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* on narrow screens the side panel is the bottom row, so the arrow goes there with it */
+@media screen and (max-width: 768px) {
+    .back-button {
+        grid-column: 1;
+        grid-row: 2;
     }
 }
