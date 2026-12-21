@@ -95,6 +95,9 @@
    under it): the picked headline stays where the crawl was. */
 body.chronology-open #masthead {
     background: transparent;
+    /* Clicks and the wheel pass through to the list's rows in the header row (and clicks on
+       the title close it, like the rest of the empty space). */
+    pointer-events: none;
 }
 
 #masthead .title {
@@ -628,6 +631,9 @@ body.chronology-open #headlines {
     /* The headlines' column starts where the crawl did (--column-left, js/chronology.js). The
        first rows can sit in the header row, so any headline can stay at the crawl's height. */
     padding: var(--column-top, 8px) 28px 70vh var(--column-left, 28px);
+    /* For the first rows, which can't scroll any higher: pulls the column up past the first
+       year's padding and rule so the picked headline still lands level with the crawl. */
+    margin-top: var(--column-shift, 0px);
 }
 
 /* One section per year. */

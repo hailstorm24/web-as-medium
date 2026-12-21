@@ -77,7 +77,7 @@ function bboxParams(bbox) {
 
 // ---------- converting ----------
 
-export function toCanonical({ year, roadFeatures, stationFeatures, config, source }) {
+function toCanonical({ year, roadFeatures, stationFeatures, config, source }) {
   const stations = {};
   for (const f of stationFeatures) {
     const p = f.properties;

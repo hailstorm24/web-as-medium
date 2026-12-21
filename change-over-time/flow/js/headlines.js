@@ -19,7 +19,7 @@ export function formatDate(d) {
 }
 
 // Weighted random pick from items, skipping the most recently shown.
-export function picker(items, weights, noRepeatWithin) {
+function picker(items, weights, noRepeatWithin) {
   const weight = items.map((h) => weights[h.tier ?? 'none'] ?? weights.none ?? 1);
   const recent = []; // indices, oldest first
   const keep = Math.max(0, Math.min(noRepeatWithin, items.length - 1));

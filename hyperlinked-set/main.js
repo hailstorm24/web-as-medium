@@ -57,7 +57,11 @@ function saveCover(album, src) {
 function getSpotifyCover(album) {
     return fetch("https://open.spotify.com/oembed?url=" + listenServices.spotify.url(album))
         .then(res => res.json())
-        .then(data => data.thumbnail_url);
+        .then(data => {
+            // an error comes back as json too, just without a thumbnail: try Apple instead
+            if (!data.thumbnail_url) throw new Error("no Spotify cover for " + album.rank);
+            return data.thumbnail_url;
+        });
 }
 
 function getAppleCover(album) {
@@ -74,7 +78,10 @@ function getCover(album) {
             : () => getAppleCover(album);
         coverCache[album.rank] = saved
             ? Promise.resolve(saved)
-            : lookup().then(src => saveCover(album, src));
+            : lookup().then(src => saveCover(album, src), error => {
+                delete coverCache[album.rank];  // a failed lookup is tried again next time
+                throw error;
+            });
     }
     return coverCache[album.rank];
 }
@@ -84,7 +91,7 @@ function loadCovers() {
     sidePanel.querySelectorAll("img[data-cover]").forEach(img => {
         const album = getAlbum(Number(img.dataset.cover));
         img.crossOrigin = "anonymous";  // lets getAlbumColor read the pixels
-        getCover(album).then(src => { img.src = src; });
+        getCover(album).then(src => { img.src = src; }, () => {});  // no cover anywhere: leave it blank
     });
 }
 
@@ -249,6 +256,7 @@ function tileName(tile) {
 function selectPerson(name) {
     if (name !== currentPerson) {
         rememberView();
+        showingAllAlbums = false;  // each person starts with just the albums on the ring
     }
     currentRank = null;
     currentPerson = name;

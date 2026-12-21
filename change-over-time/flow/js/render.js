@@ -532,7 +532,7 @@ function fitMercator([w, s, e, n], width, height, pad, extent) {
     const [x, y] = merc(lngLat);
     return [ox + (x - x0) * scale, oy + (y - y0) * scale];
   };
-  return { project, x0, y0, scale, ox, oy };
+  return { project, scale };
 }
 
 // Fills water shapes (from data/basemap.json) in --water; the page background is the land.

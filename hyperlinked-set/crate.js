@@ -103,12 +103,18 @@ function updateCrate() {
 }
 
 // the side panel moves along the ring if its album is the one leaving.
-// an empty ring leaves it where it is, until an album is added. the about view and a person's view stay
+// an empty ring leaves it where it is, until an album is added. the about view and a person's view stay,
+// though a person's list and count are redrawn to match the new ring
 function setRing(ranks) {
     if (currentRank !== null && ranks.length && !ranks.includes(currentRank)) {
         showAlbum(ranks.find(rank => rank > currentRank) ?? ranks[0], false);
     }
     drawCovers(ranks);
+    if (currentPerson !== null) {
+        const scroll = sidePanel.scrollTop;
+        showPerson(currentPerson);
+        sidePanel.scrollTop = scroll;
+    }
     updateCrate();
 }
 

@@ -21,7 +21,7 @@
 // - The page's header title (#masthead, main.js) stays at the top over the list too; the list
 //   scrolls under it, and the picked headline stays in its row, where the crawl was.
 //
-// createChronology(root, items, config, { onClose }) -> { open(headline, crawlElement), close(), isOpen }
+// createChronology(root, items, config, { onClose }) -> { open(headline, crawlElement), close() }
 
 import { text } from './text.js';
 import { formatDate } from './headlines.js';
@@ -129,6 +129,20 @@ export function createChronology(root, items, config, { onClose } = {}) {
     root.style.setProperty('--date-w', `${Math.ceil(widest)}px`);
   }
 
+  // The header's title keeps the left margin to itself, with empty space under it: the list
+  // (dates, then headlines) starts where the crawl does, just right of the title, and at the
+  // crawl's height, so even the first headline can stay level with it. Measured again when the
+  // window changes size, since the crawl moves (on phones it gets its own line).
+  function placeColumn() {
+    const crawlBox = document.getElementById('headlines').getBoundingClientRect();
+    const pageEdge = parseFloat(getComputedStyle(column).paddingRight); // the page's side margin
+    root.style.setProperty('--column-left', `${Math.max(pageEdge, crawlBox.left)}px`);
+    root.style.setProperty('--column-top', `${crawlBox.top}px`);
+  }
+  window.addEventListener('resize', () => {
+    if (isOpen) placeColumn();
+  });
+
   function open(h, crawlEl) {
     if (isOpen) return;
     isOpen = true;
@@ -139,18 +153,17 @@ export function createChronology(root, items, config, { onClose } = {}) {
     pickedRow = li;
     li.classList.add('picked');
 
-    // The header's title keeps the left margin to itself, with empty space under it: the list
-    // (dates, then headlines) starts where the crawl does, just right of the title.
-    const crawlBox = document.getElementById('headlines').getBoundingClientRect();
-    const pageEdge = parseFloat(getComputedStyle(column).paddingRight); // the page's side margin
-    root.style.setProperty('--column-left', `${Math.max(pageEdge, crawlBox.left)}px`);
-    // The list starts at the crawl's height, so even the first headline can stay level with it.
-    root.style.setProperty('--column-top', `${crawlBox.top}px`);
+    placeColumn();
 
     // Scroll so the picked headline is at the crawl's height: it moves sideways, never down.
     const link = li.querySelector('.headline');
     const from = crawlEl.getBoundingClientRect();
+    root.style.setProperty('--column-shift', '0px');
     root.scrollTop += link.getBoundingClientRect().top - from.top;
+    // Near the top of the list the scroll bottoms out at 0, leaving the row a little low (the
+    // first year's padding and rule): pull the column up by what's left.
+    const short = link.getBoundingClientRect().top - from.top;
+    if (short > 0.5) root.style.setProperty('--column-shift', `${-short}px`);
     const to = link.getBoundingClientRect();
 
     picked = crawlEl;
@@ -211,5 +224,5 @@ export function createChronology(root, items, config, { onClose } = {}) {
     if (!e.target.closest('.headline, button')) close();
   });
 
-  return { open, close, get isOpen() { return isOpen; } };
+  return { open, close };
 }

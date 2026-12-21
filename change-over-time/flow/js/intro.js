@@ -81,6 +81,4 @@ export function createIntro(dialog, clock, params, helpButton) {
   }
 
   if (params.get('intro') !== '0') open();
-
-  return { open };
 }
